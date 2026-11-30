@@ -128,7 +128,8 @@ dd{margin:0;overflow-wrap:anywhere}
 </style>
 <style>
 .staff{display:flex;align-items:center;gap:6px;font-size:13.5px}
-.staff input{width:9em;border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 8px}
+.staff input{width:10em;border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 10px;font-size:15px}
+.staff input.empty{border-color:var(--bad);background:var(--bad-soft)}
 .devbox input{width:100%;border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:16px}
 .devbox .primary{margin:4px 0 0}
 </style>
@@ -152,7 +153,6 @@ dd{margin:0;overflow-wrap:anywhere}
         <datalist id="staffList"></datalist>
         <button class="link" id="lang" type="button"></button>
       </div>
-      <p class="count" id="devName"></p>
     </div>
   </header>
   <main class="wrap" id="main"></main>
@@ -172,8 +172,8 @@ dd{margin:0;overflow-wrap:anywhere}
 const CONFIG = window.ZAIKO_CONFIG || {};
 
 const T = {
-  ja: { app:'通販 出荷', langBtn:'English', staff:'担当', devName:'この端末：{n}',
-    devLead:'この端末はまだ出荷に使えません。端末の名前を入れて許可を申請してください。', devNamePh:'例：倉庫iPhone1', devAsk:'許可を申請する',
+  ja: { app:'通販 出荷', langBtn:'English', staff:'担当', staffPh:'自分の名前',
+    devLead:'この端末はまだ出荷に使えません。端末の呼び名を入れて許可を申請してください。人の名前ではなく、端末を見分けるための名前です。', devNamePh:'例：倉庫iPhone1', devAsk:'許可を申請する',
     devPending:'「{n}」として申請しました。在庫アプリの「端末」で管理者が許可すると使えるようになります。', devCheck:'許可されたか確かめる',
     devStopped:'この端末は停止されています。管理者に確認してください。', devNeedName:'端末の名前を入れてください。',
     camera:'カメラで読む', camHelp:'QRコードを枠に合わせてください', close:'閉じる', loading:'読み込んでいます…', none:'見つかりませんでした。',
@@ -184,10 +184,10 @@ const T = {
     noToday:'今日の出荷はまだありません。', shipped:'{sid} で出荷を登録しました（{no}、残り {left}）', lowered:'出品数を在庫に合わせて下げたサイト：{s}',
     cancelled2:'{sid} を取消しました', confirmCancel:'{sid}（{no}）の出荷を取り消しますか？', noStock:'在庫がないので出荷できません。',
     noRank:'まだランクが決まっていない台です。', needBuyer:'販売先を入れてください。', needNo:'先に番号を読んでください。',
-    needStaff:'右上の「担当」に自分の名前を入れてください。', canceledState:'取消済み', amountLater:'金額が分からなければ空欄のまま登録できます。',
+    needStaff:'右上の「担当」に、出荷作業をする人の名前を入れてください。', canceledState:'取消済み', amountLater:'金額が分からなければ空欄のまま登録できます。',
     camErr:'カメラを使えません。ブラウザの設定でカメラを許可してください。', netErr:'サーバーにつながりません。通信を確かめて、もう一度試してください。' },
-  en: { app:'Online shipping', langBtn:'日本語', staff:'Staff', devName:'This device: {n}',
-    devLead:'This device cannot ship yet. Enter a name for it and request access.', devNamePh:'e.g. Warehouse iPhone 1', devAsk:'Request access',
+  en: { app:'Online shipping', langBtn:'日本語', staff:'Staff', staffPh:'Your name',
+    devLead:'This device cannot ship yet. Enter a name for the device (not your own name) and request access.', devNamePh:'e.g. Warehouse iPhone 1', devAsk:'Request access',
     devPending:'Requested as "{n}". You can start once an administrator allows it in the stock app.', devCheck:'Check again',
     devStopped:'This device has been stopped. Ask an administrator.', devNeedName:'Enter a name for this device.',
     camera:'Scan', camHelp:'Fit the QR code inside the frame', close:'Close', loading:'Loading…', none:'Nothing found.',
@@ -311,12 +311,14 @@ let buyers = [];
 let todayCache = null;
 function enterApp(r) {
   $('#devView').hidden = true; $('#appView').hidden = false;
-  $('#devName').textContent = t('devName', { n: deviceState.name });
   buyers = r.buyers; if (!sf.date) sf.date = r.today;
   $('#staffList').innerHTML = r.staff.map(s => `<option value="${esc(s)}">`).join('');
   setSnapshot(r.snap); todayCache = r.todayShips;
   renderShip();
+  markStaff();
+  if (!$('#staff').value.trim()) { $('#staff').focus(); toast(t('needStaff')); }
 }
+function markStaff() { $('#staff').classList.toggle('empty', !$('#staff').value.trim()); $('#staff').placeholder = t('staffPh'); }
 // 5分ごと、または画面に戻ってきたときに一覧を受け取り直す
 async function refreshAll() {
   try { const r = await api('init'); if (r.snap) { setSnapshot(r.snap); todayCache = r.todayShips; showToday(); } } catch (e) {}
@@ -324,6 +326,7 @@ async function refreshAll() {
 setInterval(() => { if (!$('#appView').hidden) refreshAll(); }, 5 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#appView').hidden && Date.now() - local.at > 2 * 60 * 1000) refreshAll(); });
 $('#staff').value = localStorage.getItem('shukkaStaff') || '';
+$('#staff').addEventListener('input', markStaff);
 $('#staff').addEventListener('change', () => { localStorage.setItem('shukkaStaff', $('#staff').value.trim()); loadToday(); });
 
 function rankHtml(r) { return r ? `<span class="rank">${esc(r)}</span>` : `<span class="rank none">${esc(t('rankNone'))}</span>`; }
@@ -495,7 +498,7 @@ function applyLang() {
 }
 function toggleLang() {
   lang = lang === 'ja' ? 'en' : 'ja'; localStorage.setItem('zaikoLang', lang); applyLang();
-  if (!$('#appView').hidden) { $('#devName').textContent = t('devName', { n: deviceState.name }); renderShip(); } else checkDevice();
+  if (!$('#appView').hidden) renderShip(); else checkDevice();
 }
 $('#lang').addEventListener('click', toggleLang);
 $('#langDev').addEventListener('click', toggleLang);
