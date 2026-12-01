@@ -626,6 +626,12 @@ const T = {
   srScanBoard:{ ja: 'シリアルを記録する商品の看板のQRを読み取ってください', en: 'Scan the board QR of the item', id: 'Pindai QR papan barang' },
   srCount:   { ja: '記録したシリアル：{n}台（入荷数 {q}台）', en: 'Serials recorded: {n} (received {q})', id: 'Nomor seri tercatat: {n} (diterima {q})' },
   srNote:    { ja: '仕入先のファイルにシリアルが無い台だけ、記録してください。', en: 'Record only units without a serial in the supplier file.', id: 'Catat hanya unit tanpa nomor seri di file pemasok.' },
+  srManual2: { ja: 'シリアルを入力して「足す」を押してください', en: 'Type the serial and tap “Add”', id: 'Ketik nomor seri lalu ketuk “Tambah”' },
+  srToManual:{ ja: '⌨ バーコードが読めないときは、手で入力する', en: '⌨ Type it if the barcode cannot be read', id: '⌨ Ketik jika barcode tidak terbaca' },
+  srToReader:{ ja: 'バーコードリーダーで読む画面に戻る', en: 'Back to barcode reader', id: 'Kembali ke pembaca barcode' },
+  srReaderBtn:{ ja: '⌨ バーコードリーダーで読む', en: '⌨ Use a barcode reader', id: '⌨ Pakai pembaca barcode' },
+  srReaderOn:{ ja: '⌨ バーコードリーダーで読んでいます（押すと終わる）', en: '⌨ Reading with a barcode reader (tap to stop)', id: '⌨ Membaca dengan pembaca barcode (ketuk untuk berhenti)' },
+  srReaderNote:{ ja: 'バーコードリーダーで、PCのシリアルのバーコードを続けて読んでください（読むたびに1台記録されます）', en: 'Scan the serial barcodes one after another (each scan records one unit)', id: 'Pindai barcode nomor seri berturut-turut (tiap pindai mencatat satu unit)' },
   srCam:     { ja: '📷 シリアルのバーコードを読む', en: '📷 Scan serial barcodes', id: '📷 Pindai barcode nomor seri' },
   srManual:  { ja: 'バーコードが読めないときは、シリアルを入力', en: 'Type the serial if the barcode cannot be read', id: 'Ketik nomor seri jika barcode tidak terbaca' },
   srList:    { ja: 'この看板で記録したシリアル（新しい順）', en: 'Serials on this board (newest first)', id: 'Nomor seri di papan ini (terbaru dulu)' },
@@ -3997,20 +4003,30 @@ async function serialBoardScanned(id) {
 function renderSerial() {
   const a = state.sr, r = a.info, n = r.serials.length;
   $app.innerHTML = `<div class="card"><p class="big">${esc(r.board.name || '')}</p><p class="note">${esc(r.board.id)}</p>
-      <p style="font-size:22px;font-weight:700;margin:6px 0">${esc(t('srCount', { n: n, q: r.board.qty }))}</p>
+      <p style="font-size:22px;font-weight:700;margin:6px 0" id="srCnt2">${esc(t('srCount', { n: n, q: r.board.qty }))}</p>
       <p class="note">${esc(t('srNote'))}</p></div>
-    <div class="actions"><button class="primary" id="srCam" type="button">${esc(t('srCam'))}</button></div>
-    <div class="card"><label class="field" for="srIn">${esc(t('srManual'))}</label>
-      <div class="res"><input type="text" id="srIn" autocapitalize="characters" autocomplete="off" value="${esc(a.input)}" style="flex:1;width:auto;font-size:20px">
-      <button class="secondary" style="width:auto;padding:0 18px" type="button" id="srAdd">${esc(t('acAddOk'))}</button></div></div>
+    <div class="card" style="border:3px solid var(--amber,#e9a320)"><label class="field" for="srIn">${esc(a.manual ? t('srManual2') : t('srReaderNote'))}</label>
+      <div class="res"><input type="text" id="srIn" autocapitalize="characters" autocomplete="off" ${a.manual ? '' : 'inputmode="none"'} value="${esc(a.input)}" style="flex:1;width:auto;font-size:20px">
+      <button class="secondary" style="width:auto;padding:0 18px" type="button" id="srAdd">${esc(t('acAddOk'))}</button></div>
+      <button class="link" id="srManualBtn" type="button">${esc(a.manual ? t('srToReader') : t('srToManual'))}</button></div>
     ${n ? `<h2>${esc(t('srList'))}</h2><ul class="grp">${r.serials.map((x, i) => `<li><span class="gs"><b style="font-size:18px;letter-spacing:.5px">${esc(x.serial)}</b><br><span class="note">${esc(x.by)}　${esc(x.at)}</span></span>
       <button class="secondary" type="button" data-srd="${i}" style="width:auto;padding:0 12px">×</button></li>`).join('')}</ul>` : ''}
     <button class="link" id="srBack" type="button">${esc(t('back'))}</button>`;
   const inp = document.getElementById('srIn');
   inp.oninput = () => { a.input = inp.value; };
-  inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); serialAdd(inp.value); } };
+  inp.onkeydown = e => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    {   // すぐ欄を空けて次を読めるようにし、裏で記録する（画面は描き直さない）
+      const v = inp.value; inp.value = ''; a.input = '';
+      serialAdd(v, true).then(() => { const c = document.getElementById('srCnt2'); if (c && state.sr) c.textContent = t('srCount', { n: state.sr.info.serials.length, q: state.sr.info.board.qty }); inp.focus(); });
+    }
+  };
   document.getElementById('srAdd').onclick = () => serialAdd(inp.value);
-  document.getElementById('srCam').onclick = openSerialCam;
+  // ふだんはバーコードリーダー（読むと文字とEnterが入る機械）で読む：入力欄にいつもカーソルを置き、画面のキーボードは出さない
+  //   「手で入力する」を押したときだけ、画面のキーボードを出す
+  document.getElementById('srManualBtn').onclick = () => { a.manual = !a.manual; render(); };
+  setTimeout(() => { const el = document.getElementById('srIn'); if (el) el.focus(); }, 50);
   $app.querySelectorAll('[data-srd]').forEach(b => b.onclick = async () => {
     const x = r.serials[+b.dataset.srd];
     if (!confirm(t('srDelAsk', { s: x.serial }))) return;
