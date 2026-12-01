@@ -607,9 +607,9 @@ const T = {
   mgGo:      { ja: '🔗 まとめる', en: '🔗 Merge', id: '🔗 Gabung' },
   mgAsk:     { ja: '{f} を {to} にまとめます。元に戻せません。よろしいですか？', en: 'Merge {f} into {to}? This cannot be undone.', id: 'Gabung {f} ke {to}? Tidak bisa dibatalkan.' },
   mgDone:    { ja: '{f} を {to} にまとめました。案件管理で Ctrl+Shift+N を実行してください', en: 'Merged {f} into {to}. Run Ctrl+Shift+N in the lot file', id: '{f} digabung ke {to}. Jalankan Ctrl+Shift+N di file lot' },
-  aiTitle:   { ja: '端数を合わせて、シールを貼る', en: 'Merge partials and label boxes', id: 'Gabung sisa dan beri label' },
-  aiNote:    { ja: '満杯にならない端数のACは、今すぐ、そのメーカーのパレットの端数の箱に入れてください（記録も、パレットへ移しました）。満杯の箱と、新しくできた端数の箱には、下でシールを印刷して貼ります。', en: 'Put the partial ACs into the maker pallet’s partial box now (records moved). Print labels below for full boxes and new partial boxes.', id: 'Masukkan AC sisa ke kotak sisa palet merek sekarang (catatan dipindah). Cetak label di bawah untuk kotak penuh dan kotak sisa baru.' },
-  aiFull:    { ja: '満杯の箱 {f}箱（{b}個入り）にシールを貼る。', en: 'Label {f} full boxes ({b} each). ', id: 'Beri label {f} kotak penuh ({b}). ' },
+  aiTitle:   { ja: 'パレットに移して、シールを貼る', en: 'Merge partials and label boxes', id: 'Gabung sisa dan beri label' },
+  aiNote:    { ja: '入荷したACは、今すぐ全部そのメーカーのパレットに移してください（記録も、パレットへ移しました。ロットのACの看板はいりません）。満杯の箱と新しくできた端数の箱には、下でシールを印刷して貼ります。端数は、パレットの端数の箱に合わせて、シールのマスを書き直します。', en: 'Put the partial ACs into the maker pallet’s partial box now (records moved). Print labels below for full boxes and new partial boxes.', id: 'Masukkan AC sisa ke kotak sisa palet merek sekarang (catatan dipindah). Cetak label di bawah untuk kotak penuh dan kotak sisa baru.' },
+  aiFull:    { ja: '満杯の箱 {f}箱（{b}個入り）にシールを貼って、{p} に置く。', en: 'Label {f} full boxes ({b} each) and put them on {p}. ', id: 'Beri label {f} kotak penuh ({b}) dan taruh di {p}. ' },
   aiNoRest:  { ja: '端数はありません', en: 'No partial', id: 'Tidak ada sisa' },
   aiNewRest: { ja: '端数 {r}個 は、新しい端数の箱にして {p} に置く（シールを印刷します）', en: 'Make a new partial box of {r} on {p} (label printed)', id: 'Buat kotak sisa baru {r} di {p} (label dicetak)' },
   aiMerge:   { ja: '端数 {r}個 を、{p} の端数の箱（{a}個）に入れる → {c}個（シールのマスに {c} と書き直す）', en: 'Put {r} into {p}’s partial box ({a}) → {c} (rewrite the label)', id: 'Masukkan {r} ke kotak sisa {p} ({a}) → {c} (tulis ulang label)' },
@@ -617,11 +617,26 @@ const T = {
   aiMergeOver:{ ja: '端数 {r}個 を、{p} の端数の箱（{a}個）に入れる → 満杯 {b}個（シールのマスに {b} と書き直す）。入りきらない {c}個 は、新しい端数の箱にする（シールを印刷します）', en: 'Put {r} into {p}’s partial box ({a}) → full {b} (rewrite). The remaining {c} go in a new partial box (label printed)', id: 'Masukkan {r} ke kotak sisa {p} ({a}) → penuh {b} (tulis ulang). Sisa {c} ke kotak sisa baru (label dicetak)' },
   aiOneMerge:{ ja: '1箱の個数が決まっていません。このAC {n}個を、{p} の同じ種類の箱（{a}個）に入れる → {c}個（シールのマスを書き直す）。入りきらなければ、1箱の個数を決めてください', en: 'No number per box yet. Put these {n} into the same type’s box on {p} ({a}) → {c} (rewrite)', id: 'Jumlah per kotak belum diatur. Masukkan {n} ke kotak jenis sama di {p} ({a}) → {c} (tulis ulang)' },
   aiOneNew:  { ja: '1箱の個数が決まっていません。このAC {n}個を1つの箱にして {p} に置く（シールを印刷します）', en: 'No number per box yet. Put these {n} in one box on {p} (label printed)', id: 'Jumlah per kotak belum diatur. Satukan {n} dalam satu kotak di {p} (label dicetak)' },
-  aiNoPallet:{ ja: '{t} のメーカーのパレットが決まっていないので、端数は合わせていません（「ACのパレット」シートで決めてください）', en: 'No pallet for the maker of {t}; partial not merged', id: 'Belum ada palet untuk merek {t}; sisa tidak digabung' },
+  aiNoPallet:{ ja: '{t} のメーカーのパレットが決まっていないので、パレットに移していません（「ACのパレット」シートで決めてから、入荷数を保存し直してください）', en: 'No pallet for the maker of {t}; partial not merged', id: 'Belum ada palet untuk merek {t}; sisa tidak digabung' },
   aiLabels:  { ja: '印刷するシール：{n}枚', en: 'Labels to print: {n}', id: 'Label dicetak: {n}' },
   aiNoLabel: { ja: '新しく貼るシールはありません（写真がまだ無い種類は、「シールの印刷待ち」で写真を撮ってから印刷してください）', en: 'No new labels (types without photos: take a photo in “Labels waiting”)', id: 'Tidak ada label baru (jenis tanpa foto: ambil foto di “Label menunggu”)' },
   aiEnd:     { ja: '終わる（シールはあとで「シールの印刷待ち」から出す）', en: 'Finish (print labels later from “Labels waiting”)', id: 'Selesai (cetak label nanti dari “Label menunggu”)' },
   aiEndAsk:  { ja: 'シールを「印刷済み」にしないで終わります。シールは「シールの印刷待ち」に残ります。よろしいですか？', en: 'Finish without marking labels printed? They stay in “Labels waiting”.', id: 'Selesai tanpa menandai label dicetak? Tetap di “Label menunggu”.' },
+  modeSerial:{ ja: '🔢 シリアルを記録する（荷受け）', en: '🔢 Record serials (receiving)', id: '🔢 Catat nomor seri (penerimaan)' },
+  srScanBoard:{ ja: 'シリアルを記録する商品の看板のQRを読み取ってください', en: 'Scan the board QR of the item', id: 'Pindai QR papan barang' },
+  srCount:   { ja: '記録したシリアル：{n}台（入荷数 {q}台）', en: 'Serials recorded: {n} (received {q})', id: 'Nomor seri tercatat: {n} (diterima {q})' },
+  srNote:    { ja: '仕入先のファイルにシリアルが無い台だけ、記録してください。', en: 'Record only units without a serial in the supplier file.', id: 'Catat hanya unit tanpa nomor seri di file pemasok.' },
+  srCam:     { ja: '📷 シリアルのバーコードを読む', en: '📷 Scan serial barcodes', id: '📷 Pindai barcode nomor seri' },
+  srManual:  { ja: 'バーコードが読めないときは、シリアルを入力', en: 'Type the serial if the barcode cannot be read', id: 'Ketik nomor seri jika barcode tidak terbaca' },
+  srList:    { ja: 'この看板で記録したシリアル（新しい順）', en: 'Serials on this board (newest first)', id: 'Nomor seri di papan ini (terbaru dulu)' },
+  srDelAsk:  { ja: 'シリアル {s} の記録を消します。よろしいですか？', en: 'Delete serial {s}?', id: 'Hapus nomor seri {s}?' },
+  srShort:   { ja: 'シリアルが短すぎます', en: 'The serial is too short', id: 'Nomor seri terlalu pendek' },
+  srAdded:   { ja: '{s} を記録しました（{n}台／{q}台）', en: 'Recorded {s} ({n}/{q})', id: '{s} tercatat ({n}/{q})' },
+  srCamNote: { ja: 'PCのシリアルのバーコードを、黄色の枠の中に横向きに入れてください。読むたびに1台ずつ記録されます。', en: 'Put the serial barcode horizontally inside the yellow frame. Each read records one unit.', id: 'Letakkan barcode nomor seri secara horizontal di bingkai kuning. Tiap baca mencatat satu unit.' },
+  srLastL:   { ja: '最後に読んだシリアル：', en: 'Last read: ', id: 'Terakhir dibaca: ' },
+  srCamEnd:  { ja: '読み取りを終える', en: 'Stop scanning', id: 'Selesai memindai' },
+  srCamErr:  { ja: 'カメラを開けませんでした', en: 'Could not open the camera', id: 'Kamera tidak bisa dibuka' },
+  srNoReader:{ ja: 'このブラウザではバーコードを読めません。シリアルを手で入力してください', en: 'This browser cannot read barcodes. Type the serials', id: 'Browser ini tidak bisa membaca barcode. Ketik nomor seri' },
   acCtTitle: { ja: '棚卸し（ACの種類ごと）', en: 'Count (by AC type)', id: 'Stok opname (per jenis AC)' },
   acCtNote:  { ja: 'ACはすべてパレットに移してから数えます。「数えたACを足す」で種類を選び、「1箱の個数 × 箱の数 ＋ 端数の箱」で入れてください。数えた数がそのメーカーのパレットの数になり、ほかの場所（ロットなど）の記録は0になります。', en: 'Count after moving all ACs to pallets. Add each type and enter the count. It becomes the maker pallet\'s stock; other places are set to 0.', id: 'Hitung setelah semua AC dipindah ke palet. Tambah tiap jenis dan isi jumlahnya. Menjadi stok palet merek; tempat lain jadi 0.' },
   acCtAdd:   { ja: '＋ 数えたACを足す', en: '+ Add a counted AC', id: '+ Tambah AC yang dihitung' },
@@ -1013,6 +1028,11 @@ function handleCode(code) {
   if (!code) return alert(t('qrFail'));
   if (code.type === 'ec') { toast(t('ecMove')); location.href = 'index.html?no=' + encodeURIComponent(code.no); return; }
   if (code.type === 'acPlace') return handleAcPlace(code.id);   // ACの看板・パレットの看板
+  if (scanPurpose === 'serialBoard') {   // シリアルを記録する：看板のQRを読む
+    scanPurpose = 'any';
+    if (code.type !== 'board') { alert(t('qrWrong')); return goHome(); }
+    return serialBoardScanned(code.id);
+  }
   if (scanPurpose === 'mergeFrom' || scanPurpose === 'mergeTo') {   // 看板をまとめる：看板のQRを読む
     if (code.type !== 'board') { alert(t('qrWrong')); return openScanner(scanPurpose === 'mergeFrom' ? t('mgScanFrom') : t('mgScanTo', { id: (state.merge || {}).from || '' })); }
     return mergeScanned(code.id);
@@ -1501,7 +1521,7 @@ function render() {
               board: renderBoard, unit: renderUnit, cat: renderCat, sym: renderSym, mark: renderMark,
               grade: renderGrade, repair: renderRepair, photo: renderSym, stock: renderStock, gradeMany: renderGradeMany, spec: renderSpec, acLots: renderAcLots, ac: renderAc, acPrint: renderAcPrint,
               acMenu: renderAcMenu, acPlace: renderAcPlace, acMove: renderAcMove, acCount: renderAcCount, acPallets: renderAcPallets,
-              acBox: renderAcBox, acCountType: renderAcCountType, acCtLabels: renderAcCtLabels, acQueue: renderAcQueue, acInDone: renderAcInDone, acReissue: renderAcReissue, ptMenu: renderPtMenu, merge: renderMerge, ptEdit: renderPtEdit, ptStock: renderPtStock, acTc: renderAcTc, acBulk: renderAcBulk, pickAc: renderPickAc, pickAcQty: renderPickAcQty, pickAcAll: renderPickAcAll, pickAcTake: renderPickAcTake,
+              acBox: renderAcBox, acCountType: renderAcCountType, acCtLabels: renderAcCtLabels, acQueue: renderAcQueue, acInDone: renderAcInDone, acReissue: renderAcReissue, ptMenu: renderPtMenu, merge: renderMerge, serial: renderSerial, serialCam: renderSerialCam, ptEdit: renderPtEdit, ptStock: renderPtStock, acTc: renderAcTc, acBulk: renderAcBulk, pickAc: renderPickAc, pickAcQty: renderPickAcQty, pickAcAll: renderPickAcAll, pickAcTake: renderPickAcTake,
               shipList: renderShipList, ship: renderShip, shipItem: renderShipItem,
               batchCount: renderBatchCount, batch: renderBatch,
               gradeBoard: renderGradeBoard, slipList: renderSlipList, slipPrint: renderSlipPrint,
@@ -1562,6 +1582,8 @@ function goBack() {
   else if (S === 'acReissue') { state.screen = 'acQueue'; }
   else if (S === 'ptMenu') { state.screen = 'home'; }
   else if (S === 'merge') { state.merge = null; state.screen = 'home'; }
+  else if (S === 'serial') { state.sr = null; state.screen = 'home'; }
+  else if (S === 'serialCam') { closeSerialCam(); return; }
   else if (S === 'ptEdit' || S === 'ptStock') { if (state.pt) state.pt.ed = null; state.screen = 'ptMenu'; }
   else if (S === 'acTc') { const tc = state.acTc; state.acTc = null; state.screen = tc ? tc.back : 'acMenu'; }
   else if (S === 'acBulk') { state.acBulk = null; state.screen = 'acMenu'; }
@@ -1586,7 +1608,8 @@ function goHome() {
   if (NAV_EDITING.includes(S) && hasUnsaved() && !confirm(t('leaveAsk'))) return;
   stopCamera();
   resetEdit();
-  state.spec = null; state.ac = null; state.acLots = null; state.acPlace = null; state.acMove = null; state.acCount = null; state.acPallets = null; state.acPrint = null; state.acTc = null; state.acBulk = null; state.acBox = null; state.acCt = null; state.acCl = null; state.acQ = null; state.stock = null; state.grpEdit = null; state.ship = null; state.batch = null; state.slip = null; state.pick = null; state.sd = null;
+  state.spec = null; state.ac = null; state.acLots = null; state.acPlace = null; state.acMove = null; state.acCount = null; state.acPallets = null; state.acPrint = null; state.acTc = null; state.acBulk = null; state.acBox = null; state.acCt = null; state.acCl = null; state.acQ = null; state.sr = null;
+  if (srTimer) { clearInterval(srTimer); srTimer = null; } if (srStream) { srStream.getTracks().forEach(tr => tr.stop()); srStream = null; } state.stock = null; state.grpEdit = null; state.ship = null; state.batch = null; state.slip = null; state.pick = null; state.sd = null;
   scanPurpose = 'any'; scanBack = 'home';
   state.screen = 'home';
   render(); window.scrollTo(0, 0);
@@ -1642,6 +1665,7 @@ function renderHome() {
       <button class="primary" id="acBtn" type="button">${esc(t('modeAc'))}</button>
       <button class="primary" id="ptBtn" type="button">${esc(t('modeParts'))}</button>
       <button class="secondary" id="mgBtn" type="button">${esc(t('modeMerge'))}</button>
+      <button class="primary" id="srBtn" type="button">${esc(t('modeSerial'))}</button>
       <button class="primary" id="gradeBtn" type="button">${esc(t('modeGrade'))}</button>
       <button class="primary" id="slipListBtn" type="button">${esc(t('modeSlip'))}</button>
       <button class="primary" id="stockBtn" type="button">${esc(t('modeStock'))}</button>
@@ -1657,6 +1681,7 @@ function renderHome() {
   document.getElementById('acBtn').onclick = acMenu;
   document.getElementById('ptBtn').onclick = openPartsMenu;
   document.getElementById('mgBtn').onclick = openMerge;
+  document.getElementById('srBtn').onclick = openSerial;
   document.getElementById('shipBtn').onclick = openShipFiles;
   document.getElementById('pickBtn').onclick = openPickLists;
   document.getElementById('gradeBtn').onclick = gradeScan;
@@ -3891,7 +3916,7 @@ function acInText(x) {
   const T = acTypeText(x), b = x.per, r = x.rest;
   if (x.noPallet) return t('aiNoPallet', { t: T });
   if (b > 0) {
-    const head = x.full ? t('aiFull', { f: x.full, b: b }) : '';
+    const head = x.full ? t('aiFull', { f: x.full, b: b, p: x.pallet }) : '';
     if (!r) return head + t('aiNoRest');
     if (!x.palRest) return head + t('aiNewRest', { r: r, p: x.pallet });
     const c = x.palRest + r;
@@ -3901,17 +3926,33 @@ function acInText(x) {
   }
   return x.palN ? t('aiOneMerge', { n: x.n, p: x.pallet, a: x.palN, c: x.palN + x.n }) : t('aiOneNew', { n: x.n, p: x.pallet });
 }
+// 入荷したACで、新しくシールが要る箱（満杯の箱と、新しくできた端数の箱）を、指示の内容から決める
+//   合わせた端数の箱は、シールのマスを書き直すので数えない
+function acInLabels(x) {
+  const out = [], b = x.per;
+  if (x.noPallet || !x.n) return out;
+  if (b > 0) {
+    for (let i = 0; i < x.full; i++) out.push(b);
+    if (x.rest) {
+      if (!x.palRest) out.push(x.rest);                                  // パレットに端数の箱が無い → 新しい端数の箱
+      else if (x.palRest + x.rest > b) out.push(x.palRest + x.rest - b);  // 入りきらない分 → 新しい端数の箱
+    }
+  } else if (!x.palN) out.push(x.n);                                     // 1箱の個数が未定で、パレットに同じ種類が無い → 新しい箱
+  return out;
+}
 async function openAcInDone(lot, plan) {
-  let labels = [], used = [];
-  try {
-    const q = await call('kAcLabelQueue', [state.deviceId], 'loading');
-    const keys = new Set(plan.map(x => acKey(x.maker, x.conn, x.w)));
-    const places = new Set([lot].concat(plan.map(x => x.pallet).filter(Boolean)));
-    q.items.filter(x => places.has(x.place) && keys.has(acKey(x.maker, x.conn, x.w)) && acQReady(x)).forEach(x => {
-      x.labels.forEach(v => labels.push({ b: x, n: v }));
-      used.push({ place: x.place, maker: x.maker, conn: x.conn, w: x.w, count: x.labels.length });
-    });
-  } catch (e) {}
+  let labels = [], used = [], photos = null;
+  try { photos = (await call('kAcLabelQueue', [state.deviceId], 'loading')).items; } catch (e) {}
+  plan.forEach(x => {
+    const ls = acInLabels(x);
+    if (!ls.length) return;
+    const b = { maker: x.maker, conn: x.conn, w: x.w, per: x.per, place: x.pallet, label: x.pallet };
+    // 写真がまだ無い種類（タイプC・四角口を除く）は、ここでは印刷しない（シールの印刷待ちで写真を撮ってから）
+    const q = (photos || []).find(y => y.place === x.pallet && acKey(y.maker, y.conn, y.w) === acKey(x.maker, x.conn, x.w));
+    if (q && !acQReady(q)) return;
+    ls.forEach(v => labels.push({ b: b, n: v }));
+    used.push({ place: x.pallet, maker: x.maker, conn: x.conn, w: x.w, count: ls.length });
+  });
   state.acIn = { lot: lot, plan: plan, labels: labels, used: used, start: String(acQNextPos()), printed: false };
   state.screen = 'acInDone'; render(); window.scrollTo(0, 0);
 }
@@ -3950,6 +3991,133 @@ function renderAcInDone() {
     if (a.labels.length && !confirm(t('aiEndAsk'))) return;
     state.acIn = null; openAcLots(false);
   };
+}
+
+// ===============================================================
+// 🔢 シリアルを記録する（荷受け。仕入先のファイルにシリアルが無い台）
+//   看板のQRを読む → PCのシリアルのバーコードを続けて読む（読むたびに1台記録）。手で入れてもよい
+//   バーコードは、ブラウザの BarcodeDetector（Androidの Chrome など）で読む。無いときは ZXing を読み込んで使う
+// ===============================================================
+function openSerial() { scanPurpose = 'serialBoard'; scanBack = 'home'; openScanner(t('srScanBoard')); }
+async function serialBoardScanned(id) {
+  try {
+    const r = await call('kSerialLoad', [state.deviceId, normId(id)], 'loading');
+    state.sr = { info: r, input: '', last: '' };
+    state.screen = 'serial'; render(); window.scrollTo(0, 0);
+  } catch (e) { alert(t('errLoad') + '\n' + (e.message || e)); goHome(); }
+}
+function renderSerial() {
+  const a = state.sr, r = a.info, n = r.serials.length;
+  $app.innerHTML = `<div class="card"><p class="big">${esc(r.board.name || '')}</p><p class="note">${esc(r.board.id)}</p>
+      <p style="font-size:22px;font-weight:700;margin:6px 0">${esc(t('srCount', { n: n, q: r.board.qty }))}</p>
+      <p class="note">${esc(t('srNote'))}</p></div>
+    <div class="actions"><button class="primary" id="srCam" type="button">${esc(t('srCam'))}</button></div>
+    <div class="card"><label class="field" for="srIn">${esc(t('srManual'))}</label>
+      <div class="res"><input type="text" id="srIn" autocapitalize="characters" autocomplete="off" value="${esc(a.input)}" style="flex:1;width:auto;font-size:20px">
+      <button class="secondary" style="width:auto;padding:0 18px" type="button" id="srAdd">${esc(t('acAddOk'))}</button></div></div>
+    ${n ? `<h2>${esc(t('srList'))}</h2><ul class="grp">${r.serials.map((x, i) => `<li><span class="gs"><b style="font-size:18px;letter-spacing:.5px">${esc(x.serial)}</b><br><span class="note">${esc(x.by)}　${esc(x.at)}</span></span>
+      <button class="secondary" type="button" data-srd="${i}" style="width:auto;padding:0 12px">×</button></li>`).join('')}</ul>` : ''}
+    <button class="link" id="srBack" type="button">${esc(t('back'))}</button>`;
+  const inp = document.getElementById('srIn');
+  inp.oninput = () => { a.input = inp.value; };
+  inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); serialAdd(inp.value); } };
+  document.getElementById('srAdd').onclick = () => serialAdd(inp.value);
+  document.getElementById('srCam').onclick = openSerialCam;
+  $app.querySelectorAll('[data-srd]').forEach(b => b.onclick = async () => {
+    const x = r.serials[+b.dataset.srd];
+    if (!confirm(t('srDelAsk', { s: x.serial }))) return;
+    try { a.info = await call('kSerialDelete', [state.deviceId, r.board.id, x.serial], 'saving'); render(); }
+    catch (e) { alert(t('errSave') + '\n' + (e.message || e)); }
+  });
+  document.getElementById('srBack').onclick = goBack;
+}
+async function serialAdd(v, fromCam) {
+  const a = state.sr, sn = String(v || '').normalize('NFKC').replace(/\s+/g, '').toUpperCase();
+  if (sn.length < 4) { if (!fromCam) alert(t('srShort')); return false; }
+  try {
+    a.info = await call('kSerialAdd', [state.deviceId, a.info.board.id, sn], fromCam ? null : 'saving');
+    a.input = ''; a.last = sn;
+    toast(t('srAdded', { s: sn, n: a.info.serials.length, q: a.info.board.qty }));
+    try { if (navigator.vibrate) navigator.vibrate(80); } catch (e) {}
+    if (!fromCam) render();
+    return true;
+  } catch (e) { alert(t('errSave') + '\n' + (e.message || e)); return false; }
+}
+// ---- シリアルのバーコードを読むカメラ ----
+let srStream = null, srTimer = null, srZx = null;
+function loadZxing() {
+  if (window.ZXing) return Promise.resolve();
+  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js'; s.onload = res; s.onerror = () => rej(new Error('ZXing')); document.head.appendChild(s); });
+}
+async function openSerialCam() {
+  state.screen = 'serialCam'; render();
+  const v = document.getElementById('srVideo');
+  try {
+    srStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+    v.srcObject = srStream; await v.play();
+  } catch (e) { alert(t('srCamErr') + '\n' + (e.message || e)); return closeSerialCam(); }
+  let detect = null;
+  if ('BarcodeDetector' in window) {
+    try {
+      const fm = await window.BarcodeDetector.getSupportedFormats();
+      const want = ['code_128', 'code_39', 'code_93', 'codabar', 'ean_13', 'ean_8', 'upc_a', 'itf', 'data_matrix', 'qr_code'].filter(f => fm.includes(f));
+      const bd = new window.BarcodeDetector({ formats: want });
+      detect = async () => { const r = await bd.detect(v); return r.map(x => x.rawValue); };
+    } catch (e) { detect = null; }
+  }
+  if (!detect) {
+    try {
+      await loadZxing();
+      srZx = new ZXing.MultiFormatReader();
+      const hints = new Map();
+      hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [ZXing.BarcodeFormat.CODE_128, ZXing.BarcodeFormat.CODE_39, ZXing.BarcodeFormat.CODE_93, ZXing.BarcodeFormat.ITF, ZXing.BarcodeFormat.EAN_13, ZXing.BarcodeFormat.DATA_MATRIX, ZXing.BarcodeFormat.QR_CODE]);
+      hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
+      srZx.setHints(hints);
+      const cv = document.createElement('canvas');
+      detect = async () => {
+        cv.width = v.videoWidth; cv.height = v.videoHeight;
+        if (!cv.width) return [];
+        cv.getContext('2d').drawImage(v, 0, 0);
+        try {
+          const src = new ZXing.HTMLCanvasElementLuminanceSource(cv), bmp = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(src));
+          return [srZx.decode(bmp).getText()];
+        } catch (e) { return []; }
+      };
+    } catch (e) { alert(t('srNoReader')); return closeSerialCam(); }
+  }
+  let busy = false, lastV = '', lastT = 0;
+  srTimer = setInterval(async () => {
+    if (busy || state.screen !== 'serialCam') return;
+    busy = true;
+    try {
+      const vals = (await detect()).map(x => String(x || '').trim()).filter(x => x.length >= 4 && !/^https?:/i.test(x));
+      const val = vals[0];
+      if (val && !(val === lastV && Date.now() - lastT < 4000)) {   // 同じバーコードを続けて何度も読まないように
+        lastV = val; lastT = Date.now();
+        const sn = val.normalize('NFKC').replace(/\s+/g, '').toUpperCase();
+        const el = document.getElementById('srLast'); if (el) el.textContent = sn;
+        await serialAdd(sn, true);
+        const c = document.getElementById('srCnt'); if (c) c.textContent = t('srCount', { n: state.sr.info.serials.length, q: state.sr.info.board.qty });
+      }
+    } catch (e) {}
+    busy = false;
+  }, 350);
+}
+function closeSerialCam() {
+  if (srTimer) { clearInterval(srTimer); srTimer = null; }
+  if (srStream) { srStream.getTracks().forEach(tr => tr.stop()); srStream = null; }
+  state.screen = 'serial'; render(); window.scrollTo(0, 0);
+}
+function renderSerialCam() {
+  const r = state.sr.info;
+  $app.innerHTML = `<div class="card"><p class="big" style="margin:0">${esc(r.board.name || '')}</p>
+      <p style="font-size:20px;font-weight:700;margin:4px 0" id="srCnt">${esc(t('srCount', { n: r.serials.length, q: r.board.qty }))}</p>
+      <p class="note">${esc(t('srCamNote'))}</p></div>
+    <div style="position:relative;background:#000;border-radius:12px;overflow:hidden"><video id="srVideo" playsinline muted style="width:100%;display:block"></video>
+      <div style="position:absolute;left:8%;right:8%;top:40%;height:20%;border:3px solid #f3b33d;border-radius:8px;pointer-events:none"></div></div>
+    <p class="note">${esc(t('srLastL'))}<b id="srLast" style="font-size:18px">${esc(state.sr.last || '-')}</b></p>
+    <div class="actions"><button class="primary" id="srCamEnd" type="button">${esc(t('srCamEnd'))}</button></div>`;
+  document.getElementById('srCamEnd').onclick = closeSerialCam;
 }
 
 // ===============================================================
