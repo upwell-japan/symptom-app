@@ -302,7 +302,7 @@ const T = {
   toBoard:   { ja: 'この台の看板を開く', en: 'Open this board', id: 'Buka papan ini' },
   modeSym:   { ja: '🔍 症状を入力する', en: '🔍 Enter defects', id: '🔍 Input cacat' },
   modeSpec:  { ja: '📝 スペックを入力する', en: '📝 Enter specs', id: '📝 Input spesifikasi' },
-  modeAc:    { ja: '🔌 AC（入荷・パレット・棚卸し）', en: '🔌 AC (arrival, pallet, count)', id: '🔌 AC (masuk, palet, stok opname)' },
+  modeAc:    { ja: '🔌 AC（入荷・シール）', en: '🔌 AC (arrival, labels)', id: '🔌 AC (masuk, label)' },
   boardRetired:{ ja: '看板 {id} は使われていない看板です（案件管理で消されました）。正しい看板のQRを読み取ってください。', en: 'Board {id} is no longer used (removed in the case file). Scan the correct board.', id: 'Papan {id} tidak dipakai lagi (dihapus). Pindai papan yang benar.' },
   retiredNote:{ ja: 'この看板は使われていません（案件管理で消されました）。登録されている台は、下の「台を別の看板へ移す」で、正しい看板へ移してください。', en: 'This board is no longer used. Move its units to the correct board below.', id: 'Papan ini tidak dipakai lagi. Pindahkan unitnya ke papan yang benar di bawah.' },
   moveTitle: { ja: '台を選んで、別の看板へ移す・分類を変える', en: 'Move units to another board', id: 'Pindahkan unit ke papan lain' },
@@ -637,6 +637,7 @@ const T = {
   srCamEnd:  { ja: '読み取りを終える', en: 'Stop scanning', id: 'Selesai memindai' },
   srCamErr:  { ja: 'カメラを開けませんでした', en: 'Could not open the camera', id: 'Kamera tidak bisa dibuka' },
   srNoReader:{ ja: 'このブラウザではバーコードを読めません。シリアルを手で入力してください', en: 'This browser cannot read barcodes. Type the serials', id: 'Browser ini tidak bisa membaca barcode. Ketik nomor seri' },
+  acBoardGone:{ ja: 'ロットのACの看板は、使わなくなりました。ACは入荷数を保存したときにパレットへ移しています', en: 'Lot AC boards are no longer used. ACs move to pallets when the arrival count is saved', id: 'Papan AC lot tidak dipakai lagi. AC pindah ke palet saat jumlah masuk disimpan' },
   acCtTitle: { ja: '棚卸し（ACの種類ごと）', en: 'Count (by AC type)', id: 'Stok opname (per jenis AC)' },
   acCtNote:  { ja: 'ACはすべてパレットに移してから数えます。「数えたACを足す」で種類を選び、「1箱の個数 × 箱の数 ＋ 端数の箱」で入れてください。数えた数がそのメーカーのパレットの数になり、ほかの場所（ロットなど）の記録は0になります。', en: 'Count after moving all ACs to pallets. Add each type and enter the count. It becomes the maker pallet\'s stock; other places are set to 0.', id: 'Hitung setelah semua AC dipindah ke palet. Tambah tiap jenis dan isi jumlahnya. Menjadi stok palet merek; tempat lain jadi 0.' },
   acCtAdd:   { ja: '＋ 数えたACを足す', en: '+ Add a counted AC', id: '+ Tambah AC yang dihitung' },
@@ -712,7 +713,7 @@ const T = {
   pickAcFromP:{ ja: '{p} から出す', en: 'Take from {p}', id: 'Ambil dari {p}' },
   pickAcScanLot:{ ja: '📷 ロットのACの看板を読み取る', en: '📷 Scan the lot AC board', id: '📷 Pindai papan AC lot' },
   pickAcShort:{ ja: 'ACの在庫が {n}個 足りません（パレット {p} にもありません）', en: '{n} ACs short (none on pallet {p})', id: 'AC kurang {n} (tidak ada di palet {p})' },
-  pickAcUnknown:{ ja: 'この機種のACの種類（口型・W）が決まっていません。出すACの看板を読んで、種類を選んでください（{n}個）', en: 'AC type of this model is unknown. Scan the AC board and choose the type ({n})', id: 'Jenis AC model ini belum ditentukan. Pindai papan AC dan pilih jenisnya ({n})' },
+  pickAcUnknown:{ ja: 'この機種のACの種類（口型・W）が決まっていません。下のパレットのボタンから、出すACのパレットを選んで、種類を選んでください（{n}個）', en: 'AC type of this model is unknown. Scan the AC board and choose the type ({n})', id: 'Jenis AC model ini belum ditentukan. Pindai papan AC dan pilih jenisnya ({n})' },
   pickAcScanBtn:{ ja: '📷 ACの看板を読み取る', en: '📷 Scan the AC board', id: '📷 Pindai papan AC' },
   pickAcScanDesc:{ ja: '{l} のACの看板を読み取ってください', en: 'Scan the AC board of {l}', id: 'Pindai papan AC {l}' },
   pickAcScanAny:{ ja: '出すACのロットの看板を読み取ってください（パレットから出すときは、前の画面でパレットを押してください）', en: 'Scan the lot AC board (for pallets, tap the pallet on the previous screen)', id: 'Pindai papan AC lot (untuk palet, ketuk palet di layar sebelumnya)' },
@@ -989,7 +990,7 @@ function start() {
     try { localStorage.setItem(LS_KMASTER, JSON.stringify(r.master)); } catch (e) {}
     if (INIT.s) return openSeal(INIT.s);
     if (INIT.k) return openBoard(INIT.k);
-    if (INIT.ac) { state.screen = 'home'; render(); return openAcPlace(normId(INIT.ac)); }
+    if (INIT.ac) { state.screen = 'home'; render(); alert(t('acBoardGone')); return; }
     state.screen = 'home'; render();
   }).catch(e => { state.error = String(e.message || e); state.screen = 'error'; render(); });
 }
@@ -1027,7 +1028,7 @@ let scanPurpose = 'any';
 function handleCode(code) {
   if (!code) return alert(t('qrFail'));
   if (code.type === 'ec') { toast(t('ecMove')); location.href = 'index.html?no=' + encodeURIComponent(code.no); return; }
-  if (code.type === 'acPlace') return handleAcPlace(code.id);   // ACの看板・パレットの看板
+  if (code.type === 'acPlace') { scanPurpose = 'any'; alert(t('acBoardGone')); return goHome(); }   // ロットのACの看板は使わなくなった
   if (scanPurpose === 'serialBoard') {   // シリアルを記録する：看板のQRを読む
     scanPurpose = 'any';
     if (code.type !== 'board') { alert(t('qrWrong')); return goHome(); }
@@ -2541,8 +2542,7 @@ function renderAc() {
   $app.innerHTML = `<div class="card"><p class="big">${esc(acLotName(r.lot))}　<small>${esc(r.lot)}</small></p>
       <p class="note">${esc(t('acLotInfo', { d: r.date, s: r.supplier, n: r.boards }))}</p>
       ${done.length ? `<p class="note"><b style="font-size:20px">${esc(t('acTotal', { n: done.reduce((s2, x) => s2 + (Number(x.n) || 0), 0), w: last.by || '', t: last.at || '' }))}</b></p>`
-                    : `<p class="warn">${esc(t('acNone'))}</p>`}
-      <div class="actions"><button class="secondary" id="acPrint" type="button">${esc(t('acPrintBtn'))}</button></div></div>
+                    : `<p class="warn">${esc(t('acNone'))}</p>`}</div>
     <h2>${esc(t('acTitle'))}</h2>
     ${a.types.map(rowHtml).join('')}
     ${(r.unknown || []).length ? `<div class="card"><p class="warn">${esc(t('acUnkLeft', { n: r.unknown.length }))}</p><div class="actions"><button class="secondary" id="acToSpec" type="button">${esc(t('acModeSpec'))}</button></div></div>` : ''}
@@ -2569,10 +2569,6 @@ function renderAc() {
   };
   document.getElementById('acSave').onclick = saveAc;
   document.getElementById('acBack').onclick = goBack;
-  document.getElementById('acPrint').onclick = () => {
-    if (a.dirty && !confirm(t('acLeave'))) return;
-    openAcPrint({ kind: 'lot', lot: r.lot, date: r.date, supplier: r.supplier }, 'ac');
-  };
 }
 // ロットの見せ方：261030SBF → 【261030】SBF（ロットファイルの名前と同じ形）
 function acLotName(lot) { const m = String(lot || '').match(/^(\d{6})(.*)$/); return m ? '【' + m[1] + '】' + m[2] : String(lot || ''); }
@@ -2610,18 +2606,12 @@ function renderAcMenu() {
   $app.innerHTML = `<div class="card"><p class="big">${esc(t('acMenuT'))}</p>
     <div class="modes">
       <button class="primary" id="acmIn" type="button">${esc(t('acmIn'))}</button>
-      <button class="primary" id="acmMove" type="button">${esc(t('acmMove'))}</button>
-      <button class="primary" id="acmCount" type="button">${esc(t('acmCount'))}</button>
-      <button class="primary" id="acmView" type="button">${esc(t('acmView'))}</button>
-      <button class="secondary" id="acmPallet" type="button">${esc(t('acmPallet'))}</button>
-      <button class="secondary" id="acmQueue" type="button">${esc(t('acmQueue'))}</button>
+      <button class="primary" id="acmQueue" type="button">${esc(t('acmQueue'))}</button>
     </div></div>
     <button class="link" id="acmHome" type="button">${esc(t('stockBack'))}</button>`;
   document.getElementById('acmIn').onclick = () => openAcLots(false);
-  document.getElementById('acmMove').onclick = () => { scanPurpose = 'acMove'; scanBack = 'acMenu'; openScanner(t('acMoveScan')); };
-  document.getElementById('acmCount').onclick = openAcCountType;   // 看板は読まずに、ACの種類を選んで数を入れる
-  document.getElementById('acmView').onclick = () => { scanPurpose = 'acView'; scanBack = 'acMenu'; openScanner(t('acViewScan')); };
-  document.getElementById('acmPallet').onclick = openAcPallets;
+  // 入荷数を保存すると自動でパレットへ移すので、「パレットに移す」「棚卸し」「ロット・パレットの在庫を見る」はメニューから外した
+  //   （ロットのACの看板も発行しない。在庫は業務委託_AC管理のスプレッドシートで見る）
   document.getElementById('acmQueue').onclick = openAcQueue;
   document.getElementById('acmHome').onclick = goHome;
 }
@@ -2883,14 +2873,13 @@ function renderPickAc() {
   if (r.type && r.type.unknown) {
     $app.innerHTML = head + `<div class="card"><p class="warn">${esc(t('pickAcUnknown', { n: r.need }))}</p></div>
       ${(a.pallets || []).map(x => `<div class="actions"><button class="secondary" type="button" data-pap="${esc(x.place)}">${esc(t('pickAcFromP', { p: x.place + (x.makers.length ? '（' + x.makers.join('・') + '）' : '') }))}</button></div>`).join('')}
-      <div class="actions"><button class="primary" id="paScan" type="button">${esc(t('pickAcScanLot'))}</button></div>
+
       <div class="actions"><button class="secondary" id="paSkip" type="button">${esc(t('pickAcSkip'))}</button></div>`;
   } else {
     $app.innerHTML = head + `<div class="card"><p class="big">${esc(t('pickAcNeed', { n: r.need, t: acTypeText(r.type) }))}</p>
       ${r.steps.map((s, i) => `<p style="font-size:20px;font-weight:700;margin:10px 0">${i + 1}. ${esc(t(isPalletId(s.place) ? 'pickAcStepP' : 'pickAcStep', { l: s.label, n: s.n }))}</p>`).join('')}
       ${r.short ? `<p class="warn">${esc(t('pickAcShort', { n: r.short, p: r.pallet || '-' }))}</p>` : ''}</div>
-      ${r.steps.filter(s => isPalletId(s.place)).map(s => `<div class="actions"><button class="secondary" type="button" data-pap="${esc(s.place)}">${esc(t('pickAcFromP', { p: s.place }))}</button></div>`).join('')}
-      ${r.steps.some(s => !isPalletId(s.place)) ? `<div class="actions"><button class="primary" id="paScan" type="button">${esc(t('pickAcScanLot'))}</button></div>` : ''}
+      ${r.steps.map(s => `<div class="actions"><button class="secondary" type="button" data-pap="${esc(s.place)}">${esc(t('pickAcFromP', { p: s.label }))}</button></div>`).join('')}
       <div class="actions"><button class="secondary" id="paSkip" type="button">${esc(t('pickAcSkip'))}</button></div>`;
   }
   const sc = document.getElementById('paScan');
@@ -2974,11 +2963,10 @@ function renderPickAcAll() {
       </div>` : ''}
     ${r.places.length ? `<h2>${esc(t('acAllWhere'))}</h2>${r.places.map(P => `<div class="card" style="margin-bottom:8px"><p class="big" style="margin:0">${esc(P.label)}</p>
         <p class="note">${P.items.map(x => esc(acTypeText(x) + '　' + x.n + t('acUnit'))).join('<br>')}</p>
-        ${isPalletId(P.place) ? `<div class="actions"><button class="secondary" type="button" data-tp="${esc(P.place)}">${esc(t('acTakeHere', { p: P.place }))}</button></div>` : `<p class="note">${esc(t('acTakeScanLot'))}</p>`}</div>`).join('')}` : ''}
+        <div class="actions"><button class="secondary" type="button" data-tp="${esc(P.place)}">${esc(t('acTakeHere', { p: P.label }))}</button></div></div>`).join('')}` : ''}
     ${(r.oldLots || []).length ? `<div class="card"><p class="warn">${esc(t('acAllOld'))}</p><p class="note">${r.oldLots.map(L => esc(L.label + '：' + L.items.map(x => acTypeText(x) + ' ' + x.n + t('acUnit')).join('、'))).join('<br>')}</p></div>` : ''}
     ${r.short.length ? `<div class="card"><p class="warn">${esc(t('acAllShort'))}</p><p class="note">${r.short.map(x => esc(acTypeText(x) + '　' + x.n + t('acUnit'))).join('<br>')}</p></div>` : ''}
     ${r.unknown.length ? `<div class="card"><p class="warn">${esc(t('acAllUnknown'))}</p>${r.unknown.map((u, i) => `<div class="boxrow" style="justify-content:space-between"><span>${esc(u.name)}　${esc(u.grade)}　${esc(u.need)}${esc(t('acUnit'))}</span><button class="secondary" type="button" data-pu="${i}">${esc(t('acAllChoose'))}</button></div>`).join('')}</div>` : ''}
-    ${r.places.length ? `<div class="actions"><button class="primary" id="paaScan" type="button">${esc(t('pickAcScanBtn'))}</button></div>` : ''}
     <button class="link" id="paaBack" type="button">${esc(t('back'))}</button>`;
   const sc = document.getElementById('paaScan');
   if (sc) sc.onclick = () => { scanPurpose = 'pickAcAll'; scanBack = 'pickAcAll'; openScanner(t('acAllScan')); };
