@@ -545,6 +545,12 @@ const T = {
   ptCount:   { ja: '🔢 棚卸し', en: '🔢 Count', id: '🔢 Stok opname' },
   ptStock:   { ja: '🔍 パーツの在庫を見る', en: '🔍 Parts stock', id: '🔍 Stok part' },
   ptTakeScan:{ ja: 'パーツを抜く台のシールを読み取ってください', en: 'Scan the seal of the unit you take parts from', id: 'Pindai segel unit yang diambil part-nya' },
+  ptLotT:    { ja: 'どのロットからパーツを抜きましたか？', en: 'Which lot did you take parts from?', id: 'Dari lot mana part diambil?' },
+  ptLotNote: { ja: 'ロットを選んでから、抜いたパーツを種類ごとに何個あるか入れてください。台のシールを1台ずつ読む必要はありません。', en: 'Choose the lot, then enter how many of each part you took. No need to scan each unit.', id: 'Pilih lot, lalu masukkan jumlah tiap part yang diambil. Tidak perlu memindai tiap unit.' },
+  ptTaken:   { ja: 'パーツ抜きの記録：{n}個', en: 'Parts taken so far: {n}', id: 'Part sudah diambil: {n}' },
+  ptNotTaken:{ ja: 'パーツ抜きの記録なし', en: 'No parts taken yet', id: 'Belum ada part diambil' },
+  ptOneUnit: { ja: '1台だけのとき：台のシールを読む', en: 'For one unit: scan its seal', id: 'Untuk satu unit: pindai segelnya' },
+  ptLotInfo: { ja: 'ロット {l}（{d}・{s}）', en: 'Lot {l} ({d}, {s})', id: 'Lot {l} ({d}, {s})' },
   ptTakeNote:{ ja: 'この台から抜いたパーツを、種類ごとに足してから保存してください。', en: 'Add each part taken from this unit, then save.', id: 'Tambahkan tiap part yang diambil dari unit ini, lalu simpan.' },
   ptOutNote: { ja: '出庫の理由を選び、出すパーツを種類ごとに足してから保存してください。', en: 'Choose the reason, add the parts, then save.', id: 'Pilih alasan, tambahkan part, lalu simpan.' },
   ptCountNote:{ ja: '数えたパーツを種類ごとに足して、数えた数を入れてください。今の数との差が記録されます。', en: 'Add each counted part and its count. The difference is recorded.', id: 'Tambahkan tiap part dan jumlah hitungannya. Selisihnya dicatat.' },
@@ -1528,7 +1534,7 @@ function render() {
               board: renderBoard, unit: renderUnit, cat: renderCat, sym: renderSym, mark: renderMark,
               grade: renderGrade, repair: renderRepair, photo: renderSym, stock: renderStock, gradeMany: renderGradeMany, spec: renderSpec, acLots: renderAcLots, ac: renderAc, acPrint: renderAcPrint,
               acMenu: renderAcMenu, acPlace: renderAcPlace, acMove: renderAcMove, acCount: renderAcCount, acPallets: renderAcPallets,
-              acBox: renderAcBox, acCountType: renderAcCountType, acCtLabels: renderAcCtLabels, acQueue: renderAcQueue, acInDone: renderAcInDone, acReissue: renderAcReissue, ptMenu: renderPtMenu, merge: renderMerge, serial: renderSerial, serialCam: renderSerialCam, ptEdit: renderPtEdit, ptStock: renderPtStock, acTc: renderAcTc, acBulk: renderAcBulk, pickAc: renderPickAc, pickAcQty: renderPickAcQty, pickAcAll: renderPickAcAll, pickAcTake: renderPickAcTake,
+              acBox: renderAcBox, acCountType: renderAcCountType, acCtLabels: renderAcCtLabels, acQueue: renderAcQueue, acInDone: renderAcInDone, acReissue: renderAcReissue, ptMenu: renderPtMenu, merge: renderMerge, serial: renderSerial, serialCam: renderSerialCam, ptEdit: renderPtEdit, ptStock: renderPtStock, ptLots: renderPtLots, acTc: renderAcTc, acBulk: renderAcBulk, pickAc: renderPickAc, pickAcQty: renderPickAcQty, pickAcAll: renderPickAcAll, pickAcTake: renderPickAcTake,
               shipList: renderShipList, ship: renderShip, shipItem: renderShipItem,
               batchCount: renderBatchCount, batch: renderBatch,
               gradeBoard: renderGradeBoard, slipList: renderSlipList, slipPrint: renderSlipPrint,
@@ -1591,7 +1597,11 @@ function goBack() {
   else if (S === 'merge') { state.merge = null; state.screen = 'home'; }
   else if (S === 'serial') { state.sr = null; state.screen = 'home'; }
   else if (S === 'serialCam') { closeSerialCam(); return; }
-  else if (S === 'ptEdit' || S === 'ptStock') { if (state.pt) state.pt.ed = null; state.screen = 'ptMenu'; }
+  else if (S === 'ptLots') { state.screen = 'ptMenu'; }
+  else if (S === 'ptEdit' || S === 'ptStock') {
+    const ed = state.pt && state.pt.ed, fromLots = S === 'ptEdit' && ed && ed.mode === 'take' && ed.unit && !ed.unit.seal && state.pt.lots;   // ロットから選んだときは、ロットの一覧へ戻る
+    if (state.pt) state.pt.ed = null; state.screen = fromLots ? 'ptLots' : 'ptMenu';
+  }
   else if (S === 'acTc') { const tc = state.acTc; state.acTc = null; state.screen = tc ? tc.back : 'acMenu'; }
   else if (S === 'acBulk') { state.acBulk = null; state.screen = 'acMenu'; }
   else if (S === 'acPlace' || S === 'acMove' || S === 'acCount' || S === 'acPallets') { state.acPlace = null; state.acMove = null; state.acCount = null; state.screen = 'acMenu'; }
@@ -3714,11 +3724,39 @@ function renderPtMenu() {
       <button class="secondary" id="ptStock" type="button">${esc(t('ptStock'))}</button>
     </div></div>
     <button class="link" id="ptHome" type="button">${esc(t('stockBack'))}</button>`;
-  document.getElementById('ptTake').onclick = () => { scanPurpose = 'ptTake'; scanBack = 'ptMenu'; openScanner(t('ptTakeScan')); };
+  document.getElementById('ptTake').onclick = () => openPtLots(false);   // パーツ抜き：まずロットを選ぶ
   document.getElementById('ptOut').onclick = () => ptEdit('out', null);
   document.getElementById('ptCount').onclick = () => ptEdit('count', null);
   document.getElementById('ptStock').onclick = () => { state.screen = 'ptStock'; render(); window.scrollTo(0, 0); };
   document.getElementById('ptHome').onclick = goHome;
+}
+// パーツ抜き：ロットの一覧 → ロットを選ぶ → 抜いたパーツを種類ごとに入れる（台のシールは読まない）
+//   1台だけのときは、これまでどおり台のシールを読んでもよい
+async function openPtLots(all) {
+  try {
+    const r = await call('kPartsLots', [state.deviceId, !!all], 'loading');
+    state.pt.lots = { list: r.lots || [], older: r.older || 0, all: !!all };
+    state.screen = 'ptLots'; render(); window.scrollTo(0, 0);
+  } catch (e) { alert(t('errLoad') + '\n' + (e.message || e)); state.screen = 'ptMenu'; render(); }
+}
+function renderPtLots() {
+  const L = state.pt.lots;
+  $app.innerHTML = `<div class="card"><p class="big">${esc(t('ptLotT'))}</p><p class="note">${esc(t('ptLotNote'))}</p></div>
+    ${L.list.length ? `<div class="units">${L.list.map((x, i) => `<button class="secondary wide" type="button" data-ptlot="${i}" style="text-align:left;height:auto;padding:10px 14px;margin-bottom:8px">
+        <b style="font-size:18px">${esc(acLotName(x.lot))}</b>　${esc(x.date)}　${esc(x.supplier)}<br>
+        <small>${esc(t('acBoards', { n: x.boards }))}：${esc(x.names.join('、'))}</small><br>
+        <small>${esc(x.taken ? t('ptTaken', { n: x.taken }) : t('ptNotTaken'))}</small></button>`).join('')}</div>`
+      : `<p class="note">${esc(t('acLotsNone'))}</p>`}
+    ${L.older ? `<button class="link" id="ptOlder" type="button">${esc(t('acOlder', { n: L.older }))}</button>` : ''}
+    <div class="actions"><button class="secondary" id="ptOneUnit" type="button">${esc(t('ptOneUnit'))}</button></div>
+    <button class="link" id="ptLotsBack" type="button">${esc(t('back'))}</button>`;
+  $app.querySelectorAll('[data-ptlot]').forEach(b => b.onclick = () => {
+    const x = L.list[+b.dataset.ptlot];
+    ptEdit('take', { lot: x.lot, date: x.date, supplier: x.supplier, seal: '' });
+  });
+  const ob = document.getElementById('ptOlder'); if (ob) ob.onclick = () => openPtLots(true);
+  document.getElementById('ptOneUnit').onclick = () => { scanPurpose = 'ptTake'; scanBack = 'ptLots'; openScanner(t('ptTakeScan')); };
+  document.getElementById('ptLotsBack').onclick = goBack;
 }
 // パーツ抜き：シールを読んだ台
 async function ptTakeScanned(seal) {
@@ -3792,7 +3830,8 @@ function renderPtEdit() {
   const title = ed.mode === 'take' ? t('ptTake') : ed.mode === 'out' ? t('ptOut') : t('ptCount');
   const cur = k => { const x = (state.pt.stock || []).find(y => ptKey(y) === k); return x ? x.n : 0; };
   $app.innerHTML = `<div class="card"><p class="big">${esc(title)}</p>
-      ${ed.unit ? `<p class="note">${esc(ed.unit.name)}　${esc(ed.unit.seal)}（${esc(ed.unit.board)}・${esc(ed.unit.grade)}）</p>` : ''}
+      ${ed.unit ? (ed.unit.seal ? `<p class="note">${esc(ed.unit.name)}　${esc(ed.unit.seal)}（${esc(ed.unit.board)}・${esc(ed.unit.grade)}）</p>`
+                                : `<p class="big" style="font-size:20px">${esc(t('ptLotInfo', { l: acLotName(ed.unit.lot), d: ed.unit.date, s: ed.unit.supplier }))}</p>`) : ''}
       <p class="note">${esc(ed.mode === 'count' ? t('ptCountNote') : ed.mode === 'take' ? t('ptTakeNote') : t('ptOutNote'))}</p></div>
     ${ed.mode === 'out' ? `<div class="card"><label class="field">${esc(t('ptReason'))}</label>
         <div class="sb c2">${['ship', 'repair', 'withpc', 'other'].map(k => `<button class="secondary${ed.reason === k ? ' cur' : ''}" type="button" data-ptr="${k}">${esc(t('ptR_' + k))}</button>`).join('')}</div>
@@ -3837,14 +3876,15 @@ async function ptSave() {
     } else {
       const reason = ed.mode === 'take' ? 'パーツ抜き' : t('ptR_' + ed.reason);
       const items = ed.items.map(x => ({ kind: ed.mode === 'take' ? '入庫' : '出庫', reason: reason, type: x.type, size: x.size, spec: x.spec, cap: x.cap, maker: x.maker, qty: x.qty,
-        seal: ed.unit ? ed.unit.seal : ed.seal, lot: ed.unit ? ed.unit.lot : '', dest: ed.dest, memo: ed.memo }));
+        seal: ed.unit ? (ed.unit.seal || '') : ed.seal, lot: ed.unit ? ed.unit.lot : '', dest: ed.dest, memo: ed.memo }));
       r = await call('kPartsSave', [state.deviceId, items], 'saving');
       toast(t('ptSaved', { n: items.length }));
     }
     state.pt.stock = r.stock || state.pt.stock;
-    const mode = ed.mode;
+    const mode = ed.mode, bySeal = !!(ed.unit && ed.unit.seal);
     state.pt.ed = null;
-    if (mode === 'take') { scanPurpose = 'ptTake'; scanBack = 'ptMenu'; openScanner(t('ptTakeScan')); }   // 続けて次の台を読む
+    if (mode === 'take' && bySeal) { scanPurpose = 'ptTake'; scanBack = 'ptLots'; openScanner(t('ptTakeScan')); }   // 1台ずつのとき：続けて次の台を読む
+    else if (mode === 'take') openPtLots(state.pt.lots && state.pt.lots.all);   // ロットから選んだとき：ロットの一覧へ（記録した個数が増えて見える）
     else ptEdit(mode, null);
   } catch (e) { alert(t('errSave') + '\n' + (e.message || e)); }
 }
