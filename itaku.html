@@ -230,16 +230,16 @@ const T = {
   laterDesc: { ja: '先に症状を選んで保存します。B・C・NGになったときだけ、シールを読む画面が出ます。A品の範囲なら、シールは貼りません。', en: 'Choose the defects and save first. Only if the unit is B, C or NG, the sticker scan opens. If it is A, no sticker.', id: 'Pilih cacat dan simpan dulu. Hanya jika unit B, C atau NG, layar pindai stiker muncul. Jika A, tidak perlu stiker.' },
   laterBtn:  { ja: '🔍 症状を入力する', en: '🔍 Enter defects', id: '🔍 Input cacat' },
   sealLater: { ja: 'シールは、保存のあとに読みます', en: 'Sticker is scanned after saving', id: 'Stiker dipindai setelah disimpan' },
-  sealAfter: { ja: 'B・C・NGの台です。台にシールを1枚貼って、そのシールのQRを読み取ってください。', en: 'This unit is B/C/NG. Attach a sticker to it and scan the sticker QR.', id: 'Unit ini B/C/NG. Tempel satu stiker lalu pindai QR-nya.' },
+  sealAfter: { ja: 'B・C・NGの台です。シールを1枚とって、QRを読み取ってください。読み取ったら、そのシールを台に貼ります。', en: 'This unit is B/C/NG. Take one sticker and scan its QR. Then attach that sticker to the unit.', id: 'Unit ini B/C/NG. Ambil satu stiker dan pindai QR-nya. Lalu tempel stiker itu pada unit.' },
   sealUsed:  { ja: 'シール {s} は、すでに別の台に使われています。別のシールを貼って、読み取ってください。', en: 'Sticker {s} is already used on another unit. Attach another sticker and scan it.', id: 'Stiker {s} sudah dipakai unit lain. Tempel stiker lain lalu pindai.' },
   aSkip:     { ja: 'A品の範囲の症状なので、登録しませんでした（シールは貼りません）', en: 'Within grade A, so not registered (no sticker)', id: 'Masih grade A, tidak didaftarkan (tanpa stiker)' },
-  savedOne:  { ja: '{s} を登録しました', en: '{s} registered', id: '{s} terdaftar' },
+  savedOne:  { ja: '{s} を登録しました。読み取ったシールを台に貼ってください', en: '{s} registered. Attach the scanned sticker to the unit', id: '{s} terdaftar. Tempel stiker yang dipindai pada unit' },
   stickTitle2:{ ja: '次に使うシールの番号', en: 'Next sticker number', id: 'Nomor stiker berikutnya' },
   stickDesc2:{ ja: '先に症状を選んで保存してください。B・C・NGになったときだけ、この番号のシールを台に貼ります。A品になったときは貼りません（番号はそのまま次の台に使います）。シートの次の1枚ではなく、必ずこの番号を使ってください。', en: 'Choose the defects and save first. Attach this sticker only if the unit becomes B, C or NG. If it is A, do not attach it (the number is used for the next unit). Always use this number, not just the next sticker.', id: 'Pilih cacat dan simpan dulu. Tempel stiker nomor ini hanya jika unit menjadi B, C atau NG. Jika A, jangan ditempel (nomornya dipakai untuk unit berikutnya). Selalu pakai nomor ini, bukan stiker berikutnya.' },
   stuck2:    { ja: '症状を選ぶ', en: 'Choose defects', id: 'Pilih cacat' },
   stickNow:  { ja: 'B・C・NGの台です。この台に、シール {s} を貼ってください。', en: 'This unit is B/C/NG. Attach sticker {s} to it.', id: 'Unit ini B/C/NG. Tempel stiker {s} pada unit ini.' },
   aNoSeal:   { ja: 'A品の範囲の症状なので、登録しませんでした。シールは貼らないでください。{s} は次の台に使います。', en: 'These defects are within grade A, so the unit was not registered. Do not attach a sticker. {s} will be used for the next unit.', id: 'Cacat ini masih grade A, jadi unit tidak didaftarkan. Jangan tempel stiker. {s} dipakai untuk unit berikutnya.' },
-  aPeel:     { ja: 'A品の範囲の症状なので、登録しませんでした。貼ったシール {s} ははがして、次の台に使ってください（「手元のシールを読み取って登録する」で使えます）。', en: 'These defects are within grade A, so the unit was not registered. Remove sticker {s} and use it for another unit.', id: 'Cacat ini masih grade A, jadi unit tidak didaftarkan. Lepas stiker {s} dan pakai untuk unit lain.' },
+  aPeel:     { ja: 'A品の範囲の症状なので、登録しませんでした。シール {s} は貼らずに、ほかの台に使ってください（もう貼っていたら、はがしてください）。', en: 'These defects are within grade A, so the unit was not registered. Do not attach sticker {s}; use it for another unit (remove it if already attached).', id: 'Cacat ini masih grade A, jadi unit tidak didaftarkan. Jangan tempel stiker {s}; pakai untuk unit lain (lepas jika sudah ditempel).' },
   batchA:    { ja: 'A品の範囲の症状なので、{n}台とも登録しませんでした。貼ったシール（{s}…）ははがして、「手元のシールを読み取って登録する」で次の台に使ってください。', en: 'These defects are within grade A, so the {n} units were not registered. Remove the stickers ({s}…) and use them for other units.', id: 'Cacat ini masih grade A, jadi {n} unit tidak didaftarkan. Lepas stiker ({s}…) dan pakai untuk unit lain.' },
   stuck:     { ja: '貼った → 症状を選ぶ', en: 'Attached → choose defects', id: 'Sudah ditempel → pilih cacat' },
   skipSeal:  { ja: 'このシールは使えない（次の番号へ）', en: 'This sticker cannot be used (next number)', id: 'Stiker ini tidak bisa dipakai (nomor berikutnya)' },
@@ -267,11 +267,11 @@ const T = {
   verify:    { ja: '貼ったシールを読み取って登録する（番号が違うとき）', en: 'Scan the attached sticker instead (if the number is different)', id: 'Pindai stiker yang ditempel (jika nomornya berbeda)' },
   savedNext: { ja: '{s} を保存しました。次は {n} を貼ってください', en: '{s} saved. Next: attach {n}', id: '{s} tersimpan. Berikutnya: tempel {n}' },
   usedErr:   { ja: 'シール {s} は、すでに別の台に使われていたため保存できませんでした。この台のシールをはがして、もう一度登録してください。', en: 'Sticker {s} was already used on another unit, so it was not saved. Remove the sticker from this unit and register it again.', id: 'Stiker {s} sudah dipakai di unit lain, jadi tidak tersimpan. Lepas stiker dari unit ini lalu daftarkan lagi.' },
-  nextSeal:  { ja: '【{b}】瑕疵がある台にシールを貼り、シールのQRを読み取ってください。違う看板の台に移るときは、その看板のQRを読み取ります。', en: '[{b}] Attach a sticker to the defective unit and scan it. To move to another board, scan that board QR.', id: '[{b}] Tempel stiker pada unit cacat lalu pindai. Untuk pindah papan, pindai QR papan itu.' },
+  nextSeal:  { ja: '【{b}】シールを1枚とって、QRを読み取ってください（読み取ったシールを台に貼ります）。違う看板の台に移るときは、その看板のQRを読み取ります。', en: '[{b}] Take a sticker and scan its QR (then attach it to the unit). To move to another board, scan that board QR.', id: '[{b}] Ambil stiker dan pindai QR-nya (lalu tempel pada unit). Untuk pindah papan, pindai QR papan itu.' },
   boardSwitched: { ja: '看板を切り替えました：{b}', en: 'Switched board: {b}', id: 'Papan diganti: {b}' },
   savedSeal: { ja: '{s} を保存しました。次のシールを読み取ってください', en: '{s} saved. Scan the next sticker', id: '{s} tersimpan. Pindai stiker berikutnya' },
-  scanSeal:  { ja: 'シールを貼って、シールのQRを読む', en: 'Attach a sticker and scan it', id: 'Tempel stiker lalu pindai' },
-  sealDesc:  { ja: '瑕疵がある台に新しいシールを1枚貼り、そのシールのQRを読み取ってください。', en: 'Attach a new sticker to the defective unit and scan the sticker QR.', id: 'Tempel satu stiker baru pada unit cacat, lalu pindai QR stiker itu.' },
+  scanSeal:  { ja: 'シールのQRを読んで、台に貼る', en: 'Scan a sticker, then attach it', id: 'Pindai stiker lalu tempel' },
+  sealDesc:  { ja: '新しいシールを1枚とって、QRを読み取ってください。読み取ったシールを、瑕疵がある台に貼ります。', en: 'Take a new sticker and scan its QR. Then attach that sticker to the defective unit.', id: 'Ambil satu stiker baru dan pindai QR-nya. Lalu tempel stiker itu pada unit cacat.' },
   otherBoard:{ ja: 'このシール（{s}）は、別の看板（{b}）の台に貼られています。', en: 'This sticker ({s}) belongs to another board ({b}).', id: 'Stiker ini ({s}) milik papan lain ({b}).' },
   newUnit:   { ja: '新しい台です。症状を選んでください。', en: 'New unit. Choose the defects.', id: 'Unit baru. Pilih cacatnya.' },
   notReg:    { ja: 'このシールはまだ登録されていません。看板のQRを読み取ってから、シールを読み取ってください。', en: 'This sticker is not registered yet. Scan the board QR first, then the sticker.', id: 'Stiker ini belum terdaftar. Pindai QR papan dulu, lalu stiker.' },
@@ -853,7 +853,7 @@ const state = {
   lastSaved: { seal: '', t: 0 },  // 保存したばかりのシールを読み直さないため
   sealQueue: loadSealQueue(), nextSeal: '', nextErr: ''   // この端末が貼るシール（今の番号＋控えの番号）
 };
-state.nextSeal = state.sealQueue[0] || '';
+state.sealQueue = []; state.nextSeal = '';   // 次の番号の控えは使わない（シールは毎回読み取ってから貼る）
 const SEAL_KEEP = 2;   // 「今の番号」と「控えの番号」の2つを持っておく
 function loadSealQueue() {
   try {
@@ -1136,7 +1136,7 @@ function ensureNextSeal() {
     .then(() => {
       gettingSeal = null;
       if (state.screen === 'board' && (wasEmpty || reset || state.nextErr)) render();
-      if (reset) ensureNextSeal();         // 捨てた分の控えを、受け取り直す
+      // 次の番号の控えは、もう受け取らない（シールは毎回読み取ってから貼る）
     });
   return gettingSeal;
 }
@@ -1208,8 +1208,7 @@ async function openSeal(seal, boardId) {
     }
     if (!boardId) { alert(t('notReg')); state.screen = state.board ? 'board' : 'home'; return render(); }
     if (u.notPrinted) { alert(t('sealNotPrinted', { s: seal })); state.screen = 'board'; return render(); }
-    if (u.assignedOther && !state.sealQueue.includes(seal)) { alert(t('sealOther', { s: seal })); state.screen = 'board'; return render(); }
-    state.unit = { seal: seal, registered: false, current: [], repaired: [], board: state.board, fromNext: seal === state.nextSeal };
+    state.unit = { seal: seal, registered: false, current: [], repaired: [], board: state.board, newOnly: true };   // 読み取ったシールで登録（すでに使われていれば保存しない）
     state.screen = 'cat'; render(); toast(t('newUnit')); window.scrollTo(0, 0);
   } catch (e) { alert(t('errLoad') + '\n' + (e.message || e)); state.screen = state.board ? 'board' : 'home'; render(); }
 }
@@ -1288,13 +1287,9 @@ function saveSymptoms() {
     // 新しく登録した台なら、看板の画面に戻って次の番号を指示する
     state.lastSaved = { seal: u.seal, t: Date.now() };
     if (!state.boardUnits.some(x => x.seal === u.seal)) state.boardUnits.push({ seal: u.seal, grade: auto, recheck: false });
-    if (state.sealQueue.includes(u.seal)) dropNextSeal(u.seal);   // 控えの番号が、すぐ今の番号になる
+    if (state.sealQueue.includes(u.seal)) dropNextSeal(u.seal);
     state.screen = 'board'; render(); window.scrollTo(0, 0);
-    if (u.newOnly) { toast(t('savedOne', { s: u.seal })); return; }   // 保存のあとにシールを読んだとき
-    if (fromNext) alert(t('stickNow', { s: u.seal }));   // 指示した番号のときは、保存してから貼る
-    if (state.nextSeal) toast(t('savedNext', { s: u.seal, n: state.nextSeal }));
-    else ensureNextSeal().then(() => toast(state.nextSeal ? t('savedNext', { s: u.seal, n: state.nextSeal }) : t('saved')));
-    ensureNextSeal();
+    toast(t('savedOne', { s: u.seal }));   // 次の番号は指示しない（シールは毎回読み取ってから貼る）
     return;
   }
   toast(t('saved'));
