@@ -226,6 +226,13 @@ const T = {
   sealType:  { ja: 'QRが読めないときは、シール番号を入力（例：D00012）', en: 'If the QR cannot be read, type the sticker number (e.g. D00012)', id: 'Jika QR tidak terbaca, ketik nomor stiker (contoh: D00012)' },
   stickTitle:{ ja: 'このシールを貼ってください', en: 'Attach this sticker', id: 'Tempel stiker ini' },
   stickDesc: { ja: 'シートの中から、この番号のシールを探して、瑕疵がある台に貼ってください。シートの次の1枚ではなく、必ずこの番号を使ってください。', en: 'Find the sticker with this number on the sheet and attach it to the defective unit. Always use this number, not just the next sticker.', id: 'Cari stiker dengan nomor ini di lembar, lalu tempel pada unit cacat. Selalu pakai nomor ini, bukan stiker berikutnya.' },
+  stickTitle2:{ ja: '次に使うシールの番号', en: 'Next sticker number', id: 'Nomor stiker berikutnya' },
+  stickDesc2:{ ja: '先に症状を選んで保存してください。B・C・NGになったときだけ、この番号のシールを台に貼ります。A品になったときは貼りません（番号はそのまま次の台に使います）。シートの次の1枚ではなく、必ずこの番号を使ってください。', en: 'Choose the defects and save first. Attach this sticker only if the unit becomes B, C or NG. If it is A, do not attach it (the number is used for the next unit). Always use this number, not just the next sticker.', id: 'Pilih cacat dan simpan dulu. Tempel stiker nomor ini hanya jika unit menjadi B, C atau NG. Jika A, jangan ditempel (nomornya dipakai untuk unit berikutnya). Selalu pakai nomor ini, bukan stiker berikutnya.' },
+  stuck2:    { ja: '症状を選ぶ', en: 'Choose defects', id: 'Pilih cacat' },
+  stickNow:  { ja: 'B・C・NGの台です。この台に、シール {s} を貼ってください。', en: 'This unit is B/C/NG. Attach sticker {s} to it.', id: 'Unit ini B/C/NG. Tempel stiker {s} pada unit ini.' },
+  aNoSeal:   { ja: 'A品の範囲の症状なので、登録しませんでした。シールは貼らないでください。{s} は次の台に使います。', en: 'These defects are within grade A, so the unit was not registered. Do not attach a sticker. {s} will be used for the next unit.', id: 'Cacat ini masih grade A, jadi unit tidak didaftarkan. Jangan tempel stiker. {s} dipakai untuk unit berikutnya.' },
+  aPeel:     { ja: 'A品の範囲の症状なので、登録しませんでした。貼ったシール {s} ははがして、次の台に使ってください（「手元のシールを読み取って登録する」で使えます）。', en: 'These defects are within grade A, so the unit was not registered. Remove sticker {s} and use it for another unit.', id: 'Cacat ini masih grade A, jadi unit tidak didaftarkan. Lepas stiker {s} dan pakai untuk unit lain.' },
+  batchA:    { ja: 'A品の範囲の症状なので、{n}台とも登録しませんでした。貼ったシール（{s}…）ははがして、「手元のシールを読み取って登録する」で次の台に使ってください。', en: 'These defects are within grade A, so the {n} units were not registered. Remove the stickers ({s}…) and use them for other units.', id: 'Cacat ini masih grade A, jadi {n} unit tidak didaftarkan. Lepas stiker ({s}…) dan pakai untuk unit lain.' },
   stuck:     { ja: '貼った → 症状を選ぶ', en: 'Attached → choose defects', id: 'Sudah ditempel → pilih cacat' },
   skipSeal:  { ja: 'このシールは使えない（次の番号へ）', en: 'This sticker cannot be used (next number)', id: 'Stiker ini tidak bisa dipakai (nomor berikutnya)' },
   skipAsk:   { ja: '{s} を使わずに、次の番号にしますか？（{s} のシールは捨ててください）', en: 'Skip {s} and use the next number? (Throw away sticker {s})', id: 'Lewati {s} dan pakai nomor berikutnya? (Buang stiker {s})' },
@@ -1219,8 +1226,15 @@ function saveSymptoms() {
   // 分類は、サーバーと同じ決め方でスマホでも先に決めて表示する
   const auto = list.every(e => state.masterMap[e.symptom] && state.masterMap[e.symptom].aOk) ? 'A' : 'NG';
   const changed = adds.length > 0 || removes.length > 0;
-  const box = getOutbox();
   const fromNext = !!state.unit.fromNext;
+  // 新しい台で、症状がすべてA品の範囲なら、登録しない（A品にはシールを貼らない。台数のずれは気にしない決まり）
+  if (!state.unit.registered && auto === 'A') {
+    alert(fromNext ? t('aNoSeal', { s: state.unit.seal }) : t('aPeel', { s: state.unit.seal }));
+    resetEdit(); state.unit = null;
+    state.screen = state.board ? 'board' : 'home'; render(); window.scrollTo(0, 0);
+    return;
+  }
+  const box = getOutbox();
   box.push({ id: Date.now() + '_' + Math.random().toString(36).slice(2, 7), boardId, seal: state.unit.seal, adds, removes, grade: auto, newOnly: fromNext });
   setOutbox(box);
   const u = state.unit;
@@ -1237,6 +1251,7 @@ function saveSymptoms() {
     if (!state.boardUnits.some(x => x.seal === u.seal)) state.boardUnits.push({ seal: u.seal, grade: auto, recheck: false });
     if (state.sealQueue.includes(u.seal)) dropNextSeal(u.seal);   // 控えの番号が、すぐ今の番号になる
     state.screen = 'board'; render(); window.scrollTo(0, 0);
+    if (fromNext) alert(t('stickNow', { s: u.seal }));   // 指示した番号のときは、保存してから貼る
     if (state.nextSeal) toast(t('savedNext', { s: u.seal, n: state.nextSeal }));
     else ensureNextSeal().then(() => toast(state.nextSeal ? t('savedNext', { s: u.seal, n: state.nextSeal }) : t('saved')));
     ensureNextSeal();
@@ -2119,6 +2134,12 @@ function saveBatch() {
   const boardId = (u.board && u.board.id) || (state.board && state.board.id) || '';
   const adds = [...state.adds].map(([symptom, photo]) => ({ symptom, photo: '' }));
   const auto = list.every(e => state.masterMap[e.symptom] && state.masterMap[e.symptom].aOk) ? 'A' : 'NG';
+  if (auto === 'A') {   // A品の範囲なら登録しない（シールははがして、ほかの台に使う）
+    alert(t('batchA', { n: u.batch.length, s: u.batch[0] }));
+    resetEdit(); state.unit = null; state.batch = null;
+    state.screen = 'board'; render(); window.scrollTo(0, 0);
+    return;
+  }
   const box = getOutbox();
   u.batch.forEach(seal => {
     box.push({ id: Date.now() + '_' + Math.random().toString(36).slice(2, 7), boardId, seal: seal, adds: adds, removes: [], grade: auto, newOnly: true });
@@ -4245,9 +4266,9 @@ function renderBoard() {
     ${b.missing ? `<p class="warn">${esc(t('boardMissing'))}</p>` : `<p class="note">${esc(b.supplier || '')}　${esc(t('boardInfo', { d: b.date || '', q: b.qty || 0 }))}</p>`}
     </div>
     <div class="card stick">
-      <p class="big">${esc(t('stickTitle'))}</p>
-      ${state.nextSeal ? `<p class="sealno">${esc(state.nextSeal)}</p><p class="note">${esc(t('stickDesc'))}</p>
-        <div class="actions"><button class="primary" id="stuckBtn" type="button">${esc(t('stuck'))}</button></div>
+      <p class="big">${esc(t('stickTitle2'))}</p>
+      ${state.nextSeal ? `<p class="sealno">${esc(state.nextSeal)}</p><p class="note">${esc(t('stickDesc2'))}</p>
+        <div class="actions"><button class="primary" id="stuckBtn" type="button">${esc(t('stuck2'))}</button></div>
         <button class="link" id="skipSeal" type="button">${esc(t('skipSeal'))}</button>`
       : state.nextErr ? `<p class="warn">${esc(t('getFail', { m: state.nextErr }))}</p><div class="actions"><button class="secondary" id="retryNo" type="button">${esc(t('retry'))}</button></div>`
       : `<p class="note">${esc(t('getting'))}</p>`}
