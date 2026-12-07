@@ -226,6 +226,14 @@ const T = {
   sealType:  { ja: 'QRが読めないときは、シール番号を入力（例：D00012）', en: 'If the QR cannot be read, type the sticker number (e.g. D00012)', id: 'Jika QR tidak terbaca, ketik nomor stiker (contoh: D00012)' },
   stickTitle:{ ja: 'このシールを貼ってください', en: 'Attach this sticker', id: 'Tempel stiker ini' },
   stickDesc: { ja: 'シートの中から、この番号のシールを探して、瑕疵がある台に貼ってください。シートの次の1枚ではなく、必ずこの番号を使ってください。', en: 'Find the sticker with this number on the sheet and attach it to the defective unit. Always use this number, not just the next sticker.', id: 'Cari stiker dengan nomor ini di lembar, lalu tempel pada unit cacat. Selalu pakai nomor ini, bukan stiker berikutnya.' },
+  laterTitle:{ ja: 'この看板の台の症状を入力する', en: 'Enter defects for a unit on this board', id: 'Input cacat unit di papan ini' },
+  laterDesc: { ja: '先に症状を選んで保存します。B・C・NGになったときだけ、シールを読む画面が出ます。A品の範囲なら、シールは貼りません。', en: 'Choose the defects and save first. Only if the unit is B, C or NG, the sticker scan opens. If it is A, no sticker.', id: 'Pilih cacat dan simpan dulu. Hanya jika unit B, C atau NG, layar pindai stiker muncul. Jika A, tidak perlu stiker.' },
+  laterBtn:  { ja: '🔍 症状を入力する', en: '🔍 Enter defects', id: '🔍 Input cacat' },
+  sealLater: { ja: 'シールは、保存のあとに読みます', en: 'Sticker is scanned after saving', id: 'Stiker dipindai setelah disimpan' },
+  sealAfter: { ja: 'B・C・NGの台です。台にシールを1枚貼って、そのシールのQRを読み取ってください。', en: 'This unit is B/C/NG. Attach a sticker to it and scan the sticker QR.', id: 'Unit ini B/C/NG. Tempel satu stiker lalu pindai QR-nya.' },
+  sealUsed:  { ja: 'シール {s} は、すでに別の台に使われています。別のシールを貼って、読み取ってください。', en: 'Sticker {s} is already used on another unit. Attach another sticker and scan it.', id: 'Stiker {s} sudah dipakai unit lain. Tempel stiker lain lalu pindai.' },
+  aSkip:     { ja: 'A品の範囲の症状なので、登録しませんでした（シールは貼りません）', en: 'Within grade A, so not registered (no sticker)', id: 'Masih grade A, tidak didaftarkan (tanpa stiker)' },
+  savedOne:  { ja: '{s} を登録しました', en: '{s} registered', id: '{s} terdaftar' },
   stickTitle2:{ ja: '次に使うシールの番号', en: 'Next sticker number', id: 'Nomor stiker berikutnya' },
   stickDesc2:{ ja: '先に症状を選んで保存してください。B・C・NGになったときだけ、この番号のシールを台に貼ります。A品になったときは貼りません（番号はそのまま次の台に使います）。シートの次の1枚ではなく、必ずこの番号を使ってください。', en: 'Choose the defects and save first. Attach this sticker only if the unit becomes B, C or NG. If it is A, do not attach it (the number is used for the next unit). Always use this number, not just the next sticker.', id: 'Pilih cacat dan simpan dulu. Tempel stiker nomor ini hanya jika unit menjadi B, C atau NG. Jika A, jangan ditempel (nomornya dipakai untuk unit berikutnya). Selalu pakai nomor ini, bukan stiker berikutnya.' },
   stuck2:    { ja: '症状を選ぶ', en: 'Choose defects', id: 'Pilih cacat' },
@@ -1087,6 +1095,10 @@ function handleCode(code) {
     if (code.type !== 'board') { alert(t('qrWrong')); return openScanner(t('stockScan')); }
     return openStock(code.id, code.g || 'A');
   }
+  if (scanPurpose === 'sealAfter') {   // 症状を保存したあと：B・C・NGの台に貼ったシールを読む
+    if (code.type !== 'seal') { alert(t('qrWrong')); return openScanner(t('sealAfter')); }
+    return sealAfterScanned(code.id);
+  }
   if (scanPurpose === 'donor') {
     if (code.type !== 'seal') { alert(t('qrWrong')); return backAfterScan(); }
     return repairWithDonor(code.id, '');
@@ -1135,6 +1147,26 @@ function startWithNextSeal() {
   state.unit = { seal: state.nextSeal, registered: false, current: [], repaired: [], board: state.board, fromNext: true };
   state.screen = 'cat'; render(); window.scrollTo(0, 0);
 }
+// 看板 → 症状 → （B・C・NGのときだけ）シールを読む。シールはまだ決めない
+function startLater() {
+  resetEdit();
+  state.unit = { seal: '', registered: false, current: [], repaired: [], board: state.board, later: true };
+  state.screen = 'cat'; render(); window.scrollTo(0, 0);
+}
+// 保存のあとに読んだシールで、台を登録する
+async function sealAfterScanned(seal) {
+  seal = normSeal(seal);
+  const again = () => { scanPurpose = 'sealAfter'; scanBack = 'cat'; openScanner(t('sealAfter')); };
+  try {
+    await waitSeal(seal);
+    const u = await call('kLoadSeal', [state.deviceId, seal], 'loading');
+    if (u.registered) { alert(t('sealUsed', { s: seal })); return again(); }
+    if (u.notPrinted) { alert(t('sealNotPrinted', { s: seal })); return again(); }
+    if (!state.unit || !state.unit.later) { state.screen = state.board ? 'board' : 'home'; return render(); }
+    state.unit.seal = seal; state.unit.later = false; state.unit.newOnly = true;
+    saveSymptoms();
+  } catch (e) { alert(t('errLoad') + '\n' + (e.message || e)); state.screen = 'cat'; render(); }
+}
 // scanNext が true なら、看板を開いたあとすぐにシールを読む状態にする（貼ったシールを読み取って登録するとき）
 function scanSealForBoard() {
   scanPurpose = 'sealForBoard'; scanBack = 'board';
@@ -1155,7 +1187,6 @@ async function openBoard(id, scanNext) {
       if (j.boardId === state.board.id && !state.boardUnits.some(u => u.seal === j.seal)) state.boardUnits.push({ seal: j.seal, grade: j.grade || 'NG', recheck: false });
     });
     state.screen = 'board'; render(); window.scrollTo(0, 0);
-    ensureNextSeal();
     if (scanNext) scanSealForBoard();
     return true;
   } catch (e) { alert(t('errLoad') + '\n' + (e.message || e)); state.screen = 'home'; render(); return false; }
@@ -1227,6 +1258,14 @@ function saveSymptoms() {
   const auto = list.every(e => state.masterMap[e.symptom] && state.masterMap[e.symptom].aOk) ? 'A' : 'NG';
   const changed = adds.length > 0 || removes.length > 0;
   const fromNext = !!state.unit.fromNext;
+  if (state.unit.later) {   // まだシールが無い台：A品の範囲なら登録しない。B・C・NGなら、シールを貼って読んでもらう
+    if (auto === 'A') {
+      resetEdit(); state.unit = null;
+      state.screen = state.board ? 'board' : 'home'; render(); window.scrollTo(0, 0);
+      toast(t('aSkip')); return;
+    }
+    scanPurpose = 'sealAfter'; scanBack = 'cat'; openScanner(t('sealAfter')); return;
+  }
   // 新しい台で、症状がすべてA品の範囲なら、登録しない（A品にはシールを貼らない。台数のずれは気にしない決まり）
   if (!state.unit.registered && auto === 'A') {
     alert(fromNext ? t('aNoSeal', { s: state.unit.seal }) : t('aPeel', { s: state.unit.seal }));
@@ -1235,7 +1274,7 @@ function saveSymptoms() {
     return;
   }
   const box = getOutbox();
-  box.push({ id: Date.now() + '_' + Math.random().toString(36).slice(2, 7), boardId, seal: state.unit.seal, adds, removes, grade: auto, newOnly: fromNext });
+  box.push({ id: Date.now() + '_' + Math.random().toString(36).slice(2, 7), boardId, seal: state.unit.seal, adds, removes, grade: auto, newOnly: fromNext || !!state.unit.newOnly });
   setOutbox(box);
   const u = state.unit;
   state.unit = Object.assign({}, u, {
@@ -1251,6 +1290,7 @@ function saveSymptoms() {
     if (!state.boardUnits.some(x => x.seal === u.seal)) state.boardUnits.push({ seal: u.seal, grade: auto, recheck: false });
     if (state.sealQueue.includes(u.seal)) dropNextSeal(u.seal);   // 控えの番号が、すぐ今の番号になる
     state.screen = 'board'; render(); window.scrollTo(0, 0);
+    if (u.newOnly) { toast(t('savedOne', { s: u.seal })); return; }   // 保存のあとにシールを読んだとき
     if (fromNext) alert(t('stickNow', { s: u.seal }));   // 指示した番号のときは、保存してから貼る
     if (state.nextSeal) toast(t('savedNext', { s: u.seal, n: state.nextSeal }));
     else ensureNextSeal().then(() => toast(state.nextSeal ? t('savedNext', { s: u.seal, n: state.nextSeal }) : t('saved')));
@@ -1319,7 +1359,7 @@ function useMarkedPhoto() {
   const url = c.toDataURL('image/jpeg', PHOTO_QUALITY);
   c.width = c.height = 0;
   markImg = null; marks = [];
-  const mark = uploadInBackground(state.unit.seal, state.photoFor, url);   // 写真は裏で送る。画面はすぐ戻る
+  const mark = uploadInBackground(state.unit.seal || ('看板' + ((state.unit.board && state.unit.board.id) || '')), state.photoFor, url);   // 写真は裏で送る。画面はすぐ戻る
   state.photoCounts[state.photoFor] = (state.photoCounts[state.photoFor] || 0) + 1;
   addSymptom(state.photoFor, mark);
   renderHeader();
@@ -1513,7 +1553,7 @@ function renderHeader() {
   const S = state.screen;
   if (state.unit && ['unit', 'cat', 'sym', 'mark', 'grade', 'repair', 'camera'].includes(S)) {
     const nm = (state.unit.board && state.unit.board.name) || state.unit.name || '';
-    left = `<span class="pill id">${esc(state.unit.seal)}</span>${nm ? `<span class="pill name">${esc(nm)}</span>` : ''}`;
+    left = `${state.unit.seal ? `<span class="pill id">${esc(state.unit.seal)}</span>` : ''}${nm ? `<span class="pill name">${esc(nm)}</span>` : ''}`;
   } else if (state.pick && state.pick.sel && (S === 'pick' || S === 'pickItem')) {
     left = `<span class="pill id">${esc(state.pick.sel.date)}</span><span class="pill name">${esc(state.pick.sel.dest)}</span>`;
   } else if (state.board && (S === 'gradeBoard' || S === 'gradeMany')) {
@@ -1652,6 +1692,7 @@ function sealBarHtml(S) {
   if (!state.unit || !SEAL_BAR_SCREENS.includes(S)) return '';
   const b = state.unit.batch;
   if (b && b.length > 1) return `<div class="sealbar"><div class="lb">${esc(t('sealUsingN', { n: b.length }))}</div><div class="no many">${b.map(esc).join('　')}</div></div>`;
+  if (state.unit.later) return `<div class="sealbar"><div class="lb">${esc(t('sealLater'))}</div></div>`;
   return `<div class="sealbar"><div class="lb">${esc(t('sealUsing'))}</div><div class="no">${esc(state.unit.seal)}</div></div>`;
 }
 function addNavBar(S) {
@@ -4266,12 +4307,8 @@ function renderBoard() {
     ${b.missing ? `<p class="warn">${esc(t('boardMissing'))}</p>` : `<p class="note">${esc(b.supplier || '')}　${esc(t('boardInfo', { d: b.date || '', q: b.qty || 0 }))}</p>`}
     </div>
     <div class="card stick">
-      <p class="big">${esc(t('stickTitle2'))}</p>
-      ${state.nextSeal ? `<p class="sealno">${esc(state.nextSeal)}</p><p class="note">${esc(t('stickDesc2'))}</p>
-        <div class="actions"><button class="primary" id="stuckBtn" type="button">${esc(t('stuck2'))}</button></div>
-        <button class="link" id="skipSeal" type="button">${esc(t('skipSeal'))}</button>`
-      : state.nextErr ? `<p class="warn">${esc(t('getFail', { m: state.nextErr }))}</p><div class="actions"><button class="secondary" id="retryNo" type="button">${esc(t('retry'))}</button></div>`
-      : `<p class="note">${esc(t('getting'))}</p>`}
+      <p class="big">${esc(t('laterTitle'))}</p><p class="note">${esc(t('laterDesc'))}</p>
+      <div class="actions"><button class="primary" id="laterBtn" type="button">${esc(t('laterBtn'))}</button></div>
     </div>
     <div class="actions"><button class="secondary" id="sealBtn" type="button">${esc(t('scanOwn'))}</button></div>
     <div class="actions"><button class="secondary" id="batchBtn" type="button">${esc(t('batchBtn'))}</button></div>
@@ -4287,7 +4324,7 @@ function renderBoard() {
 
   document.getElementById('sealBtn').onclick = scanSealForBoard;
   document.getElementById('batchBtn').onclick = () => { state.batchN = ''; state.screen = 'batchCount'; render(); window.scrollTo(0, 0); };
-  const sb = document.getElementById('stuckBtn'); if (sb) sb.onclick = startWithNextSeal;
+  document.getElementById('laterBtn').onclick = startLater;
   const sk = document.getElementById('skipSeal'); if (sk) sk.onclick = () => {
     if (!confirm(t('skipAsk', { s: state.nextSeal }))) return;
     dropNextSeal(state.nextSeal); render(); ensureNextSeal();
