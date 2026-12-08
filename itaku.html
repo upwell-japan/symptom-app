@@ -1109,7 +1109,12 @@ function handleCode(code) {
   }
   if (code.type === 'board') {
     const switching = scanPurpose === 'sealForBoard';
-    return openBoard(code.id, false).then(ok => { if (ok && switching) toast(t('boardSwitched', { b: state.board.name || state.board.id })); });
+    // 看板を読んだら、そのまま症状を選ぶ画面へ（シールは、保存してB・C・NGのときだけ読む）
+    return openBoard(code.id, false).then(ok => {
+      if (!ok) return;
+      startLater();
+      if (switching) toast(t('boardSwitched', { b: state.board.name || state.board.id }));
+    });
   }
   if (code.type === 'seal') return openSeal(code.id, scanPurpose === 'sealForBoard' && state.board ? state.board.id : '');
 }
