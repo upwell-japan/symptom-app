@@ -956,8 +956,9 @@ function computeHours(start, end) {
     }
   });
 
-  const hours = totalMinutes / 60;
-  return Math.floor(hours * 100) / 100;
+  // 分を時間に直して、小数2桁で切り捨てる（スプレッドシートの作業時間(h)の式と同じ計算）
+  // ※以前の Math.floor(totalMinutes / 60 * 100) は、69分 → 1.14 のように0.01少なくなることがあった
+  return Math.floor(totalMinutes * 100 / 60) / 100;
 }
 
 function showToast(msg, type){
