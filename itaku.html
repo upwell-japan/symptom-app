@@ -312,7 +312,9 @@ const T = {
   newPart:   { ja: '新しい部品', en: 'new part', id: 'komponen baru' },
   editSym:   { ja: '症状を追加・直す', en: 'Add / edit defects', id: 'Tambah / ubah cacat' },
   setGrade:  { ja: '分類を決める（営業）', en: 'Set grade (sales)', id: 'Tentukan grade (sales)' },
-  repair:    { ja: '修理を記録（修理担当）', en: 'Record repair', id: 'Catat perbaikan' },
+  repair:    { ja: '修理', en: 'Repair', id: 'Perbaikan' },
+  modeRepair:{ ja: '🔧 修理', en: '🔧 Repair', id: '🔧 Perbaikan' },
+  repScan:   { ja: '修理した台のシールのQRを読み取ってください', en: 'Scan the sticker of the repaired unit', id: 'Pindai stiker unit yang diperbaiki' },
   next:      { ja: '次のQRを読み取る', en: 'Scan the next QR', id: 'Pindai QR berikutnya' },
   toBoard:   { ja: 'この台の看板を開く', en: 'Open this board', id: 'Buka papan ini' },
   modeSym:   { ja: '🔍 症状を入力する', en: '🔍 Enter defects', id: '🔍 Input cacat' },
@@ -1107,6 +1109,10 @@ function handleCode(code) {
     if (code.type !== 'board') { alert(t('qrWrong')); return backAfterScan(); }
     return repairWithDonor(state.donorSeal, code.id);
   }
+  if (scanPurpose === 'repair') {   // 修理：台のシールを読んだら、そのまま修理の画面へ
+    if (code.type !== 'seal') { alert(t('qrWrong')); return openScanner(t('repScan')); }
+    return openSeal(code.id, '', true);
+  }
   if (code.type === 'board') {
     const switching = scanPurpose === 'sealForBoard';
     // 看板を読んだら、そのまま症状を選ぶ画面へ（シールは、保存してB・C・NGのときだけ読む）
@@ -1198,7 +1204,7 @@ async function openBoard(id, scanNext) {
 }
 
 // boardId を渡したとき（看板→シールの順に読んだとき）は、未登録のシールをその看板の台として登録する
-async function openSeal(seal, boardId) {
+async function openSeal(seal, boardId, toRepair) {
   seal = normSeal(seal);
   try {
     await waitSeal(seal);
@@ -1209,7 +1215,7 @@ async function openSeal(seal, boardId) {
     if (u.registered) {
       if (boardId && u.board && u.board.id !== boardId) { alert(t('otherBoard', { s: seal, b: u.board.id })); state.screen = 'board'; return render(); }
       state.unit = u; state.board = u.board.missing ? state.board : u.board;
-      state.screen = 'unit'; render(); window.scrollTo(0, 0); return;
+      state.screen = toRepair ? 'repair' : 'unit'; render(); window.scrollTo(0, 0); return;
     }
     if (!boardId) { alert(t('notReg')); state.screen = state.board ? 'board' : 'home'; return render(); }
     if (u.notPrinted) { alert(t('sealNotPrinted', { s: seal })); state.screen = 'board'; return render(); }
@@ -1734,12 +1740,13 @@ function renderHome() {
   $app.innerHTML = `<div class="card"><p class="big">${esc(t('modeTitle'))}</p>
     <div class="modes">
       <button class="primary" id="scanBtn" type="button">${esc(t('modeSym'))}</button>
+      <button class="primary" id="repHomeBtn" type="button">${esc(t('modeRepair'))}</button>
+      <button class="primary" id="gradeBtn" type="button">${esc(t('modeGrade'))}</button>
       <button class="primary" id="specBtn" type="button">${esc(t('modeSpec'))}</button>
       <button class="primary" id="acBtn" type="button">${esc(t('modeAc'))}</button>
       <button class="primary" id="ptBtn" type="button">${esc(t('modeParts'))}</button>
       <button class="secondary" id="mgBtn" type="button">${esc(t('modeMerge'))}</button>
       <button class="primary" id="srBtn" type="button">${esc(t('modeSerial'))}</button>
-      <button class="primary" id="gradeBtn" type="button">${esc(t('modeGrade'))}</button>
       <button class="primary" id="slipListBtn" type="button">${esc(t('modeSlip'))}</button>
       <button class="primary" id="stockBtn" type="button">${esc(t('modeStock'))}</button>
       <button class="primary" id="pickBtn" type="button">${esc(t('modePick'))}</button>
@@ -1750,6 +1757,7 @@ function renderHome() {
     <div class="err" id="idErr"></div>
     <div class="actions"><button class="secondary" id="openBtn" type="button">${esc(t('open'))}</button></div></div>`;
   document.getElementById('scanBtn').onclick = () => { scanPurpose = 'any'; scanBack = 'home'; openScanner(); };
+  document.getElementById('repHomeBtn').onclick = () => { scanPurpose = 'repair'; scanBack = 'home'; openScanner(t('repScan')); };   // 修理：台のシールだけを読む（看板は読まない）
   document.getElementById('specBtn').onclick = () => { scanPurpose = 'spec'; scanBack = 'home'; openScanner(t('specScan')); };
   document.getElementById('acBtn').onclick = acMenu;
   document.getElementById('ptBtn').onclick = openPartsMenu;
