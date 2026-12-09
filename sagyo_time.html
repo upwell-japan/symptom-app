@@ -248,13 +248,11 @@
 //  box  … ダンボールのサイズと箱数の入力が必須になる事業区分
 const WORKS = [
   // ロットを選ぶ作業
-  { wt: "案件管理作成",   cats: ["業務委託","EC"], lot: true },
   { wt: "荷受",           cats: ["業務委託","EC"], lot: true, quota: true },
   { wt: "AC荷受",         cats: ["業務委託","EC"], lot: true },
   { wt: "エアー",         cats: ["業務委託","EC"], lot: true, quota: true },
   { wt: "検査",           cats: ["業務委託","EC"], lot: true, quota: true },
   { wt: "修理",           cats: ["業務委託"],      lot: true, quota: true },
-  { wt: "作業結果入力",   cats: ["業務委託"],      lot: true },
   { wt: "外磨き",         cats: ["業務委託","EC"], lot: true, quota: true },
   { wt: "内磨き",         cats: ["業務委託","EC"], lot: true, quota: true },
   { wt: "グレーディング", cats: ["業務委託"],      lot: true },
