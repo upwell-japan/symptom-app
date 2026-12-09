@@ -4318,37 +4318,21 @@ function renderBoard() {
       <p class="big">${esc(t('laterTitle'))}</p><p class="note">${esc(t('laterDesc'))}</p>
       <div class="actions"><button class="primary" id="laterBtn" type="button">${esc(t('laterBtn'))}</button></div>
     </div>
-    <div class="actions"><button class="secondary" id="sealBtn" type="button">${esc(t('scanOwn'))}</button></div>
-    <div class="actions"><button class="secondary" id="batchBtn" type="button">${esc(t('batchBtn'))}</button></div>
-    <details class="note"><summary>${esc(t('sealType'))}</summary>
-      <input type="text" id="sealInput" autocomplete="off" autocapitalize="characters" placeholder="D00012">
-      <div class="err" id="sealErr"></div>
-      <div class="actions"><button class="secondary" id="sealOpen" type="button">${esc(t('open'))}</button></div></details>
     <h2>${esc(t('regUnits', { n: units.length }))}</h2>
     ${units.length ? `<div class="units">${units.map((u, i) => `<button class="btn" type="button" data-i="${i}">${esc(u.seal)}<small><span class="grade ${esc(u.grade)}" style="font-size:14px;padding:2px 8px">${esc(u.grade)}</span></small></button>`).join('')}</div>`
-      : `<div class="empty">${esc(t('noUnits'))}</div>`}
+      : `<div class="empty">${esc(t('noUnits'))}</div>`}`;
 
-    <button class="link" id="homeBtn" type="button">${esc(t('next'))}</button>`;
-
-  document.getElementById('sealBtn').onclick = scanSealForBoard;
-  document.getElementById('batchBtn').onclick = () => { state.batchN = ''; state.screen = 'batchCount'; render(); window.scrollTo(0, 0); };
   document.getElementById('laterBtn').onclick = startLater;
   const sk = document.getElementById('skipSeal'); if (sk) sk.onclick = () => {
     if (!confirm(t('skipAsk', { s: state.nextSeal }))) return;
     dropNextSeal(state.nextSeal); render(); ensureNextSeal();
   };
   const rn = document.getElementById('retryNo'); if (rn) rn.onclick = () => { state.nextErr = ''; render(); ensureNextSeal(); };
-  document.getElementById('sealOpen').onclick = () => {
-    const v = normId(document.getElementById('sealInput').value);
-    if (!/^D?\d{1,6}$/.test(v)) { document.getElementById('sealErr').textContent = t('typeBad'); return; }
-    openSeal(v, state.board.id);
-  };
   $app.querySelectorAll('[data-i]').forEach(btn => btn.onclick = () => openSeal(units[Number(btn.dataset.i)].seal));
   $app.querySelectorAll('[data-grp]').forEach(btn => btn.onclick = () => {
     const g = state.boardGroups[Number(btn.dataset.grp)];
     state.grpEdit = g; state.grade = g.grade; state.screen = 'gradeMany'; render(); window.scrollTo(0, 0);
   });
-  document.getElementById('homeBtn').onclick = () => { scanPurpose = 'any'; scanBack = 'board'; openScanner(); };
 }
 
 // 看板の台を、内訳と同じ「分類＋症状」のまとまりに分ける（送信待ちの台は、まだ症状が分からないので入れない）
