@@ -4417,14 +4417,12 @@ function renderUnit() {
     ${symListHtml(u.current.map(c => Object.assign({}, c)), 'view')}
     ${u.repaired && u.repaired.length ? `<h2>${esc(t('repairedT'))}</h2><ul class="sel">${u.repaired.map(r => `<li class="done"><span>${esc(r.symptom)}<small>${esc(r.rel && r.rel !== '新しい部品' ? t('fromUnit', { s: r.rel }) : t('newPart'))}</small></span></li>`).join('')}</ul>` : ''}
     <div class="actions"><button class="primary" id="editBtn" type="button">${esc(t('editSym'))}</button></div>
-    <div class="actions"><button class="secondary" id="gradeBtn" type="button">${esc(t('setGrade'))}</button></div>
     <div class="actions"><button class="secondary" id="repBtn" type="button">${esc(t('repair'))}</button></div>
 
     <div class="actions"><button class="secondary" id="nextBtn" type="button">${esc(t('next'))}</button></div>
     ${u.board && !u.board.missing ? `<button class="link" id="boardBtn" type="button">${esc(t('toBoard'))}</button>` : ''}`;
   state.repairMsg = '';
   document.getElementById('editBtn').onclick = () => { resetEdit(); state.screen = 'cat'; render(); window.scrollTo(0, 0); };
-  document.getElementById('gradeBtn').onclick = () => { state.grade = u.sales || u.auto || 'A'; state.screen = 'grade'; render(); };
   document.getElementById('repBtn').onclick = () => { resetEdit(); state.screen = 'repair'; render(); };
   document.getElementById('nextBtn').onclick = () => { scanPurpose = 'any'; scanBack = 'unit'; openScanner(); };
 
