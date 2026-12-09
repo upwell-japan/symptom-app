@@ -1751,11 +1751,7 @@ function renderHome() {
       <button class="primary" id="stockBtn" type="button">${esc(t('modeStock'))}</button>
       <button class="primary" id="pickBtn" type="button">${esc(t('modePick'))}</button>
       <button class="primary" id="shipBtn" type="button">${esc(t('modeShip'))}</button>
-    </div></div>
-    <div class="card"><label class="field" for="idInput">${esc(t('typeOpen'))}</label>
-    <input type="text" id="idInput" autocomplete="off" autocapitalize="characters">
-    <div class="err" id="idErr"></div>
-    <div class="actions"><button class="secondary" id="openBtn" type="button">${esc(t('open'))}</button></div></div>`;
+    </div></div>`;
   document.getElementById('scanBtn').onclick = () => { scanPurpose = 'any'; scanBack = 'home'; openScanner(); };
   document.getElementById('repHomeBtn').onclick = () => { scanPurpose = 'repair'; scanBack = 'home'; openScanner(t('repScan')); };   // 修理：台のシールだけを読む（看板は読まない）
   document.getElementById('specBtn').onclick = () => { scanPurpose = 'spec'; scanBack = 'home'; openScanner(t('specScan')); };
@@ -1768,11 +1764,6 @@ function renderHome() {
   document.getElementById('gradeBtn').onclick = gradeScan;
   document.getElementById('slipListBtn').onclick = () => { state.slip = null; openSlipList(); };
   document.getElementById('stockBtn').onclick = () => { scanPurpose = 'stock'; scanBack = 'home'; openScanner(t('stockScan')); };
-  document.getElementById('openBtn').onclick = () => {
-    const code = parseCode(document.getElementById('idInput').value);
-    if (!code || code.type === 'ec') { document.getElementById('idErr').textContent = t('typeBad'); return; }
-    scanPurpose = 'any'; handleCode(code);
-  };
 }
 
 function gradeHtml(u) {
