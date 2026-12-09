@@ -266,8 +266,8 @@ const WORKS = [
   { wt: "OS検査",         cats: ["EC"],            lot: true, quota: true },
   // ロットを選ばない作業（複数のロットにまたがる）
   { wt: "ピッキング",     cats: ["業務委託","EC"], lot: false, quota: true },
-  { wt: "荷造り",         cats: ["業務委託"],      lot: false, box: ["業務委託"] },
-  { wt: "梱包",           cats: ["業務委託","EC"], lot: false, box: ["業務委託"] },
+  { wt: "荷造り",         cats: ["業務委託"],      lot: false },
+  { wt: "梱包",           cats: ["業務委託","EC"], lot: false },
   { wt: "ダンボール作り", cats: ["業務委託"],      lot: false, quota: true },
   { wt: "ロケーション管理", cats: ["業務委託","EC"], lot: false },
   { wt: "棚卸し",         cats: ["業務委託","EC"], lot: false },
@@ -313,11 +313,9 @@ function categoryOf(name){
   const l = getSpecialLabel(name);
   return l === 'その他' ? '共通業務' : (l === 'EC' ? 'EC' : '業務委託');
 }
-// この記録で、ダンボールのサイズと箱数の入力が必須か
-function needsBox(worktype, project){
-  const w = workOf(worktype);
-  return !!(w && w.box && w.box.indexOf(categoryOf(project)) !== -1);
-}
+// ダンボールのサイズと箱数の入力は、2026/12/09 にやめた（荷造り・梱包も、時刻を入れたらそのまま記録する）
+// ※管理画面の箱数の小計は、以前の記録のために残している
+function needsBox(worktype, project){ return false; }
 // 並び順のカテゴリ: 業務委託が一番上、以下 EC → 共通業務(その他) の順。同じカテゴリ内では日付(案件番号)の新しい順。
 function getSortCategoryRank(name){
   const label = getSpecialLabel(name);
@@ -1010,10 +1008,6 @@ function formatUphCell(worktype, uph){
 }
 
 function canSubmitDetails(){
-  if(needsBox(state.worktype, state.project)){
-    // 荷造り・梱包（業務委託）は、サイズと箱数の両方が必須
-    return state.boxSize !== '' && state.count !== '' && Number(state.count) > 0;
-  }
   return true;   // 作業数の入力はなくなった
 }
 
@@ -1034,11 +1028,7 @@ function buildEntry(){
     memo: state.memo,
     countMode: 'none'
   };
-  if(needsBox(state.worktype, state.project)){
-    entry.boxSize = state.boxSize;
-    entry.count = state.count === '' ? '' : Number(state.count);
-    entry.countMode = 'box';
-  } else if(false){
+  if(false){
     // v19：作業数は入力しない（以前の作業数の計算。使っていない）
     const prev = state.countCtx ? state.countCtx.prevCum : 0;
     const cum = Number(state.count);
@@ -1355,46 +1345,6 @@ function render(){
         <div class="row"><span class="k">${t('sumUph')}</span><span>${ctx.yUph!==null ? ctx.yUph : '--'}</span></div>
       </div>
     `;
-
-    // 荷造り・梱包（業務委託）は、ダンボールのサイズと箱数を入れる（どちらも必須）
-    if(needsBox(state.worktype, state.project)){
-      app.innerHTML = `
-        ${headerHtml()}
-        ${renderStepBar(4)}
-        <div class="backlink"><button id="backBtn">${t('backToTime')}</button></div>
-        <div class="steptitle">${t('boxTitle')}</div>
-        <main>
-          <div class="card">
-            <div class="field">
-              <label>${t('boxSize')}</label>
-              <select id="boxSizeSelect" style="width:100%;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--border);background:#fafafa;">
-                <option value="" ${state.boxSize===''?'selected':''}>${t('selectPlease')}</option>
-                <option value="90サイズ" ${state.boxSize==='90サイズ'?'selected':''}>${t('size90')}</option>
-                <option value="115サイズ" ${state.boxSize==='115サイズ'?'selected':''}>${t('size115')}</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>${t('boxCount')}</label>
-              <input type="number" inputmode="numeric" id="boxCountInput" value="${esc(state.count)}">
-            </div>
-            <div style="font-size:13px;color:var(--muted);margin-top:10px;line-height:1.6;">${esc(t('boxNote'))}</div>
-          </div>
-        </main>
-        <footer class="bar">
-          <button class="primary" id="submitBtn" ${canSubmitDetails() ? '' : 'disabled'}>${t('record')}</button>
-        </footer>
-      `;
-      bindHeader();
-      document.getElementById('backBtn').onclick = ()=>{ state.screen='time'; render(); };
-      const updateBtn = ()=>{
-        const submitBtn = document.getElementById('submitBtn');
-        if(submitBtn && !state.isSubmitting) submitBtn.disabled = !canSubmitDetails();
-      };
-      document.getElementById('boxSizeSelect').onchange = (e)=>{ state.boxSize = e.target.value; updateBtn(); };
-      document.getElementById('boxCountInput').oninput = (e)=>{ state.count = e.target.value; updateBtn(); };
-      document.getElementById('submitBtn').onclick = ()=>{ submitEntry(); };
-      return;
-    }
 
     // 共通業務は、備考だけを入れる（作業数の入力はなくなった）
     app.innerHTML = `
