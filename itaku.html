@@ -851,7 +851,6 @@ const state = {
   adds: new Map(), removes: new Set(), cat: '', photoFor: '',
   repairSel: new Set(), donorSeal: '', repairMsg: '',
   grade: '',
-  photoCounts: {}, photoNeed: 3,  // 同じ品名（枝番なし）・同じ症状の写真の枚数と、必要な枚数
   lastSaved: { seal: '', t: 0 },  // 保存したばかりのシールを読み直さないため
   sealQueue: loadSealQueue(), nextSeal: '', nextErr: ''   // この端末が貼るシール（今の番号＋控えの番号）
 };
@@ -978,7 +977,6 @@ function flushOutbox() {
       try {
         const u = await call('kSave', [state.deviceId, job.boardId, job.seal, job.adds, job.removes, !!job.newOnly]);
         setOutbox(getOutbox().filter(j => j.id !== job.id));
-        if (u && u.photoCounts) Object.keys(u.photoCounts).forEach(k => { state.photoCounts[k] = Math.max(state.photoCounts[k] || 0, u.photoCounts[k]); });
         if (u && state.unit && state.unit.seal === u.seal && state.screen === 'unit' && !getOutbox().some(j => j.seal === u.seal)) { state.unit = u; render(); }
       } catch (e) {
         if (e.server) {   // 例：別の看板のシールだった → 送り直しても同じなので、記録を外して知らせる
@@ -1014,7 +1012,7 @@ function start() {
   flushOutbox();
   call('kInit', [state.deviceId]).then(r => {
     if (r.status === 'new' || r.status === 'pending') { state.screen = r.status === 'new' ? 'request' : 'pending'; return render(); }
-    state.owner = r.owner; setMaster(r.master); state.photoNeed = r.photoNeed || 3;
+    state.owner = r.owner; setMaster(r.master);
     checkSealEpoch(r.sealEpoch);
     try { localStorage.setItem(LS_KMASTER, JSON.stringify(r.master)); } catch (e) {}
     if (INIT.s) return openSeal(INIT.s);
@@ -1189,10 +1187,6 @@ async function openBoard(id, scanNext) {
     if (r.board && r.board.retired) { alert(t('boardRetired', { id: r.board.id })); state.screen = 'home'; render(); return; }
     state.board = r.board; state.boardUnits = r.units || [];
     checkSealEpoch(r.sealEpoch);
-    const pc = r.photoCounts || {};
-    Object.keys(state.photoCounts).forEach(k => { if (state.board.name && (pc[k] || 0) < state.photoCounts[k] && state.lastBoardBase === baseName(state.board.name)) pc[k] = state.photoCounts[k]; });
-    state.photoCounts = pc; state.lastBoardBase = baseName(state.board.name || '');
-    if (r.photoNeed) state.photoNeed = r.photoNeed;
     // まだ送信待ちの台も、一覧に出す
     getOutbox().forEach(j => {
       if (j.boardId === state.board.id && !state.boardUnits.some(u => u.seal === j.seal)) state.boardUnits.push({ seal: j.seal, grade: j.grade || 'NG', recheck: false });
@@ -1210,8 +1204,6 @@ async function openSeal(seal, boardId, toRepair) {
     await waitSeal(seal);
     const u = await call('kLoadSeal', [state.deviceId, seal], 'loading');
     resetEdit();
-    if (u.photoCounts) Object.keys(u.photoCounts).forEach(k => { state.photoCounts[k] = Math.max(state.photoCounts[k] || 0, u.photoCounts[k]); });
-    if (u.photoNeed) state.photoNeed = u.photoNeed;
     if (u.registered) {
       if (boardId && u.board && u.board.id !== boardId) { alert(t('otherBoard', { s: seal, b: u.board.id })); state.screen = 'board'; return render(); }
       state.unit = u; state.board = u.board.missing ? state.board : u.board;
@@ -1228,7 +1220,6 @@ function openSlip(boardId, grade) {
   try { localStorage.setItem('itaku_api_url', API_URL); } catch (e) {}
   location.href = 'slip.html?k=' + encodeURIComponent(boardId) + (['B', 'C', 'NG'].includes(grade) ? '&g=' + grade : '');   // 台の分類がB・C・NGなら、その看板を選んだ状態で開く
 }
-function baseName(n) { return String(n || '').trim().replace(/_\d+$/, ''); }
 function resetEdit() { state.adds = new Map(); state.removes = new Set(); state.cat = ''; state.photoFor = ''; state.repairSel = new Set(); state.repairMsg = ''; }
 
 // ===============================================================
@@ -1366,7 +1357,6 @@ function useMarkedPhoto() {
   c.width = c.height = 0;
   markImg = null; marks = [];
   const mark = uploadInBackground(state.unit.seal || ('看板' + ((state.unit.board && state.unit.board.id) || '')), state.photoFor, url);   // 写真は裏で送る。画面はすぐ戻る
-  state.photoCounts[state.photoFor] = (state.photoCounts[state.photoFor] || 0) + 1;
   addSymptom(state.photoFor, mark);
   renderHeader();
 }
