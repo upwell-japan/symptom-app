@@ -2348,8 +2348,7 @@ function renderAcLots() {
   const L = state.acLots;
   $app.innerHTML = `<h2>${esc(t('acLotsT'))}</h2>
     ${L.list.length ? `<div class="units">${L.list.map((x, i) => `<button class="secondary wide" type="button" data-lot="${i}" style="text-align:left;height:auto;padding:10px 14px;margin-bottom:8px">
-        <b style="font-size:18px">${esc(x.lot)}</b>　${esc(x.date)}　${esc(x.supplier)}<br>
-        <small>${esc(t('acBoards', { n: x.boards }))}：${esc(x.names.join('、'))}</small><br>
+        <b style="font-size:18px">${esc(x.lot)}</b><br>
         <small class="${x.entered ? '' : 'warn'}">${esc(x.entered ? t('acDoneBy', { n: x.entered.total, w: x.entered.by, t: x.entered.at }) : t('acNotYet'))}</small></button>`).join('')}</div>`
       : `<p class="note">${esc(t('acLotsNone'))}</p>`}
     ${L.older ? `<button class="link" id="acOlder" type="button">${esc(t('acOlder', { n: L.older }))}</button>` : ''}
