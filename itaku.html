@@ -309,8 +309,7 @@ const T = {
   modeAc:    { ja: '🔌 AC管理', en: '🔌 AC management', id: '🔌 Manajemen AC' },
   boardRetired:{ ja: '看板 {id} は使われていない看板です（案件管理で消されました）。正しい看板のQRを読み取ってください。', en: 'Board {id} is no longer used (removed in the case file). Scan the correct board.', id: 'Papan {id} tidak dipakai lagi (dihapus). Pindai papan yang benar.' },
   retiredNote:{ ja: 'この看板は使われていません（案件管理で消されました）。登録されている商品は、下の「商品を別の看板へ移す」で、正しい看板へ移してください。', en: 'This board is no longer used. Move its units to the correct board below.', id: 'Papan ini tidak dipakai lagi. Pindahkan unitnya ke papan yang benar di bawah.' },
-  moveTitle: { ja: '商品を選んで、別の看板へ移す・分類を変える', en: 'Move units to another board', id: 'Pindahkan unit ke papan lain' },
-  moveDesc:  { ja: '商品を選んでから、「看板へ移す」（間違った看板で登録した商品を正しい看板へ）か、分類のボタン（A・B・C・NG）を押してください。', en: 'Choose units registered on the wrong board and move them.', id: 'Pilih unit yang terdaftar di papan salah, lalu pindahkan.' },
+  moveTitle: { ja: 'グレーディングの変更', en: 'Change grading', id: 'Ubah grading' },
   moveBtn:   { ja: '選んだ商品を移す（{n}台）→ 移す先の看板のQRを読む', en: 'Move selected ({n}) → scan the target board', id: 'Pindahkan ({n}) → pindai papan tujuan' },
   moveScan:  { ja: '{n}台を移す先の看板のQRを読み取ってください', en: 'Scan the board to move {n} units to', id: 'Pindai papan tujuan untuk {n} unit' },
   moveSame:  { ja: '同じ看板です。移す先の看板を読み取ってください。', en: 'Same board. Scan the target board.', id: 'Papan sama. Pindai papan tujuan.' },
@@ -1842,7 +1841,7 @@ function renderShipFile() {
 function moveSectionHtml(units) {
   if (!units.length) return '';
   const sel = state.moveSel || (state.moveSel = new Set());
-  return `<h2>${esc(t('moveTitle'))}</h2><p class="note">${esc(t('moveDesc'))}</p>
+  return `<h2>${esc(t('moveTitle'))}</h2>
     <ul class="spec">${units.map(u => `<li><label class="sh" style="gap:12px"><input type="checkbox" data-mv="${esc(u.seal)}" ${sel.has(u.seal) ? 'checked' : ''} style="width:24px;height:24px">
       <span class="sl">${esc(u.seal)}　<span class="grade ${esc(u.grade)}" style="font-size:14px;padding:2px 8px">${esc(u.grade)}</span></span>
       <span class="note">${esc(u.sym || '')}</span></label></li>`).join('')}</ul>
