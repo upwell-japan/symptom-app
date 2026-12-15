@@ -867,14 +867,17 @@ function addProjectManual(sourceCode){
   );
 }
 
-// 追加しようとしている案件が、今の一覧の新しい3つより古いか（共通業務・固定の案件は数えない）
+// 一覧に残すロットの数（GASの KEEP_LATEST_LOTS と同じ数にする）
+const KEEP_LATEST_LOTS = 6;
+// 追加しようとしている案件が、今の一覧の新しい6つに入らないか（共通業務・固定の案件は数えない）
+// 日付が同じときは、GASと同じく名前の順で並べて判定する
 function isOldLot(name){
   const label = getSpecialLabel(name);
   if(label === 'その他') return false;
-  const same = state.projects.filter(p => !p.pinned && getSpecialLabel(p.name) === label && p.name !== name);
-  if(same.length < 3) return false;
-  const nums = same.map(p => extractProjectNum(p.name)).sort((a, b) => b - a);
-  return extractProjectNum(name) < nums[2];
+  const num = extractProjectNum(name);
+  const ahead = state.projects.filter(p => !p.pinned && !isFixedProject(p.name) && getSpecialLabel(p.name) === label && p.name !== name)
+    .filter(p => { const n = extractProjectNum(p.name); return n > num || (n === num && p.name < name); });
+  return ahead.length >= KEEP_LATEST_LOTS;
 }
 
 // 「案件管理フォルダを確認する」ボタン。ドライブを今すぐ確認して、新しい案件があれば一覧に追加する
