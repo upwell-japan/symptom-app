@@ -250,12 +250,7 @@ const T = {
   sealUsingN:{ ja: '使っているシール（{n}台）', en: 'Stickers in use ({n})', id: 'Stiker yang dipakai ({n})' },
   scanOwn:   { ja: '📷 手元のシールを読み取って登録する', en: '📷 Scan a sticker you have and register', id: '📷 Pindai stiker yang ada dan daftarkan' },
   batchBtn:  { ja: '🗂 同じ症状の商品をまとめて登録', en: '🗂 Register several units with the same defects', id: '🗂 Daftarkan beberapa unit dengan cacat sama' },
-  batchTitle:{ ja: '同じ症状の商品をまとめて登録', en: 'Register units with the same defects', id: 'Daftarkan unit dengan cacat sama' },
-  batchDesc: { ja: '同じ症状の商品の数を入れてください。ほかの人と重ならない続き番号のシールを、まとめて受け取ります。写真が必要な症状は、まとめて登録できません（1台ずつ登録してください）。', en: 'Enter the number of units with the same defects. You get consecutive sticker numbers that no one else uses. Defects that need a photo cannot be registered together.', id: 'Isi jumlah unit dengan cacat sama. Anda mendapat nomor stiker berurutan yang tidak dipakai orang lain. Cacat yang perlu foto tidak bisa didaftarkan bersama.' },
   batchCount:{ ja: '台数', en: 'Number of units', id: 'Jumlah unit' },
-  batchGet:  { ja: '番号を受け取る', en: 'Get numbers', id: 'Ambil nomor' },
-  batchNeedN:{ ja: '台数を入れてください', en: 'Enter the number of units', id: 'Isi jumlah unit' },
-  batchAsk:  { ja: '{n}枚の番号を受け取ります。よろしいですか？', en: 'Get {n} numbers?', id: 'Ambil {n} nomor?' },
   batchStick:{ ja: 'このシールを貼ってください（{n}枚）', en: 'Attach these stickers ({n})', id: 'Tempel stiker ini ({n})' },
   batchStuck:{ ja: '貼った → 症状を選ぶ（{n}台）', en: 'Attached → choose defects ({n})', id: 'Sudah ditempel → pilih cacat ({n})' },
   batchLeftover:{ ja: '途中でやめた場合、使わなかったシールは「手元のシールを読み取って登録する」で使えます。', en: 'If you stop, unused stickers can be used with "Scan a sticker you have".', id: 'Jika berhenti, stiker yang tersisa bisa dipakai lewat "Pindai stiker yang ada".' },
@@ -459,30 +454,18 @@ const T = {
   acTotal:   { ja: '入力済み：合計 {n}個（{w}　{t}）', en: 'Entered: {n} in total ({w} {t})', id: 'Sudah diinput: total {n} ({w} {t})' },
   acNone:    { ja: 'このロットのACの数は、まだ入力されていません', en: 'The AC count for this lot has not been entered yet', id: 'Jumlah AC lot ini belum diinput' },
   acPrintBtn:{ ja: '🖨 このロットのACの看板を印刷する', en: '🖨 Print the AC board for this lot', id: '🖨 Cetak papan AC untuk lot ini' },
-  acPrintT:  { ja: 'ACの看板（ロット {l}）', en: 'AC board (lot {l})', id: 'Papan AC (lot {l})' },
-  acPrintNote:{ ja: '印刷の画面で、用紙は「A5」・向きは「横」・倍率は「100%」にしてください。QRを読み取ると、このロットのACの数の画面が開きます。', en: 'Use A5 landscape at 100%. Scanning the QR opens the AC count for this lot.', id: 'Pakai A5 lanskap 100%. Memindai QR membuka jumlah AC lot ini.' },
   acMenuT:   { ja: 'ACの作業を選んでください', en: 'Choose an AC task', id: 'Pilih pekerjaan AC' },
   acmIn:     { ja: '📥 入荷数を入力する', en: '📥 Enter arrival count', id: '📥 Input jumlah masuk' },
-  acmMove:   { ja: '📦 パレットに移す', en: '📦 Move to pallet', id: '📦 Pindah ke palet' },
   acmCount:  { ja: '🔢 棚卸しをする', en: '🔢 Count stock', id: '🔢 Stok opname' },
   acmView:   { ja: '🔍 ロットの在庫を見る（看板を読む）', en: '🔍 Lot stock (scan a board)', id: '🔍 Stok lot (pindai papan)' },
-  acmPallet: { ja: '🧺 パレットの在庫を見る', en: '🧺 Pallet stock', id: '🧺 Stok palet' },
   acmBox:    { ja: '🏷 ACの箱のシールを発行する', en: '🏷 Print AC box labels', id: '🏷 Cetak label kotak AC' },
-  acbTitle:  { ja: 'ACの箱のシール（40×40mm）', en: 'AC box labels (40×40mm)', id: 'Label kotak AC (40×40mm)' },
-  acbNote:   { ja: 'メーカー・AC口型・Wを選ぶと、前に決めた「1箱の個数」が入ります。用紙は番号入りQRシールと同じです。', en: 'Choose maker, connector and W. The saved number per box is filled in. Same paper as the seal labels.', id: 'Pilih merek, konektor dan W. Jumlah per kotak yang tersimpan akan terisi. Kertas sama dengan label segel.' },
   acbOther:  { ja: 'ほかのメーカー', en: 'Other maker', id: 'Merek lain' },
   acbPerBox: { ja: '1箱の個数', en: 'Number per box', id: 'Jumlah per kotak' },
-  acbSavedN: { ja: 'この種類は、1箱 {n}個 に決まっています（変えると、次からその数になります）', en: 'Saved: {n} per box (changing it updates it for next time)', id: 'Tersimpan: {n} per kotak (jika diubah, berlaku berikutnya)' },
-  acbNewN:   { ja: '初めての種類です。1箱の個数を入れてください（次からこの数が入ります）', en: 'New type. Enter the number per box (it will be saved)', id: 'Jenis baru. Masukkan jumlah per kotak (akan disimpan)' },
-  acbCopies: { ja: '印刷する枚数（箱の数）', en: 'Number of labels (boxes)', id: 'Jumlah label (kotak)' },
   acbSheets: { ja: '枚', en: 'labels', id: 'label' },
-  acbStart:  { ja: '開始位置（1〜12。左上が1、右へ2、次の段が3…）', en: 'Start position (1–12, top-left is 1)', id: 'Posisi mulai (1–12, kiri atas 1)' },
   acbPrint:  { ja: '🖨 シールを印刷する', en: '🖨 Print labels', id: '🖨 Cetak label' },
   acbChoose: { ja: 'メーカー・AC口型・Wを選んでください', en: 'Choose maker, connector and W', id: 'Pilih merek, konektor dan W' },
   acbNeedN:  { ja: '1箱の個数を入れてください', en: 'Enter the number per box', id: 'Masukkan jumlah per kotak' },
-  acbNeedCopies:{ ja: '印刷する枚数を入れてください（240枚まで）', en: 'Enter the number of labels (up to 240)', id: 'Masukkan jumlah label (maks 240)' },
   acbNeedStart:{ ja: '開始位置は1〜12で入れてください', en: 'Start position must be 1–12', id: 'Posisi mulai harus 1–12' },
-  acbChangeAsk:{ ja: '1箱の個数を {a}個 から {b}個 に変えます。次からも {b}個 になります。よろしいですか？', en: 'Change the number per box from {a} to {b}? It will be used next time too.', id: 'Ubah jumlah per kotak dari {a} ke {b}? Akan dipakai seterusnya.' },
   acbNewT:   { ja: '{t} は、まだ登録されていません', en: '{t} is not registered yet', id: '{t} belum terdaftar' },
   acbNewAsk: { ja: '同じメーカーで、すでに写真のあるACです。手元のACの差し込む口の形が、この中のどれかと同じではないか見比べてください（呼び方が違うだけで、同じ形のことがあります。Wは違っていてもかまいません）', en: 'These ACs of the same maker already have photos. Check that your AC is not one of them (the name may just differ)', id: 'AC merek yang sama ini sudah punya foto. Pastikan AC Anda bukan salah satunya (mungkin hanya beda nama)' },
   acbThisSame:{ ja: 'これと同じ口の形（Wはそのまま）', en: 'Same plug shape (keep the W)', id: 'Bentuk colokan sama (W tetap)' },
@@ -494,22 +477,9 @@ const T = {
   acPickAddMk:{ ja: '＋ ほかのメーカーを足す', en: '+ Add another maker', id: '+ Tambah merek lain' },
   acPickAddConn:{ ja: '＋ ほかの口型を足す', en: '+ Add another connector', id: '+ Tambah konektor lain' },
   acPickAddW:{ ja: '＋ ほかのWを足す', en: '+ Add another W', id: '+ Tambah W lain' },
-  acCtPer:   { ja: '個入り ×', en: 'per box ×', id: 'per kotak ×' },
-  acCtBoxes: { ja: '箱', en: 'boxes', id: 'kotak' },
-  acCtRest:  { ja: '＋ 端数の箱', en: '+ partial box', id: '+ kotak sisa' },
-  acCtTotal: { ja: '合計：', en: 'Total: ', id: 'Total: ' },
-  acCtDel:   { ja: 'この種類を消す', en: 'Remove this type', id: 'Hapus jenis ini' },
-  acCtBad:   { ja: '{t}：1箱の個数・箱の数・端数・シールを貼ってある箱を、正しく入れてください（箱があるときは1箱の個数が必要です。シールを貼ってある箱は、端数の箱も合わせた箱の数までです）', en: '{t}: enter the number per box, boxes and the partial box correctly', id: '{t}: isi jumlah per kotak, jumlah kotak, dan sisa dengan benar' },
   acmClLabels:{ ja: '🏷 棚卸ししたACのシールを発行する', en: '🏷 Labels for counted ACs', id: '🏷 Label untuk AC yang dihitung' },
-  acClTitle: { ja: '棚卸ししたACのシール', en: 'Labels for counted ACs', id: 'Label AC yang dihitung' },
-  acClBar:   { ja: '今回 {n}枚（シート {s}枚・最後のシートは {c}枚中 {u}枚。あと {r}枚で使い切れます）', en: '{n} labels ({s} sheets; last sheet {u}/{c}, {r} left)', id: '{n} label ({s} lembar; lembar terakhir {u}/{c}, sisa {r})' },
   acClStart: { ja: '開始位置（1〜12。左上が1、右へ2、次の段が3…）', en: 'Start position (1–12)', id: 'Posisi mulai (1–12)' },
-  acClNote:  { ja: 'パレットにあるACの種類ごとに、今回印刷する枚数を入れてください。印刷済みの続きから出ます。', en: 'Enter how many labels to print for each type. Printing continues after the labels already printed.', id: 'Isi jumlah label tiap jenis. Pencetakan melanjutkan setelah yang sudah dicetak.' },
   acClStock: { ja: '在庫 {n}個（{p}）', en: 'Stock {n} ({p})', id: 'Stok {n} ({p})' },
-  acClCount: { ja: 'シール {a}枚（印刷済み {d}枚・残り {l}枚）', en: '{a} labels ({d} printed, {l} left)', id: '{a} label ({d} dicetak, sisa {l})' },
-  acClTake:  { ja: '今回', en: 'This time', id: 'Kali ini' },
-  acClAll:   { ja: '残り全部', en: 'All left', id: 'Semua sisa' },
-  acClNoBox: { ja: '1箱の個数が決まっていません。棚卸しで、この種類を「1箱の個数 × 箱の数」で入れ直してください', en: 'Number per box not set. Re-enter this type in the count as per box × boxes', id: 'Jumlah per kotak belum diatur. Masukkan ulang jenis ini saat opname' },
   acClNone:  { ja: '今回印刷する枚数を入れてください', en: 'Enter the number of labels to print', id: 'Isi jumlah label yang dicetak' },
   acClPendingNote:{ ja: '{n}枚を印刷しました。きれいに印刷できたら、下のボタンを押してください（押すまでは「残り」のままです。印刷し直すときは、もう一度「シールを印刷する」）', en: '{n} labels printed. If they came out fine, tap the button below (until then they stay “left”)', id: '{n} label dicetak. Jika bagus, ketuk tombol di bawah (sebelum itu tetap “sisa”)' },
   acClDoneBtn:{ ja: '✅ 印刷できたので「印刷済み」にする', en: '✅ Printed fine — mark as printed', id: '✅ Tercetak — tandai sudah dicetak' },
@@ -544,17 +514,8 @@ const T = {
   acQSince:  { ja: '（{d} から）', en: '(since {d})', id: '(sejak {d})' },
   acQNone:   { ja: 'シールが必要な箱はありません', en: 'No boxes need labels', id: 'Tidak ada kotak yang perlu label' },
   acQOneBox: { ja: '1つの箱に {n}個（1箱の個数はまだ決まっていません）', en: 'One box of {n} (number per box not set yet)', id: 'Satu kotak isi {n} (jumlah per kotak belum diatur)' },
-  acPlaceOne:{ ja: '1つの箱にまとめて保管（シール済み {l}箱）。入りきらなくなったら、1箱の個数を決めてください', en: 'Kept in one box ({l} labeled). Set the number per box when it no longer fits', id: 'Disimpan dalam satu kotak ({l} berlabel). Atur jumlah per kotak bila tidak muat' },
-  acMvOne:   { ja: 'このロットのAC {a}個 を、{p} の同じ種類の箱（{b}個）に入れて、シールのマスに {c} と書き直してください（空になった箱のシールは捨てる）。1つの箱に入りきらないときは、1箱の個数を決めてください', en: 'Put the {a} ACs into the same type\'s box on {p} ({b}) and rewrite its label to {c}. If it no longer fits in one box, set the number per box', id: 'Masukkan {a} AC ke kotak jenis yang sama di {p} ({b}), tulis ulang labelnya {c}. Jika tidak muat, atur jumlah per kotak' },
-  acMvOne0:  { ja: 'この箱は、そのまま {p} へ移してください（シールもそのまま）', en: 'Move this box to {p} as it is (keep the label)', id: 'Pindahkan kotak ini ke {p} apa adanya (label tetap)' },
   acQNoPer:  { ja: '1箱の個数が決まっていない種類（1つの箱に入りきらなくなったら、ここで決めてください）', en: 'Types without a number per box (set it to add full boxes)', id: 'Jenis tanpa jumlah per kotak (isi agar kotak penuh masuk antrean)' },
-  acPlaceBox:{ ja: '1箱 {p}個：満杯 {f}箱 ＋ 端数 {r}個（シール済み {l}箱）', en: '{p} per box: {f} full + {r} partial ({l} labeled)', id: '{p} per kotak: {f} penuh + {r} sisa ({l} berlabel)' },
   acPlaceNoPer:{ ja: '1箱の個数が決まっていません', en: 'Number per box not set', id: 'Jumlah per kotak belum diatur' },
-  acMvRest:  { ja: '端数 {a}個 を、{p} の端数の箱（{b}個）に入れてください → {c}個（シールのマスに {c} と書き直す。空になった箱のシールは捨てる）', en: 'Put the {a} partial into {p}\'s partial box ({b}) → {c} (rewrite the number on the label; throw away the empty box\'s label)', id: 'Masukkan sisa {a} ke kotak sisa {p} ({b}) → {c} (tulis ulang angka di label; buang label kotak kosong)' },
-  acMvFull:  { ja: '端数 {a}個 を、{p} の端数の箱（{b}個）に入れてください → 1箱 {per}個 が満杯になります（シールのマスに {per} と書き直す）。入りきらない {c}個 は、ロットの端数の箱のまま、シールのマスに {c} と書き直してください', en: 'Put the {a} partial into {p}\'s partial box ({b}) → one full box of {per} (rewrite the label). Keep the remaining {c} in the lot box and rewrite its label to {c}', id: 'Masukkan sisa {a} ke kotak sisa {p} ({b}) → satu kotak penuh {per} (tulis ulang label). Sisa {c} tetap di kotak lot, tulis ulang labelnya {c}' },
-  acMvFull0: { ja: '端数 {a}個 を、{p} の端数の箱（{b}個）に入れてください → ちょうど1箱 {per}個 が満杯になります（シールのマスに {per} と書き直す。空になった箱のシールは捨てる）', en: 'Put the {a} partial into {p}\'s partial box ({b}) → exactly one full box of {per} (added to labels waiting)', id: 'Masukkan sisa {a} ke kotak sisa {p} ({b}) → tepat satu kotak penuh {per} (masuk antrean label)' },
-  acMvBoxes: { ja: '満杯の箱 {f}箱 は、そのまま {p} へ', en: '{f} full boxes go to {p} as they are', id: '{f} kotak penuh langsung ke {p}' },
-  acCtLabeled:{ ja: 'そのうち、もうシールを貼ってある箱（端数の箱も数える）', en: 'Of these, boxes already labeled', id: 'Dari ini, kotak yang sudah berlabel' },
   modeParts: { ja: '🧩 パーツ管理', en: '🧩 Parts management', id: '🧩 Manajemen part' },
   ptMenuT:   { ja: 'パーツの作業を選んでください', en: 'Choose a parts task', id: 'Pilih pekerjaan part' },
   ptTake:    { ja: '🔧 パーツ抜き（入庫）', en: '🔧 Remove parts (in)', id: '🔧 Ambil part (masuk)' },
@@ -661,80 +622,32 @@ const T = {
   srDelAsk:  { ja: 'シリアル {s} の記録を消します。よろしいですか？', en: 'Delete serial {s}?', id: 'Hapus nomor seri {s}?' },
   srShort:   { ja: 'シリアルが短すぎます', en: 'The serial is too short', id: 'Nomor seri terlalu pendek' },
   srAdded:   { ja: '{s} を記録しました（{n}台／{q}台）', en: 'Recorded {s} ({n}/{q})', id: '{s} tercatat ({n}/{q})' },
-  srCamNote: { ja: 'PCのシリアルのバーコードを、黄色の枠の中に横向きに入れてください。読むたびに1台ずつ記録されます。', en: 'Put the serial barcode horizontally inside the yellow frame. Each read records one unit.', id: 'Letakkan barcode nomor seri secara horizontal di bingkai kuning. Tiap baca mencatat satu unit.' },
-  srLastL:   { ja: '最後に読んだシリアル：', en: 'Last read: ', id: 'Terakhir dibaca: ' },
-  srCamEnd:  { ja: '読み取りを終える', en: 'Stop scanning', id: 'Selesai memindai' },
-  srCamErr:  { ja: 'カメラを開けませんでした', en: 'Could not open the camera', id: 'Kamera tidak bisa dibuka' },
-  srNoReader:{ ja: 'このブラウザではバーコードを読めません。シリアルを手で入力してください', en: 'This browser cannot read barcodes. Type the serials', id: 'Browser ini tidak bisa membaca barcode. Ketik nomor seri' },
   acBoardGone:{ ja: 'ロットのACの看板は、使わなくなりました。ACは入荷数を保存したときにパレットへ移しています', en: 'Lot AC boards are no longer used. ACs move to pallets when the arrival count is saved', id: 'Papan AC lot tidak dipakai lagi. AC pindah ke palet saat jumlah masuk disimpan' },
-  acCtTitle: { ja: '棚卸し（ACの種類ごと）', en: 'Count (by AC type)', id: 'Stok opname (per jenis AC)' },
-  acCtNote:  { ja: 'ACはすべてパレットに移してから数えます。「数えたACを足す」で種類を選び、「1箱の個数 × 箱の数 ＋ 端数の箱」で入れてください。数えた数がそのメーカーのパレットの数になり、ほかの場所（ロットなど）の記録は0になります。', en: 'Count after moving all ACs to pallets. Add each type and enter the count. It becomes the maker pallet\'s stock; other places are set to 0.', id: 'Hitung setelah semua AC dipindah ke palet. Tambah tiap jenis dan isi jumlahnya. Menjadi stok palet merek; tempat lain jadi 0.' },
-  acCtAdd:   { ja: '＋ 数えたACを足す', en: '+ Add a counted AC', id: '+ Tambah AC yang dihitung' },
-  acCtNow:   { ja: 'パレット {p}　今の記録：合計 {n}個（{w}）', en: 'Pallet {p}  Current record: {n} ({w})', id: 'Palet {p}  Catatan sekarang: {n} ({w})' },
-  acCtNeedMaker:{ ja: 'メーカー名を入れてください', en: 'Enter the maker', id: 'Masukkan merek' },
-  acCtNoPallet:{ ja: 'パレットが決まっていないメーカーがあります（{m}）。「ACのパレット」シートにメーカーとパレットを入れてください', en: 'No pallet for: {m}. Add it on the “ACのパレット” sheet', id: 'Belum ada palet untuk: {m}. Tambahkan di sheet “ACのパレット”' },
-  acCtAsk:   { ja: '{n}種類の数を保存します。数えた数が、パレットの数になります。よろしいですか？', en: 'Save {n} types? The counts become the pallet stock.', id: 'Simpan {n} jenis? Jumlah menjadi stok palet.' },
-  acCtSaved: { ja: '{n}種類の棚卸しを保存しました', en: 'Saved the count for {n} types', id: 'Stok opname {n} jenis tersimpan' },
   acCtLabelAsk:{ ja: '続けて、数えたACの箱のシールをまとめて発行しますか？', en: 'Print box labels for the counted ACs now?', id: 'Cetak label kotak untuk AC yang dihitung sekarang?' },
   acCtLabelT:{ ja: '棚卸しで数えたAC', en: 'Counted ACs', id: 'AC yang dihitung' },
-  acNoPhotoNote:{ ja: 'この口型（タイプC・四角口）は形がすべて同じなので、写真は要りません', en: 'This connector (Type-C / square) is always the same shape, so no photo is needed', id: 'Konektor ini (Tipe-C / kotak) bentuknya selalu sama, jadi tidak perlu foto' },
   acbPickPhoto:{ ja: '🖼 撮った写真から選ぶ', en: '🖼 Choose a photo you took', id: '🖼 Pilih foto yang sudah diambil' },
   acbPickNote:{ ja: 'カメラが開かない・メモリ不足と出るときは、スマホのカメラで先に撮ってから「撮った写真から選ぶ」を使ってください', en: 'If the camera fails or memory runs out, take the photo with the phone camera first, then use “Choose a photo you took”', id: 'Jika kamera gagal/memori kurang, foto dulu dengan kamera ponsel lalu pakai “Pilih foto yang sudah diambil”' },
-  acRetakeCam:{ ja: 'カメラで撮りますか？（「キャンセル」で、撮った写真から選びます）', en: 'Use the camera? (Cancel = choose a photo you took)', id: 'Pakai kamera? (Batal = pilih foto yang sudah diambil)' },
   acPhotoMem:{ ja: '写真を読み込めませんでした（スマホのメモリが足りない可能性があります）。ほかのアプリやブラウザのタブを閉じてから、もう一度撮ってください', en: 'Could not read the photo (the phone may be low on memory). Close other apps or tabs and try again', id: 'Foto tidak bisa dibaca (memori ponsel mungkin kurang). Tutup aplikasi/tab lain lalu coba lagi' },
   acTcTitle: { ja: '足すACの確認', en: 'Check the AC to add', id: 'Periksa AC yang ditambah' },
   acTcSame:  { ja: '✅ 写真と同じAC（足す）', en: '✅ Same as the photo (add)', id: '✅ Sama dengan foto (tambah)' },
   acTcNoSwitch:{ ja: '同じメーカーで、写真のあるACです。この中に同じACがあれば、在庫の種類の書き方が違っています（棚卸しで正しい種類に直してください）。どれとも違うときだけ、写真を撮ってください', en: 'These have photos. If one is the same, the stock type name is wrong (fix it in a count). Take a photo only if none is the same', id: 'Ini sudah punya foto. Jika ada yang sama, nama jenis stok salah (perbaiki saat opname). Foto hanya jika tidak ada yang sama' },
-  acBulkT:   { ja: '箱のシールをまとめて発行：{l}', en: 'Box labels in bulk: {l}', id: 'Label kotak sekaligus: {l}' },
-  acBulkNote:{ ja: 'この場所の今の在庫を、ACの種類ごとに「1箱の個数」で分けて、箱の数だけシールを作ります。写真と見比べてから印刷してください。', en: 'Splits the current stock here into boxes by the number per box and makes one label per box. Compare with the photos first.', id: 'Stok saat ini dibagi per kotak dan dibuat satu label per kotak. Cocokkan dengan foto dulu.' },
-  acBulkFull:{ ja: '{p}個×{b}箱', en: '{p} × {b} boxes', id: '{p} × {b} kotak' },
-  acBulkRest:{ ja: '{r}個×1箱', en: '{r} × 1 box', id: '{r} × 1 kotak' },
   acBulkNoPhoto:{ ja: 'このACの写真がまだありません。写真を撮ってください', en: 'No photo for this AC yet. Take a photo', id: 'Belum ada foto AC ini. Ambil foto' },
-  acBulkCount:{ ja: 'シール {n}枚', en: '{n} labels', id: '{n} label' },
-  acBulkNotReady:{ ja: '印刷する種類を、すべて写真と見比べ（写真が無ければ撮り）、1箱の個数を入れてください', en: 'Check every type against its photo (take one if missing) and enter the number per box', id: 'Cocokkan semua jenis dengan fotonya (ambil jika belum ada) dan isi jumlah per kotak' },
-  acBulkNone:{ ja: '印刷する種類を選んでください', en: 'Choose the types to print', id: 'Pilih jenis yang dicetak' },
-  acBulkChangeAsk:{ ja: '1箱の個数を変えます（{l}）。次からもこの数になります。よろしいですか？', en: 'Change the number per box ({l})? It will be used next time too.', id: 'Ubah jumlah per kotak ({l})? Akan dipakai seterusnya.' },
   acBulkBtn: { ja: '🏷 この場所の箱のシールをまとめて発行', en: '🏷 Box labels for this place', id: '🏷 Label kotak untuk tempat ini' },
   acBulkAfter:{ ja: '続けて、この場所の箱のシールをまとめて発行しますか？', en: 'Print box labels for this place now?', id: 'Cetak label kotak untuk tempat ini sekarang?' },
   acbPhotoT: { ja: '手元のACと、写真を見比べてください', en: 'Compare the AC in your hand with the photo', id: 'Bandingkan AC di tangan dengan foto' },
   acbPhotoBy:{ ja: '写真：{w}　{t}', en: 'Photo: {w} {t}', id: 'Foto: {w} {t}' },
-  acbSame:   { ja: '✅ 同じAC（シールを作る）', en: '✅ Same AC (make labels)', id: '✅ AC sama (buat label)' },
   acbDiff:   { ja: '違うAC（口型・Wを選び直す）', en: 'Different AC (choose again)', id: 'AC berbeda (pilih ulang)' },
-  acbRetake: { ja: '写真を撮り直す', en: 'Retake the photo', id: 'Ambil ulang foto' },
-  acbRetakeAsk:{ ja: 'この種類の写真を撮り直します。前の写真は置き換わります。よろしいですか？', en: 'Retake the photo for this type? The old one will be replaced.', id: 'Ambil ulang foto jenis ini? Foto lama akan diganti.' },
   acbNoPhoto:{ ja: 'このACの写真がまだありません。シールを作る前に、ACのプラグ（差し込む先）とラベル（W）が写るように写真を撮ってください', en: 'No photo for this AC yet. Before making labels, take a photo showing the plug and the label (W)', id: 'Belum ada foto AC ini. Sebelum membuat label, foto colokan dan label (W)' },
   acbShoot:  { ja: '📷 写真を撮る', en: '📷 Take a photo', id: '📷 Ambil foto' },
   acbPhotoSaved:{ ja: '写真を保存しました', en: 'Photo saved', id: 'Foto tersimpan' },
-  acbOk:     { ja: '写真と同じACであることを確かめました', en: 'Checked against the photo', id: 'Sudah dicocokkan dengan foto' },
   acbHasPhoto:{ ja: '📷', en: '📷', id: '📷' },
-  acLotCount:{ ja: '🔢 このロットの数を直す', en: '🔢 Correct this lot\'s count', id: '🔢 Koreksi jumlah lot ini' },
-  acViewShort:{ ja: '見る', en: 'View', id: 'Lihat' },
   acCountShort:{ ja: '棚卸し', en: 'Count', id: 'Opname' },
   acTakeHere:{ ja: '{p} から出す', en: 'Take from {p}', id: 'Ambil dari {p}' },
   acTakeScanLot:{ ja: 'このロットのACの看板を読み取って出してください', en: 'Scan this lot\'s AC board to take them', id: 'Pindai papan AC lot ini untuk mengambil' },
   acAllOld:  { ja: '古いロットにもACが残っています（今回は使いません）。パレットに移してください', en: 'Older lots still have ACs (not used now). Move them to pallets', id: 'Lot lama masih punya AC (tidak dipakai). Pindahkan ke palet' },
-  acMoveScan:{ ja: 'パレットに移すロットのACの看板を読み取ってください', en: 'Scan the AC board of the lot to move', id: 'Pindai papan AC lot yang akan dipindah' },
-  acCountScan:{ ja: '数を直すロットのACの看板を読み取ってください', en: 'Scan the lot AC board to correct', id: 'Pindai papan AC lot yang dikoreksi' },
   acViewScan:{ ja: 'ロットのACの看板を読み取ってください（パレットは「パレットの在庫を見る」から選べます）', en: 'Scan a lot AC board (pallets: use “Pallet stock”)', id: 'Pindai papan AC lot (palet: pakai “Stok palet”)' },
-  acMoveNotPallet:{ ja: 'パレットの看板です。移すときは、ロットのACの看板を読み取ってください', en: 'This is a pallet board. Scan the lot AC board to move', id: 'Ini papan palet. Pindai papan AC lot untuk memindah' },
   acStockNone:{ ja: 'ACはありません', en: 'No ACs', id: 'Tidak ada AC' },
-  acStockTotal:{ ja: '在庫：合計 {n}個', en: 'Stock: {n} in total', id: 'Stok: total {n}' },
-  acPalletMakers:{ ja: 'メーカー：{m}', en: 'Makers: {m}', id: 'Merek: {m}' },
-  acLotInfo2:{ ja: '入荷日 {d}　仕入先 {s}', en: 'Arrival {d}  Supplier {s}', id: 'Tiba {d}  Pemasok {s}' },
-  acPrintThis:{ ja: '🖨 この看板を印刷する', en: '🖨 Print this board', id: '🖨 Cetak papan ini' },
   acPrintShort:{ ja: '印刷', en: 'Print', id: 'Cetak' },
-  acPalletNone:{ ja: 'パレットがありません', en: 'No pallets', id: 'Tidak ada palet' },
-  acPalletSet:{ ja: 'メーカーごとのパレットは、業務委託のスプレッドシートの「ACのパレット」シートで決めます。', en: 'Pallets per maker are set on the “ACのパレット” sheet.', id: 'Palet per merek diatur di sheet “ACのパレット”.' },
-  acMoveNote:{ ja: 'このロットに残っているACを、メーカーごとに決まったパレットへ移します。', en: 'Moves the remaining ACs of this lot to each maker\'s pallet.', id: 'Memindah sisa AC lot ini ke palet tiap merek.' },
-  acMoveNone:{ ja: 'このロットに、移せるACはありません', en: 'No ACs to move in this lot', id: 'Tidak ada AC untuk dipindah di lot ini' },
-  acNoPallet:{ ja: 'パレットが決まっていないメーカーのACです（移しません）。「ACのパレット」シートにメーカーとパレットを入れてください', en: 'These makers have no pallet (not moved). Add them on the “ACのパレット” sheet', id: 'Merek ini belum punya palet (tidak dipindah). Tambahkan di sheet “ACのパレット”' },
-  acMoveGo:  { ja: 'パレットに移す（{n}個）', en: 'Move to pallets ({n})', id: 'Pindah ke palet ({n})' },
-  acMoveAsk: { ja: '{l} のAC {n}個を、パレットに移します。よろしいですか？', en: 'Move {n} ACs of {l} to pallets?', id: 'Pindahkan {n} AC dari {l} ke palet?' },
-  acMoved:   { ja: '{n}個をパレットに移しました。次のロットの看板を読み取ってください', en: 'Moved {n}. Scan the next lot board', id: '{n} dipindah. Pindai papan lot berikutnya' },
-  acCountT:  { ja: '棚卸し：{l}', en: 'Count: {l}', id: 'Stok opname: {l}' },
-  acCountNote:{ ja: 'ACの種類ごとに、実際に数えた数を入れてください（無ければ 0）。今の数との差が記録されます。', en: 'Enter the counted number for each AC type (0 if none). The difference is recorded.', id: 'Masukkan jumlah hitungan tiap jenis AC (0 jika tidak ada). Selisihnya dicatat.' },
-  acCountNow:{ ja: '今の数：{n}個', en: 'Current: {n}', id: 'Sekarang: {n}' },
-  acCounted: { ja: '{l} の棚卸しを保存しました（変わった種類 {n}件）', en: 'Saved the count for {l} ({n} types changed)', id: 'Stok opname {l} tersimpan ({n} jenis berubah)' },
   pickAcQty: { ja: 'この商品の出荷：{q}台（ACを出した数：{d}個）', en: 'Units picked: {q} (ACs so far: {d})', id: 'Unit diambil: {q} (AC sejauh ini: {d})' },
   pickAcNeed:{ ja: 'ACを {n}個 一緒に出してください（{t}）', en: 'Add {n} ACs ({t})', id: 'Sertakan {n} AC ({t})' },
   pickAcStep:{ ja: '{l} の看板から {n}個', en: '{n} from {l}', id: '{n} dari {l}' },
@@ -816,8 +729,6 @@ const T = {
   stockErr:  { ja: '棚卸しの記録（{b}・{g}）を保存できませんでした：{m}', en: 'Could not save the stocktake record ({b}, {g}): {m}', id: 'Gagal menyimpan stok opname ({b}, {g}): {m}' },
   stockBack: { ja: 'ホームに戻る', en: 'Back to home', id: 'Kembali ke beranda' },
   slipBtn:   { ja: 'B・C・NG看板を印刷', en: 'Print B / C / NG board', id: 'Cetak papan B / C / NG' },
-  gradeTitle:{ ja: '分類を選んでください', en: 'Choose the grade', id: 'Pilih grade' },
-  gradeSave: { ja: 'この分類で保存', en: 'Save this grade', id: 'Simpan grade ini' },
   repTitle:  { ja: '直した症状を選ぶ', en: 'Choose the repaired defects', id: 'Pilih cacat yang diperbaiki' },
   repNone:   { ja: '直せる症状がありません。', en: 'There are no defects to repair.', id: 'Tidak ada cacat untuk diperbaiki.' },
   repSrc:    { ja: '部品はどこから？', en: 'Where did the part come from?', id: 'Komponen dari mana?' },
@@ -1149,13 +1060,6 @@ function ensureNextSeal() {
     });
   return gettingSeal;
 }
-// 指示した番号で、新しい台の登録を始める
-function startWithNextSeal() {
-  if (!state.nextSeal) return;
-  resetEdit();
-  state.unit = { seal: state.nextSeal, registered: false, current: [], repaired: [], board: state.board, fromNext: true };
-  state.screen = 'cat'; render(); window.scrollTo(0, 0);
-}
 // 看板 → 症状 → （B・C・NGのときだけ）シールを読む。シールはまだ決めない
 function startLater() {
   resetEdit();
@@ -1214,11 +1118,6 @@ async function openSeal(seal, boardId, toRepair) {
     state.unit = { seal: seal, registered: false, current: [], repaired: [], board: state.board, newOnly: true };   // 読み取ったシールで登録（すでに使われていれば保存しない）
     state.screen = 'cat'; render(); toast(t('newUnit')); window.scrollTo(0, 0);
   } catch (e) { alert(t('errLoad') + '\n' + (e.message || e)); state.screen = state.board ? 'board' : 'home'; render(); }
-}
-// B・C・NG看板の印刷ページ（slip.html）を開く。GASのURLも引き継ぐ
-function openSlip(boardId, grade) {
-  try { localStorage.setItem('itaku_api_url', API_URL); } catch (e) {}
-  location.href = 'slip.html?k=' + encodeURIComponent(boardId) + (['B', 'C', 'NG'].includes(grade) ? '&g=' + grade : '');   // 台の分類がB・C・NGなら、その看板を選んだ状態で開く
 }
 function resetEdit() { state.adds = new Map(); state.removes = new Set(); state.cat = ''; state.photoFor = ''; state.repairSel = new Set(); state.repairMsg = ''; }
 
@@ -1361,23 +1260,6 @@ function useMarkedPhoto() {
   renderHeader();
 }
 
-// ===============================================================
-// 分類（営業担当）
-// ===============================================================
-async function saveGrade() {
-  if (!state.grade) return;
-  try {
-    await waitSeal(state.unit.seal);
-    state.unit = await call('kSetGrade', [state.deviceId, state.unit.seal, state.grade], 'saving');
-    toast(t('saved'));
-    // B・C・NGに変えて、その看板（看板ID×分類）がまだ出ていなければ、続けて不具合看板を出せるようにする
-    const ub = state.unit.board, bid = (ub && typeof ub === 'object' ? ub.id : ub) || (state.board && state.board.id), ng = state.grade;
-    if (bid && ['B', 'C', 'NG'].includes(ng) && await slipNeedFor(bid, ng)) {
-      if (confirm(t('grpSlipAsk', { g: ng }))) return openSlipFor(bid, ng);
-    }
-    state.screen = 'unit'; render(); window.scrollTo(0, 0);
-  } catch (e) { alert(t('errSave') + '\n' + (e.message || e)); }
-}
 
 // ===============================================================
 // 修理（修理担当）
@@ -1576,6 +1458,17 @@ function renderHeader() {
   };
 }
 
+function addNavBar(S) {
+  const bar = sealBarHtml(S);
+  if (['home', 'loading', 'error', 'request', 'pending', 'scan', 'camera'].includes(S)) {
+    if (bar) $app.insertAdjacentHTML('afterbegin', bar);   // カメラの画面にも番号を出す
+    return;
+  }
+  $app.insertAdjacentHTML('afterbegin', `<div class="navbar"><button type="button" id="navBack">${esc(t('back'))}</button>
+    <button type="button" id="navHome">${esc(t('homeBtn'))}</button></div>${bar}`);
+  document.getElementById('navBack').onclick = goBack;
+  document.getElementById('navHome').onclick = goHome;
+}
 function render() {
   renderHeader();
   document.documentElement.lang = state.lang;
@@ -1583,11 +1476,11 @@ function render() {
   if (S === 'camera' || S === 'scan') return;
   const R = { loading: renderLoading, error: renderError, request: renderRequest, pending: renderPending, home: renderHome,
               board: renderBoard, unit: renderUnit, cat: renderCat, sym: renderSym, mark: renderMark,
-              grade: renderGrade, repair: renderRepair, photo: renderSym, stock: renderStock, gradeMany: renderGradeMany, spec: renderSpec, acLots: renderAcLots, ac: renderAc, acPrint: renderAcPrint,
-              acMenu: renderAcMenu, acPlace: renderAcPlace, acMove: renderAcMove, acCount: renderAcCount, acPallets: renderAcPallets,
-              acBox: renderAcBox, acCountType: renderAcCountType, acCtLabels: renderAcCtLabels, acQueue: renderAcQueue, acInDone: renderAcInDone, acReissue: renderAcReissue, ptMenu: renderPtMenu, merge: renderMerge, serial: renderSerial, serialCam: renderSerialCam, ptEdit: renderPtEdit, ptStock: renderPtStock, ptLots: renderPtLots, acTc: renderAcTc, acBulk: renderAcBulk, pickAc: renderPickAc, pickAcQty: renderPickAcQty, pickAcAll: renderPickAcAll, pickAcTake: renderPickAcTake,
+              repair: renderRepair, photo: renderSym, stock: renderStock, gradeMany: renderGradeMany, spec: renderSpec, acLots: renderAcLots, ac: renderAc, 
+              acMenu: renderAcMenu, 
+              acQueue: renderAcQueue, acInDone: renderAcInDone, acReissue: renderAcReissue, ptMenu: renderPtMenu, merge: renderMerge, serial: renderSerial, ptEdit: renderPtEdit, ptStock: renderPtStock, ptLots: renderPtLots, acTc: renderAcTc, pickAc: renderPickAc, pickAcQty: renderPickAcQty, pickAcAll: renderPickAcAll, pickAcTake: renderPickAcTake,
               shipList: renderShipList, ship: renderShip, shipItem: renderShipItem,
-              batchCount: renderBatchCount, batch: renderBatch,
+              batch: renderBatch,
               gradeBoard: renderGradeBoard, slipList: renderSlipList, slipPrint: renderSlipPrint,
               pickLists: renderPickLists, pick: renderPick, pickItem: renderPickItem,
               shipFiles: renderShipFiles, shipFile: renderShipFile };
@@ -1690,17 +1583,6 @@ function sealBarHtml(S) {
   if (b && b.length > 1) return `<div class="sealbar"><div class="lb">${esc(t('sealUsingN', { n: b.length }))}</div><div class="no many">${b.map(esc).join('　')}</div></div>`;
   if (state.unit.later) return `<div class="sealbar"><div class="lb">${esc(t('sealLater'))}</div></div>`;
   return `<div class="sealbar"><div class="lb">${esc(t('sealUsing'))}</div><div class="no">${esc(state.unit.seal)}</div></div>`;
-}
-function addNavBar(S) {
-  const bar = sealBarHtml(S);
-  if (['home', 'loading', 'error', 'request', 'pending', 'scan', 'camera'].includes(S)) {
-    if (bar) $app.insertAdjacentHTML('afterbegin', bar);   // カメラの画面にも番号を出す
-    return;
-  }
-  $app.insertAdjacentHTML('afterbegin', `<div class="navbar"><button type="button" id="navBack">${esc(t('back'))}</button>
-    <button type="button" id="navHome">${esc(t('homeBtn'))}</button></div>${bar}`);
-  document.getElementById('navBack').onclick = goBack;
-  document.getElementById('navHome').onclick = goHome;
 }
 
 function renderLoading() { $app.innerHTML = `<p class="note">${esc(t('loading'))}</p>`; }
@@ -2125,26 +2007,6 @@ function renderSlipPrint() {
   };
 }
 
-// ===============================================================
-// 同じ症状の台をまとめて登録：台数 → 続き番号をまとめて受け取る → 貼る → 症状を1回選ぶ → 全部の台を登録
-//   写真必須の症状は選べない（写真が必要な症状は、1台ずつ登録する）
-// ===============================================================
-function renderBatchCount() {
-  $app.innerHTML = `<div class="card"><p class="big">${esc(t('batchTitle'))}</p><p class="note">${esc(t('batchDesc'))}</p>
-    <label class="field" for="batchN">${esc(t('batchCount'))}</label>
-    <input type="number" id="batchN" inputmode="numeric" min="1" value="${esc(state.batchN || '')}" placeholder="5" style="width:100%;font:inherit;font-size:24px;padding:12px;border:1px solid var(--ink);border-radius:10px">
-    <div class="actions"><button class="primary" id="batchGet" type="button">${esc(t('batchGet'))}</button></div></div>`;
-  document.getElementById('batchGet').onclick = async () => {
-    const n = Math.floor(Number(document.getElementById('batchN').value) || 0);
-    if (n < 1) return alert(t('batchNeedN'));
-    if (n > 1 && !confirm(t('batchAsk', { n: n }))) return;
-    try {
-      const r = await call('kReserveBatch', [state.deviceId, n], 'loading');
-      state.batch = { seals: r.seals, board: state.board };
-      state.screen = 'batch'; render(); window.scrollTo(0, 0);
-    } catch (e) { alert(t('errLoad') + '\n' + (e.message || e)); }
-  };
-}
 function renderBatch() {
   const b = state.batch;
   $app.innerHTML = `<div class="card stick"><p class="big">${esc(t('batchStick', { n: b.seals.length }))}</p>
@@ -2639,19 +2501,6 @@ function renderAc() {
 }
 // ロットの見せ方：261030SBF → 【261030】SBF（ロットファイルの名前と同じ形）
 function acLotName(lot) { const m = String(lot || '').match(/^(\d{6})(.*)$/); return m ? '【' + m[1] + '】' + m[2] : String(lot || ''); }
-// ACの看板（A5 横）：ロット名・入荷日・仕入先と、このロットのACの数の画面を開くQR
-function acSheetHtml(info) {
-  const url = location.origin + location.pathname + '?ac=' + encodeURIComponent(info.lot);
-  return `<div class="sheet"><div style="position:absolute;left:12mm;top:10mm;right:12mm;bottom:10mm;display:flex;gap:8mm">
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;min-width:0">
-      <div style="font-size:30pt;font-weight:700;border-bottom:1mm dashed #000;padding-bottom:3mm">ACの看板</div>
-      <div style="font-size:48pt;font-weight:700;line-height:1.1;word-break:break-all">${esc(acLotName(info.lot))}</div>
-      <div style="font-size:20pt;font-weight:700;line-height:1.5">入荷日：${esc(info.date || '')}<br>仕入先：${esc(info.supplier || '')}</div>
-      <div style="font-size:11pt;color:#555">QRを読み取ると、このロットのACの入荷数が分かります（ロット ${esc(info.lot)}）</div>
-    </div>
-    <div style="width:70mm;display:flex;align-items:center;justify-content:center"><div style="width:68mm;height:68mm">${slipQrSvg(url).replace('<svg ', '<svg style="width:100%;height:100%;display:block" ')}</div></div>
-  </div></div>`;
-}
 async function saveAc() {
   const a = state.ac;
   if (a.types.some(x => !/^\d+$/.test(String(x.v).trim()))) return alert(t('acNeedNum'));
@@ -2687,91 +2536,9 @@ function acMenu() { state.screen = 'acMenu'; render(); window.scrollTo(0, 0); ac
 function acLoadKnown() { call('kAcKnownTypes', [state.deviceId]).then(r => { state.acKnown = r.types || []; state.acExtra = r.extraConns || []; }).catch(() => {}); }
 function acTypeText(x) { return [x.maker || '-', x.conn, x.w + 'W'].join('　'); }
 function isPalletId(id) { return /^PL\d+$/i.test(String(id || '')); }
-// ACの看板・パレットの看板を読んだとき（目的ごとに分ける）
-function handleAcPlace(id) {
-  const p = scanPurpose;
-  scanPurpose = 'any';
-  if (isPalletId(id)) { alert(t('qrWrong')); return acMenu(); }   // パレットの看板は使わない（パレットは画面で選ぶ）
-  if (p === 'pickAc') return pickAcScanned(id);
-  if (p === 'pickAcAll') return pickAcAllScanned(id);
-  if (p === 'pick') { alert(t('qrWrong')); return pickScan(); }   // 商品の看板を読む画面で、ACの看板を読んだとき
-  if (p === 'acMove') return isPalletId(id) ? (alert(t('acMoveNotPallet')), acMenu()) : openAcMove(id);
-  if (p === 'acCount') return openAcCount(id);
-  return openAcPlace(id);
-}
 
-// ---- 置き場所の在庫を見る ----
-async function openAcPlace(id) {
-  try {
-    const r = await call('kAcPlaceLoad', [state.deviceId, id], 'loading');
-    state.acPlace = r; state.screen = 'acPlace'; render(); window.scrollTo(0, 0);
-  } catch (e) { alert(t('errLoad') + '\n' + (e.message || e)); acMenu(); }
-}
-function acStockListHtml(list) {
-  if (!list.length) return `<p class="note">${esc(t('acStockNone'))}</p>`;
-  return `<ul class="spec">${list.map(x => `<li><div class="sh" style="cursor:default"><span class="sl">${esc(acTypeText(x))}<br><span class="note" style="font-weight:400">${esc(x.per ? t('acPlaceBox', { p: x.per, f: x.full, l: x.labeled, r: x.rest }) : (x.per === 0 ? t('acPlaceOne', { l: x.labeled }) : ''))}</span></span><span class="sv" style="font-size:22px">${esc(x.n)}${esc(t('acUnit'))}</span></div></li>`).join('')}</ul>`;
-}
-function renderAcPlace() {
-  const r = state.acPlace;
-  $app.innerHTML = `<div class="card"><p class="big">${esc(r.label)}</p>
-      <p class="note">${r.pallet ? esc(t('acPalletMakers', { m: (r.makers || []).join('、') || '-' })) : esc(t('acLotInfo2', { d: r.date || '-', s: r.supplier || '-' }))}</p>
-      <p class="note"><b style="font-size:20px">${esc(t('acStockTotal', { n: r.stock.reduce((s, x) => s + x.n, 0) }))}</b></p></div>
-    ${acStockListHtml(r.stock)}
-    <div class="actions">
-      ${r.pallet ? '' : `<button class="secondary" id="apIn" type="button">${esc(t('acmIn'))}</button><button class="secondary" id="apMove" type="button">${esc(t('acmMove'))}</button>`}
-      ${r.pallet ? '' : `<button class="secondary" id="apCount" type="button">${esc(t('acLotCount'))}</button>`}
-      ${r.pallet ? '' : `<button class="secondary" id="apPrint" type="button">${esc(t('acPrintThis'))}</button>`}</div>
-    <button class="link" id="apBack" type="button">${esc(t('back'))}</button>`;
-  const inB = document.getElementById('apIn'); if (inB) inB.onclick = () => openAcLot(r.place);
-  const mvB = document.getElementById('apMove'); if (mvB) mvB.onclick = () => openAcMove(r.place);
-  const cB = document.getElementById('apCount'); if (cB) cB.onclick = () => openAcCount(r.place);
-  const prB = document.getElementById('apPrint'); if (prB) prB.onclick = () => openAcPrint({ kind: 'lot', lot: r.place, date: r.date, supplier: r.supplier }, 'acPlace');
-  document.getElementById('apBack').onclick = goBack;
-}
 
-// ---- パレットに移す ----
-async function openAcMove(lot) {
-  try {
-    const r = await call('kAcMovePlan', [state.deviceId, lot], 'loading');
-    state.acMove = r; state.screen = 'acMove'; render(); window.scrollTo(0, 0);
-  } catch (e) { alert(t('errLoad') + '\n' + (e.message || e)); acMenu(); }
-}
-// ロットの端数を、パレットの端数の箱に合わせる指示
-function acMoveRestText(x) {
-  const c = x.palRest + x.lotRest;
-  if (c < x.per) return t('acMvRest', { a: x.lotRest, p: x.to, b: x.palRest, c: c });
-  if (c === x.per) return t('acMvFull0', { a: x.lotRest, p: x.to, b: x.palRest, per: x.per });
-  return t('acMvFull', { a: x.lotRest, p: x.to, b: x.palRest, per: x.per, c: c - x.per });
-}
-function renderAcMove() {
-  const r = state.acMove, n = r.items.reduce((s, x) => s + x.n, 0);
-  $app.innerHTML = `<div class="card"><p class="big">${esc(r.label)}</p><p class="note">${esc(t('acMoveNote'))}</p></div>
-    ${r.items.length ? r.items.map(x => `<div class="card" style="margin-bottom:8px"><p class="big" style="margin:0">${esc(acTypeText(x))}　${esc(x.n)}${esc(t('acUnit'))}　→ ${esc(x.to)}</p>
-        ${x.per ? `${x.lotFull ? `<p class="note">${esc(t('acMvBoxes', { f: x.lotFull, p: x.to }))}</p>` : ''}${x.lotRest ? `<p style="font-weight:700">${esc(acMoveRestText(x))}</p>` : ''}`
-          : `<p style="font-weight:700">${esc(x.palN ? t('acMvOne', { a: x.n, p: x.to, b: x.palN, c: x.n + x.palN }) : t('acMvOne0', { p: x.to }))}</p>`}</div>`).join('')
-      : `<p class="note">${esc(t('acMoveNone'))}</p>`}
-    ${r.noPallet.length ? `<div class="card"><p class="warn">${esc(t('acNoPallet'))}</p><p class="note">${r.noPallet.map(x => esc(acTypeText(x) + '　' + x.n + t('acUnit'))).join('<br>')}</p></div>` : ''}
-    <div class="actions"><button class="primary" id="amGo" type="button" ${r.items.length ? '' : 'disabled'}>${esc(t('acMoveGo', { n: n }))}</button></div>
-    <button class="link" id="amBack" type="button">${esc(t('back'))}</button>`;
-  document.getElementById('amGo').onclick = async () => {
-    if (!confirm(t('acMoveAsk', { l: r.label, n: n }))) return;
-    try {
-      const res = await call('kAcMove', [state.deviceId, r.lot], 'saving');
-      toast(t('acMoved', { n: res.moved }));
-      state.acMove = null; scanPurpose = 'acMove'; scanBack = 'acMenu'; openScanner(t('acMoveScan'));
-    } catch (e) { alert(t('errSave') + '\n' + (e.message || e)); }
-  };
-  document.getElementById('amBack').onclick = goBack;
-}
 
-// ---- 棚卸し（置き場所の数を数え直す） ----
-async function openAcCount(id) {
-  try {
-    const r = await call('kAcPlaceLoad', [state.deviceId, id], 'loading');
-    state.acCount = { info: r, types: r.stock.map(x => Object.assign({}, x, { v: '' })), dirty: false, adding: false };
-    state.screen = 'acCount'; render(); window.scrollTo(0, 0);
-  } catch (e) { alert(t('errLoad') + '\n' + (e.message || e)); acMenu(); }
-}
 // ACの種類をプルダウンで選ぶ（メーカー名・AC口型・W）。sel: { maker, conn, w } に選んだ値が入る
 //   口型・Wは、選んだメーカー（と口型）にあるものだけを出す（ACアダプター管理表の記録＋今までのアプリの記録＋この画面で足したもの）
 //   一覧に無いものは、いちばん下の「＋ ほかの…を足す」で入力する
@@ -2842,83 +2609,8 @@ function acAddFormHtml(obj) {
     ${ready ? `<p class="big">${esc([p.maker, p.conn, p.w + 'W'].join('　'))}</p>` : `<p class="note">${esc(t('acbChoose'))}</p>`}
     <div class="actions"><button class="primary" id="acAddOk" type="button" ${ready ? '' : 'disabled'}>${esc(t('acAddOk'))}</button></div></div>`;
 }
-function bindAcAdd(obj) {
-  const ab = document.getElementById('acAddBtn');
-  if (ab) ab.onclick = () => { obj.adding = true; render(); };
-  if (obj.adding && obj.pick) bindAcPick(obj.pick);
-  const ok = document.getElementById('acAddOk');
-  if (ok) ok.onclick = () => {
-    const pk = obj.pick || {}, m = pk.maker || '', c = pk.conn || '', w = pk.w || '';
-    if (!c || !w) return alert(t('acAddNeed'));
-    if (obj.types.some(x => acKey(x.maker, x.conn, x.w) === acKey(m, c, w))) return alert(t('acAddDup'));
-    acCheckType({ maker: m, conn: c, w: w }, ty => {   // 写真と見比べてから足す
-      if (obj.types.some(x => acKey(x.maker, x.conn, x.w) === acKey(ty.maker, ty.conn, ty.w))) return alert(t('acAddDup'));
-      obj.types.push({ maker: ty.maker, conn: ty.conn, w: ty.w, n: 0, v: '' });
-      obj.adding = false; obj.dirty = true; obj.pick = null;
-    });
-  };
-}
-function renderAcCount() {
-  const a = state.acCount, r = a.info;
-  $app.innerHTML = `<div class="card"><p class="big">${esc(t('acCountT', { l: r.label }))}</p><p class="note">${esc(t('acCountNote'))}</p></div>
-    ${a.types.map((x, i) => `<div class="card" style="margin-bottom:8px"><p class="big" style="margin:0">${esc(acTypeText(x))}</p>
-      <p class="note">${esc(t('acCountNow', { n: x.n || 0 }))}</p>
-      <div class="boxrow"><input type="number" inputmode="numeric" min="0" data-acc="${i}" value="${esc(x.v)}" placeholder="0"><span>${esc(t('acUnit'))}</span></div></div>`).join('')}
-    ${a.adding ? acAddFormHtml(a) : `<button class="link" id="acAddBtn" type="button">${esc(t('acAdd'))}</button>`}
-    <div class="actions"><button class="primary" id="accSave" type="button" ${a.types.length ? '' : 'disabled'}>${esc(t('acSave'))}</button></div>
-    <button class="link" id="accBack" type="button">${esc(t('back'))}</button>`;
-  $app.querySelectorAll('[data-acc]').forEach(inp => inp.oninput = () => { a.types[+inp.dataset.acc].v = inp.value; a.dirty = true; });
-  bindAcAdd(a);
-  document.getElementById('accSave').onclick = async () => {
-    if (a.types.some(x => !/^\d+$/.test(String(x.v).trim()))) return alert(t('acNeedNum'));
-    const items = a.types.map(x => ({ maker: x.maker, conn: x.conn, w: x.w, n: Number(String(x.v).trim()) }));
-    try {
-      const res = await call('kAcCountSave', [state.deviceId, r.place, items], 'saving');
-      toast(t('acCounted', { l: r.label, n: res.changed }));
-      state.acCount = null;
-      scanPurpose = 'acCount'; scanBack = 'acMenu'; openScanner(t('acCountScan'));
-    } catch (e) { alert(t('errSave') + '\n' + (e.message || e)); }
-  };
-  document.getElementById('accBack').onclick = goBack;
-}
 
-// ---- パレットの一覧（看板の印刷） ----
-async function openAcPallets() {
-  try {
-    const r = await call('kAcPallets', [state.deviceId], 'loading');
-    state.acPallets = r.pallets || []; state.screen = 'acPallets'; render(); window.scrollTo(0, 0);
-  } catch (e) { alert(t('errLoad') + '\n' + (e.message || e)); acMenu(); }
-}
-function renderAcPallets() {
-  const L = state.acPallets;
-  $app.innerHTML = `<h2>${esc(t('acmPallet'))}</h2>
-    ${L.length ? `<ul class="grp">${L.map((x, i) => `<li><span class="gs"><b>${esc(x.place)}</b><br><span class="note">${esc(x.makers.join('、') || '-')}</span></span>
-      <span class="gn">${esc(x.total)}${esc(t('acUnit'))}</span><button class="secondary" type="button" data-pv="${i}">${esc(t('acViewShort'))}</button></li>`).join('')}</ul>`
-      : `<p class="note">${esc(t('acPalletNone'))}</p>`}
-    <p class="note">${esc(t('acPalletSet'))}</p>
-    <button class="link" id="appBack" type="button">${esc(t('back'))}</button>`;
-  $app.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => openAcPlace(L[+b.dataset.pv].place));
-  document.getElementById('appBack').onclick = goBack;
-}
 
-// ---- 看板の印刷（ロットのACの看板・パレットの看板） ----
-function openAcPrint(target, back) { state.acPrint = { target: target, back: back }; state.screen = 'acPrint'; render(); window.scrollTo(0, 0); }
-function renderAcPrint() {
-  const x = state.acPrint.target;
-  const title = t('acPrintT', { l: acLotName(x.lot) });
-  $app.innerHTML = `<div class="card"><p class="big">${esc(title)}</p>
-      <p class="note">${esc(t('acPrintNote'))}</p>
-      <div class="actions"><button class="primary" id="acDoPrint" type="button">${esc(t('slipDoPrint'))}</button></div></div>
-    <div id="printArea" class="printarea"><p class="note">${esc(t('loading'))}</p></div>`;
-  loadQrLib().then(() => {
-    const pa = document.getElementById('printArea');
-    if (pa) pa.innerHTML = acSheetHtml(x);
-  }).catch(e => alert(e.message || e));
-  document.getElementById('acDoPrint').onclick = () => {
-    document.body.classList.add('printing');
-    setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove('printing'), 500); }, 50);
-  };
-}
 
 // ===============================================================
 // ピッキングのときのAC：本体の台数を保存 → 出すACと、読む看板（ロット or パレット）を指示 → ACの看板を読む → 個数 → 保存
@@ -3083,108 +2775,6 @@ const ACB_COLS = 2, ACB_ROWS = 6, ACB_PER = 12, ACB_W = 83.8, ACB_H = 42.3;
 const ACB_POS_DEFAULT = { mx: 19.3, my: 21.5, gx: 3.8, gy: 0 };
 const ACB_CELLS = 5;   // シールの下の、数を書き直すマスの数
 function acbPos() { try { return Object.assign({}, ACB_POS_DEFAULT, JSON.parse(localStorage.getItem('ac_label_pos_v2') || '{}')); } catch (e) { return Object.assign({}, ACB_POS_DEFAULT); } }
-async function openAcBox() {
-  try {
-    const r = await call('kAcBoxLoad', [state.deviceId], 'loading');
-    const prev = state.acBox || {};
-    state.acBox = { makers: AC_MAKERS.concat((r.makers || []).map(x => String(x).toUpperCase()).filter(x => !AC_MAKERS.includes(x))), boxes: r.boxes || [], photos: r.photos || [], maker: prev.maker || '', conn: prev.conn || '', w: prev.w || '', n: '', copies: prev.copies || '1', start: '1', typing: false, photo: undefined, ok: false };
-    acbFill();
-    if (state.acBox.maker && state.acBox.conn && state.acBox.w) acbLoadPhoto();
-    state.screen = 'acBox'; render(); window.scrollTo(0, 0);
-  } catch (e) { alert(t('errLoad') + '\n' + (e.message || e)); acMenu(); }
-}
-function acbSaved() { const b = state.acBox; return b.boxes.find(x => acKey(x.maker, x.conn, x.w) === acKey(b.maker, b.conn, b.w)); }
-function acbFill() { const b = state.acBox, s = acbSaved(); b.n = s ? String(s.n) : ''; }
-// 選んだ種類の写真を読む（写真と見比べて「同じ」を押すまで、シールは作れない）
-async function acbLoadPhoto() {
-  const b = state.acBox;
-  if (acNoPhoto(b.conn)) { b.photo = null; b.similar = []; b.ok = true; if (state.screen === 'acBox') render(); return; }   // タイプC・四角口は写真が要らない
-  b.photo = undefined; b.ok = false;
-  const key = acKey(b.maker, b.conn, b.w);
-  try {
-    const r = await call('kAcPhotoGet', [state.deviceId, b.maker, b.conn, b.w], 'loading');
-    if (state.acBox !== b || acKey(b.maker, b.conn, b.w) !== key) return;
-    b.photo = r.photo || null;
-    b.similar = null; b.newOk = false;
-    if (!b.photo) {   // 新しい種類：同じメーカーの、写真のあるACを見比べてもらう
-      const l = await call('kAcPhotoList', [state.deviceId, b.maker], 'loading');
-      if (state.acBox !== b || acKey(b.maker, b.conn, b.w) !== key) return;
-      b.similar = (l.photos || []).filter(x => acKey(x.maker, x.conn, x.w) !== key)
-        .sort((x, y) => (String(y.w) === String(b.w) ? 1 : 0) - (String(x.w) === String(b.w) ? 1 : 0));
-    }
-  } catch (e) { b.photo = null; b.similar = []; alert(t('errLoad') + '\n' + (e.message || e)); }
-  if (state.screen === 'acBox') render();
-}
-function renderAcBox() {
-  const b = state.acBox, saved = acbSaved();
-  const connOpts = AC_CONNS, wOpts = AC_WS.concat(b.w && !AC_WS.includes(String(b.w)) ? [String(b.w)] : []);
-  const btns = (list, cur, attr) => list.map(v => `<button class="secondary${String(cur) === String(v) ? ' cur' : ''}" type="button" ${attr}="${esc(v)}">${esc(v)}</button>`).join('');
-  const ready = b.maker && b.conn && b.w;
-  const hasPh = (m, c, w) => (b.photos || []).includes(acKey(m, c, w));
-  let photoHtml = '';
-  if (ready && acNoPhoto(b.conn)) photoHtml = `<div class="card"><p class="note">${esc(t('acNoPhotoNote'))}</p></div>`;
-  else if (ready) {
-    if (b.photo === undefined) photoHtml = `<div class="card"><p class="note">${esc(t('loading'))}</p></div>`;
-    else if (!b.photo && b.similar === null) photoHtml = `<div class="card"><p class="note">${esc(t('loading'))}</p></div>`;
-    else if (!b.photo && b.similar.length && !b.newOk) photoHtml = `<div class="card"><p class="big">${esc(t('acbNewT', { t: [b.maker, b.conn, b.w + 'W'].join(' ') }))}</p>
-        <p class="warn">${esc(t('acbNewAsk'))}</p></div>
-        ${b.similar.map((x, i) => `<div class="card" style="margin-bottom:8px"><p class="big" style="margin:0">${esc(acTypeText(x))}</p>
-          <img src="${esc(x.thumb)}" alt="" style="width:100%;max-width:420px;display:block;margin:6px auto;border:1px solid var(--rule);border-radius:10px">
-          <div class="actions"><button class="secondary" type="button" data-same="${i}">${esc(t('acbThisSame'))}</button></div></div>`).join('')}
-        <div class="actions"><button class="primary" id="acbNone" type="button">${esc(t('acbNoneSame'))}</button></div>`;
-    else if (!b.photo) photoHtml = `<div class="card"><p class="warn">${esc(t('acbNoPhoto'))}</p>
-        <div class="actions"><button class="primary" id="acbShoot" type="button">${esc(t('acbShoot'))}</button></div>
-        <div class="actions"><button class="secondary" id="acbPick" type="button">${esc(t('acbPickPhoto'))}</button></div>
-        <p class="note">${esc(t('acbPickNote'))}</p></div>`;
-    else photoHtml = `<div class="card"><p class="big">${esc(t('acbPhotoT'))}</p>
-        <img src="${esc(b.photo.thumb)}" alt="" style="width:100%;max-width:420px;display:block;margin:6px auto;border:1px solid var(--rule);border-radius:10px">
-        <p class="note">${esc(t('acbPhotoBy', { w: b.photo.by, t: b.photo.at }))}</p>
-        ${b.ok ? `<p class="note"><b>✅ ${esc(t('acbOk'))}</b></p>` : `<div class="actions"><button class="primary" id="acbSame" type="button">${esc(t('acbSame'))}</button></div>
-        <div class="actions"><button class="secondary" id="acbDiff" type="button">${esc(t('acbDiff'))}</button></div>`}
-        <button class="link" id="acbRetake" type="button">${esc(t('acbRetake'))}</button></div>`;
-  }
-  $app.innerHTML = `<div class="card"><p class="big">${esc(t('acbTitle'))}</p><p class="note">${esc(t('acbNote'))}</p></div>
-    <div class="card">${acPickHtml(b)}</div>
-    ${photoHtml}
-    ${ready && b.ok ? `<div class="card"><p class="big">${esc([b.maker, b.conn, b.w + 'W'].join('　'))}</p>
-      <label class="field" for="acbN">${esc(t('acbPerBox'))}</label>
-      <div class="boxrow"><input type="number" inputmode="numeric" min="1" id="acbN" value="${esc(b.n)}"><span>${esc(t('acUnit'))}</span></div>
-      <p class="note">${esc(saved ? t('acbSavedN', { n: saved.n }) : t('acbNewN'))}</p>
-      <label class="field" for="acbCopies">${esc(t('acbCopies'))}</label>
-      <div class="boxrow"><input type="number" inputmode="numeric" min="1" max="${ACB_PER * 10}" id="acbCopies" value="${esc(b.copies)}"><span>${esc(t('acbSheets'))}</span></div>
-      <label class="field" for="acbStart">${esc(t('acbStart'))}</label>
-      <div class="boxrow"><input type="number" inputmode="numeric" min="1" max="${ACB_PER}" id="acbStart" value="${esc(b.start)}"></div></div>
-      <div class="actions"><button class="primary" id="acbPrint" type="button">${esc(t('acbPrint'))}</button></div>` : (ready ? '' : `<p class="note">${esc(t('acbChoose'))}</p>`)}
-    <div id="printArea" class="printarea"></div>
-    <button class="link" id="acbBack" type="button">${esc(t('back'))}</button>`;
-  const pick = (k, v) => { b[k] = v; acbFill(); b.photo = undefined; b.ok = false; render(); if (b.maker && b.conn && b.w) acbLoadPhoto(); };
-  const sh = document.getElementById('acbShoot'); if (sh) sh.onclick = () => document.getElementById('acPhotoIn').click();
-  const pk2 = document.getElementById('acbPick'); if (pk2) pk2.onclick = () => document.getElementById('acPhotoPick').click();
-  const rt = document.getElementById('acbRetake'); if (rt) rt.onclick = () => { if (confirm(t('acbRetakeAsk'))) document.getElementById(confirm(t('acRetakeCam')) ? 'acPhotoIn' : 'acPhotoPick').click(); };
-  const sm = document.getElementById('acbSame'); if (sm) sm.onclick = () => { b.ok = true; render(); };
-  $app.querySelectorAll('[data-same]').forEach(x => x.onclick = async () => {   // 口の形が同じだった → 口型だけ切り替える（Wはそのまま）
-    const y = b.similar[+x.dataset.same];
-    b.conn = y.conn; acbFill();
-    toast(t('acbShapeSet', { c: y.conn, w: b.w }));
-    // 口の形は見比べ済みなので、写真は撮り直さない（この種類に写真が無ければ、見比べた写真を見本として使う）
-    let ph = { thumb: y.thumb, by: y.by, at: y.at };
-    try { const r = await call('kAcPhotoLink', [state.deviceId, b.maker, b.conn, b.w, y.w], 'saving'); if (r.photo) ph = r.photo; } catch (e) {}
-    const k = acKey(b.maker, b.conn, b.w); if (!(b.photos || []).includes(k)) (b.photos = b.photos || []).push(k);
-    b.photo = ph; b.ok = true; b.similar = null; b.newOk = false;
-    render(); window.scrollTo(0, 0);
-  });
-  const nn = document.getElementById('acbNone'); if (nn) nn.onclick = () => {
-    if (!confirm(t('acbNoneAsk', { t: [b.maker, b.conn, b.w + 'W'].join(' ') }))) return;
-    b.newOk = true; render();
-  };
-  const df = document.getElementById('acbDiff'); if (df) df.onclick = () => { b.conn = ''; b.w = ''; b.photo = undefined; b.ok = false; render(); window.scrollTo(0, 0); };
-  bindAcPick(b, () => { acbFill(); b.photo = undefined; b.ok = false; render(); if (b.maker && b.conn && b.w) acbLoadPhoto(); });
-  const nIn = document.getElementById('acbN'); if (nIn) nIn.oninput = e => { b.n = e.target.value; };
-  const cIn = document.getElementById('acbCopies'); if (cIn) cIn.oninput = e => { b.copies = e.target.value; };
-  const sIn = document.getElementById('acbStart'); if (sIn) sIn.oninput = e => { b.start = e.target.value; };
-  const pb = document.getElementById('acbPrint'); if (pb) pb.onclick = printAcBox;
-  document.getElementById('acbBack').onclick = goBack;
-}
 // 箱のシール（83.8×42.3mm）：左上にメーカー名、その下に口型とW、右に「入っている数/満杯になる数」個、下に数を書き直す5つのマス
 //   満杯になる数（1箱の個数）が決まっていなければ「入っている数/X」個
 function acbLabelHtml(b, n) {
@@ -3238,22 +2828,6 @@ async function acTcPhoto(file) {
     toast(t('acbPhotoSaved'));
     acTcDone(ty);
   } catch (e) { hideBusy(); alert(t('errSave') + '\n' + (e.message || e)); }
-}
-async function printAcBox() {
-  const b = state.acBox;
-  if (!b.ok) return alert(t('acbPhotoT'));
-  const n = Math.floor(Number(b.n) || 0), copies = Math.floor(Number(b.copies) || 0), start = Math.floor(Number(b.start) || 1);
-  if (n <= 0) return alert(t('acbNeedN'));
-  if (copies <= 0 || copies > ACB_PER * 10) return alert(t('acbNeedCopies'));
-  if (start < 1 || start > ACB_PER) return alert(t('acbNeedStart'));
-  const saved = acbSaved();
-  if (saved && saved.n !== n && !confirm(t('acbChangeAsk', { a: saved.n, b: n }))) return;
-  try {
-    if (!saved || saved.n !== n) { const r = await call('kAcBoxSave', [state.deviceId, b.maker, b.conn, b.w, n], 'saving'); b.boxes = r.boxes || b.boxes; }
-  } catch (e) { return alert(t('errSave') + '\n' + (e.message || e)); }
-  const labels = [];
-  for (let i = 0; i < copies; i++) labels.push({ b: Object.assign({}, b, { per: n }), n: n });
-  acPrintLabels(labels, start);
 }
 
 // ===============================================================
@@ -3328,96 +2902,6 @@ function renderAcTc() {
   });
 }
 
-// ===============================================================
-// 🏷 置き場所（ロット・パレット）の箱のシールを、まとめて発行する
-//   その場所の今の在庫を、ACの種類ごとに「1箱の個数」で分けて、箱の数だけシールを作る（端数の箱は、その数のシール）
-//   どの種類も、写真と見比べてから（写真が無ければ撮ってから）でないと印刷できない
-// ===============================================================
-async function openAcBulk(place) {
-  try {
-    const r = await call('kAcBoxBulkLoad', [state.deviceId, place], 'loading');
-    state.acBulk = { info: r, items: r.items.map(x => Object.assign({}, x, { per: x.perBox ? String(x.perBox) : '', use: true, ok: acNoPhoto(x.conn) })), start: '1' };
-    state.screen = 'acBulk'; render(); window.scrollTo(0, 0);
-  } catch (e) { alert(t('errLoad') + '\n' + (e.message || e)); acMenu(); }
-}
-function acBulkSplit(n, per) {
-  per = Math.floor(Number(per) || 0); n = Math.floor(Number(n) || 0);
-  if (per <= 0 || n <= 0) return [];
-  const out = [];
-  for (let i = 0; i < Math.floor(n / per); i++) out.push(per);
-  if (n % per) out.push(n % per);
-  return out;
-}
-function acBulkSplitText(n, per) {
-  const p = Math.floor(Number(per) || 0), full = p > 0 ? Math.floor(n / p) : 0, rest = p > 0 ? n % p : 0;
-  if (p <= 0) return '';
-  return [full ? t('acBulkFull', { p: p, b: full }) : '', rest ? t('acBulkRest', { r: rest }) : ''].filter(Boolean).join('＋');
-}
-function renderAcBulk() {
-  const a = state.acBulk, r = a.info;
-  const used = a.items.filter(x => x.use);
-  const labels = used.reduce((s, x) => s + acBulkSplit(x.n, x.per).length, 0);
-  const ready = used.length && used.every(x => x.ok && Number(x.per) > 0);
-  $app.innerHTML = `<div class="card"><p class="big">${esc(t('acBulkT', { l: r.label }))}</p><p class="note">${esc(t('acBulkNote'))}</p></div>
-    ${a.items.length ? a.items.map((x, i) => `<div class="card" style="margin-bottom:8px">
-      <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" data-bu="${i}" ${x.use ? 'checked' : ''} style="width:24px;height:24px"><span class="big" style="margin:0">${esc(acTypeText(x))}　${esc(x.n)}${esc(t('acUnit'))}</span></label>
-      ${x.use ? `${x.photo ? `<img src="${esc(x.photo.thumb)}" alt="" style="width:100%;max-width:300px;display:block;margin:6px 0;border:1px solid var(--rule);border-radius:10px">` : ''}
-        ${acNoPhoto(x.conn) ? `<p class="note">${esc(t('acNoPhotoNote'))}</p>` : x.ok ? `<p class="note"><b>✅ ${esc(t('acbOk'))}</b></p>`
-          : (x.photo ? `<div class="actions"><button class="secondary" type="button" data-bok="${i}">${esc(t('acbSame'))}</button></div>`
-                     : `<p class="warn">${esc(t('acBulkNoPhoto'))}</p><div class="actions"><button class="primary" type="button" data-bph="${i}">${esc(t('acbShoot'))}</button></div>`)}
-        <label class="field">${esc(t('acbPerBox'))}</label>
-        <div class="boxrow"><input type="number" inputmode="numeric" min="1" data-bpr="${i}" value="${esc(x.per)}"><span>${esc(t('acUnit'))}</span></div>
-        <p class="note">${esc(x.perBox ? t('acbSavedN', { n: x.perBox }) : t('acbNewN'))}</p>
-        <p class="note"><b>${esc(acBulkSplitText(x.n, x.per))}</b></p>` : ''}</div>`).join('') : `<p class="note">${esc(t('acStockNone'))}</p>`}
-    ${a.items.length ? `<div class="card"><label class="field" for="abStart">${esc(t('acbStart'))}</label>
-      <div class="boxrow"><input type="number" inputmode="numeric" min="1" max="${ACB_PER}" id="abStart" value="${esc(a.start)}"></div>
-      <p class="note">${esc(t('acBulkCount', { n: labels }))}</p></div>
-      <div class="actions"><button class="primary" id="abPrint" type="button">${esc(t('acbPrint'))}</button></div>
-      ${ready ? '' : `<p class="note">${esc(t('acBulkNotReady'))}</p>`}` : ''}
-    <div id="printArea" class="printarea"></div>
-    <button class="link" id="abBack" type="button">${esc(t('back'))}</button>`;
-  $app.querySelectorAll('[data-bu]').forEach(c => c.onchange = () => { a.items[+c.dataset.bu].use = c.checked; render(); });
-  $app.querySelectorAll('[data-bok]').forEach(b => b.onclick = () => { a.items[+b.dataset.bok].ok = true; render(); });
-  $app.querySelectorAll('[data-bpr]').forEach(inp => inp.oninput = () => { a.items[+inp.dataset.bpr].per = inp.value; });
-  $app.querySelectorAll('[data-bpr]').forEach(inp => inp.onchange = () => render());
-  $app.querySelectorAll('[data-bph]').forEach(b => b.onclick = () => {
-    const x = a.items[+b.dataset.bph];
-    // 在庫の種類のまま写真を撮る（同じメーカーの写真と見比べるが、ほかの種類への切り替えはしない）
-    acCheckType(x, () => { x.ok = true; x.photo = x.photo || { thumb: '' }; openAcBulkRefresh(); }, { allowSwitch: false });
-  });
-  const st = document.getElementById('abStart'); if (st) st.oninput = e => { a.start = e.target.value; };
-  const pb = document.getElementById('abPrint'); if (pb) pb.onclick = printAcBulk;
-  document.getElementById('abBack').onclick = goBack;
-}
-// 写真を撮ったあと、写真を読み直す（確認済みの印は残す）
-async function openAcBulkRefresh() {
-  const a = state.acBulk;
-  if (!a) return;
-  try {
-    const r = a.info.preset ? await call('kAcBoxItemsLoad', [state.deviceId, a.info.preset], 'loading')
-                            : await call('kAcBoxBulkLoad', [state.deviceId, a.info.place], 'loading');
-    const old = {};
-    a.items.forEach(x => { old[acKey(x.maker, x.conn, x.w)] = x; });
-    a.items = r.items.map(x => { const o = old[acKey(x.maker, x.conn, x.w)] || {}; return Object.assign({}, x, { per: o.per != null ? o.per : (x.perBox ? String(x.perBox) : ''), use: o.use !== false, ok: !!o.ok || acNoPhoto(x.conn) }); });
-    if (state.screen === 'acBulk') render();
-  } catch (e) {}
-}
-async function printAcBulk() {
-  const a = state.acBulk, used = a.items.filter(x => x.use);
-  const start = Math.floor(Number(a.start) || 1);
-  if (!used.length) return alert(t('acBulkNone'));
-  if (used.some(x => !x.ok)) return alert(t('acBulkNotReady'));
-  if (used.some(x => !(Math.floor(Number(x.per) || 0) > 0))) return alert(t('acbNeedN'));
-  if (start < 1 || start > ACB_PER) return alert(t('acbNeedStart'));
-  const changed = used.filter(x => Math.floor(Number(x.per)) !== x.perBox);
-  if (changed.some(x => x.perBox) && !confirm(t('acBulkChangeAsk', { l: changed.filter(x => x.perBox).map(x => acTypeText(x) + '：' + x.perBox + '→' + x.per).join('、') }))) return;
-  try {
-    for (const x of changed) { await call('kAcBoxSave', [state.deviceId, x.maker, x.conn, x.w, Math.floor(Number(x.per))], 'saving'); x.perBox = Math.floor(Number(x.per)); }
-  } catch (e) { return alert(t('errSave') + '\n' + (e.message || e)); }
-  const labels = [];
-  used.forEach(x => acBulkSplit(x.n, x.per).forEach(n => labels.push({ b: x, n: n })));
-  acPrintLabels(labels, start);
-}
 // シールを並べて印刷する（labels: [{ b: { maker, conn, w }, n }]）
 function acPrintLabels(labels, start) {
   const p = acbPos(), slots = [];
@@ -3446,163 +2930,8 @@ function acPrintLabels(labels, start) {
   }, 50);
 }
 
-// ===============================================================
-// 🔢 棚卸し（ACの種類ごと）：ACはすべてパレットに移してから数える前提なので、看板は読まない
-//   「数えたACを足す」でメーカー・AC口型・Wを選ぶ（写真と見比べる）→ 数を入れる → 保存
-//   数えた数がそのメーカーのパレットの数になり、ほかの場所の記録は 0 になる
-// ===============================================================
-// 棚卸しの合計（1箱の個数 × 箱の数 ＋ 端数）
-function acCtTotal(x) {
-  const n = v => { const s2 = String(v == null ? '' : v).trim(); return /^\d+$/.test(s2) ? Number(s2) : 0; };
-  return n(x.per) * n(x.boxes) + n(x.rest);
-}
-function openAcCountType() {
-  state.acCt = state.acCt || { items: [], adding: false, maker: '', dirty: false };
-  state.screen = 'acCountType'; render(); window.scrollTo(0, 0);
-}
-function renderAcCountType() {
-  const a = state.acCt;
-  $app.innerHTML = `<div class="card"><p class="big">${esc(t('acCtTitle'))}</p><p class="note">${esc(t('acCtNote'))}</p></div>
-    ${a.items.map((x, i) => `<div class="card" style="margin-bottom:8px"><p class="big" style="margin:0">${esc(acTypeText(x))}</p>
-      <p class="note">${esc(x.info ? t('acCtNow', { p: x.info.pallet || '-', n: x.info.total, w: x.info.where.map(y => y.label + ' ' + y.n).join('、') || '-' }) : t('loading'))}</p>
-      <div class="boxrow"><input type="number" inputmode="numeric" min="1" data-ctf="per" data-ci="${i}" value="${esc(x.per)}" placeholder="40"><span>${esc(t('acCtPer'))}</span>
-        <input type="number" inputmode="numeric" min="0" data-ctf="boxes" data-ci="${i}" value="${esc(x.boxes)}" placeholder="0"><span>${esc(t('acCtBoxes'))}</span></div>
-      <div class="boxrow"><span>${esc(t('acCtRest'))}</span><input type="number" inputmode="numeric" min="0" data-ctf="rest" data-ci="${i}" value="${esc(x.rest)}" placeholder="0"><span>${esc(t('acUnit'))}</span></div>
-      <div class="boxrow"><span>${esc(t('acCtLabeled'))}</span><input type="number" inputmode="numeric" min="0" data-ctf="lab" data-ci="${i}" value="${esc(x.lab)}" placeholder="0"><span>${esc(t('acCtBoxes'))}</span></div>
-      <p class="note">${esc(x.info && x.info.perBox ? t('acbSavedN', { n: x.info.perBox }) : t('acbNewN'))}</p>
-      <p class="note">${esc(t('acCtTotal'))}<b style="font-size:24px" id="ctTot${i}">${esc(acCtTotal(x))}</b>${esc(t('acUnit'))}</p>
-      <div class="actions"><button class="secondary" type="button" data-ctdel="${i}">${esc(t('acCtDel'))}</button></div></div>`).join('')}
-    ${a.adding ? acAddFormHtml(a) : `<div class="actions"><button class="primary" id="acAddBtn" type="button">${esc(t('acCtAdd'))}</button></div>`}
-    ${a.items.length ? `<div class="actions"><button class="primary" id="actSave" type="button">${esc(t('acSave'))}（${a.items.length}）</button></div>` : ''}
-    <button class="link" id="actBack" type="button">${esc(t('back'))}</button>`;
-  $app.querySelectorAll('[data-ctf]').forEach(inp => inp.oninput = () => {
-    const i = +inp.dataset.ci; a.items[i][inp.dataset.ctf] = inp.value; a.dirty = true;
-    const el = document.getElementById('ctTot' + i); if (el) el.textContent = acCtTotal(a.items[i]);
-  });
-  $app.querySelectorAll('[data-ctdel]').forEach(b => b.onclick = () => { a.items.splice(+b.dataset.ctdel, 1); render(); });
-  const ab = document.getElementById('acAddBtn'); if (ab) ab.onclick = () => { a.adding = true; render(); };
-  if (a.adding && a.pick) bindAcPick(a.pick);
-  const ok = document.getElementById('acAddOk');
-  if (ok) ok.onclick = () => {
-    const pk = a.pick || {}, m = pk.maker || '', c = pk.conn || '', w = pk.w || '';
-    if (!m) return alert(t('acCtNeedMaker'));
-    if (!c || !w) return alert(t('acAddNeed'));
-    acCheckType({ maker: m, conn: c, w: w }, async ty => {   // 写真と見比べてから足す
-      if (a.items.some(x => acKey(x.maker, x.conn, x.w) === acKey(ty.maker, ty.conn, ty.w))) return alert(t('acAddDup'));
-      const x = { maker: ty.maker, conn: ty.conn, w: ty.w, per: '', boxes: '', rest: '', lab: '', info: null };
-      a.items.push(x); a.adding = false; a.dirty = true; a.pick = null;
-      try { x.info = await call('kAcTypeInfo', [state.deviceId, x.maker, x.conn, x.w], 'loading'); } catch (e) { x.info = { pallet: '', where: [], total: 0, perBox: 0 }; }
-      if (x.info.perBox && !x.per) x.per = String(x.info.perBox);   // 1箱の個数は、決めてある数を最初から入れる
-      if (x.info.labeled && !x.lab) x.lab = String(x.info.labeled);   // シールを貼ってある箱の数も、今の記録を最初から入れる
-      if (state.screen === 'acCountType') render();
-    });
-  };
-  const sv = document.getElementById('actSave');
-  if (sv) sv.onclick = async () => {
-    const num = v => String(v == null ? '' : v).trim() === '' ? 0 : Number(v);
-    const bad = a.items.find(x => [x.per, x.boxes, x.rest, x.lab].some(v => String(v).trim() !== '' && !/^\d+$/.test(String(v).trim())) || (num(x.boxes) > 0 && !(num(x.per) > 0)) || num(x.lab) > num(x.boxes) + (num(x.rest) > 0 ? 1 : 0));
-    if (bad) return alert(t('acCtBad', { t: acTypeText(bad) }));
-    const noPl = a.items.filter(x => x.info && !x.info.pallet);
-    if (noPl.length) return alert(t('acCtNoPallet', { m: noPl.map(x => x.maker).join('、') }));
-    const items = a.items.map(x => ({ maker: x.maker, conn: x.conn, w: x.w, n: acCtTotal(x), labeled: num(x.lab) }));
-    const chg = a.items.filter(x => num(x.per) > 0 && x.info && x.info.perBox && num(x.per) !== x.info.perBox);
-    if (!confirm(t('acCtAsk', { n: items.length }) + (chg.length ? '\n' + t('acBulkChangeAsk', { l: chg.map(x => acTypeText(x) + '：' + x.info.perBox + '→' + x.per).join('、') }) : ''))) return;
-    try {
-      // 1箱の個数を記録する（新しい種類・変えた種類）。箱のシールも、この数で分ける
-      for (const x of a.items) {
-        if (num(x.per) > 0 && (!x.info || num(x.per) !== x.info.perBox)) await call('kAcBoxSave', [state.deviceId, x.maker, x.conn, x.w, num(x.per)], 'saving');
-      }
-      await call('kAcCountType', [state.deviceId, items], 'saving');
-      toast(t('acCtSaved', { n: items.length }));
-      // 続けて次のACを数えられるように、「ACの種類を足す」の欄を開いた状態に戻す（シールは、あとで「在庫を見る」からまとめて出す）
-      state.acCt = { items: [], adding: true, maker: '', dirty: false };
-      render(); window.scrollTo(0, 0);
-    } catch (e) { alert(t('errSave') + '\n' + (e.message || e)); }
-  };
-  document.getElementById('actBack').onclick = goBack;
-}
-// 指定したACの種類・数で、箱のシールをまとめて発行する（棚卸しで数えたACなど）
-async function openAcBulkItems(label, items) {
-  try {
-    const r = await call('kAcBoxItemsLoad', [state.deviceId, items], 'loading');
-    state.acBulk = { info: { place: '', label: label, preset: items }, items: r.items.map(x => Object.assign({}, x, { per: x.perBox ? String(x.perBox) : '', use: true, ok: acNoPhoto(x.conn) })), start: '1' };
-    state.screen = 'acBulk'; render(); window.scrollTo(0, 0);
-  } catch (e) { alert(t('errLoad') + '\n' + (e.message || e)); acMenu(); }
-}
 
-// ===============================================================
-// 🏷 棚卸ししたACのシール（24枚のシートを使い切るように、種類ごとに今回の枚数を選んで印刷する）
-//   種類ごとのシールは「1箱の個数」で分けた順（40個・40個…・端数15個）に並び、印刷済みの続きから出す
-// ===============================================================
-async function openAcCtLabels() {
-  try {
-    const r = await call('kAcCountLabels', [state.deviceId], 'loading');
-    state.acCl = { items: r.items.map(x => Object.assign({}, x, { take: '' })), start: '1' };
-    state.screen = 'acCtLabels'; render(); window.scrollTo(0, 0);
-  } catch (e) { alert(t('errLoad') + '\n' + (e.message || e)); acMenu(); }
-}
-function acClLabels(x) { return acBulkSplit(x.n, x.perBox); }   // その種類のシール（1枚ずつの個数）
-function acClLeft(x) { return Math.max(0, acClLabels(x).length - x.printed); }
-function acClTake(x) { const v = Math.floor(Number(x.take) || 0); return Math.max(0, Math.min(v, acClLeft(x))); }
-function acClSum() { return state.acCl.items.reduce((s, x) => s + acClTake(x), 0); }
-function acClBar() {
-  const a = state.acCl, start = Math.min(ACB_PER, Math.max(1, Math.floor(Number(a.start) || 1)));
-  const room = ACB_PER - (start - 1), n = acClSum();
-  const sheets = n <= room ? (n ? 1 : 0) : 1 + Math.ceil((n - room) / ACB_PER);
-  const used = n <= room ? n : (n - room) % ACB_PER || ACB_PER;
-  const cap = n <= room ? room : ACB_PER;
-  return t('acClBar', { n: n, s: sheets, u: used, c: cap, r: cap - used });
-}
-function renderAcCtLabels() {
-  const a = state.acCl;
-  $app.innerHTML = `<div class="card" style="position:sticky;top:0;z-index:3"><p class="big">${esc(t('acClTitle'))}</p>
-      <p class="note"><b style="font-size:20px" id="clBar">${esc(acClBar())}</b></p>
-      <div class="boxrow"><span>${esc(t('acClStart'))}</span><input type="number" inputmode="numeric" min="1" max="${ACB_PER}" id="clStart" value="${esc(a.start)}"></div></div>
-    <p class="note">${esc(t('acClNote'))}</p>
-    ${a.items.length ? a.items.map((x, i) => {
-      const left = acClLeft(x);
-      return `<div class="card" style="margin-bottom:8px${left ? '' : ';opacity:.55'}"><p class="big" style="margin:0">${esc(acTypeText(x))}</p>
-        <p class="note">${esc(t('acClStock', { n: x.n, p: x.pallets.join('・') }))}${x.perBox ? '　' + esc(acBulkSplitText(x.n, x.perBox)) : ''}</p>
-        ${x.perBox ? `<p class="note">${esc(t('acClCount', { a: acClLabels(x).length, d: x.printed, l: left }))}</p>
-          ${left ? `<div class="boxrow"><span>${esc(t('acClTake'))}</span><input type="number" inputmode="numeric" min="0" max="${left}" data-clt="${i}" value="${esc(x.take)}" placeholder="0"><span>${esc(t('acbSheets'))}</span>
-            <button class="secondary" type="button" data-cla="${i}" style="width:auto;padding:0 14px">${esc(t('acClAll'))}</button></div>` : ''}`
-        : `<p class="warn">${esc(t('acClNoBox'))}</p>`}</div>`;
-    }).join('') : `<p class="note">${esc(t('acStockNone'))}</p>`}
-    <div class="actions"><button class="primary" id="clPrint" type="button">${esc(t('acbPrint'))}</button></div>
-    ${a.pending ? `<div class="card"><p class="note">${esc(t('acClPendingNote', { n: a.pending.n }))}</p>
-      <div class="actions"><button class="primary" id="clDone" type="button">${esc(t('acClDoneBtn'))}</button></div></div>` : ''}
-    <div id="printArea" class="printarea"></div>
-    <button class="link" id="clBack" type="button">${esc(t('back'))}</button>`;
-  const upd = () => { const el = document.getElementById('clBar'); if (el) el.textContent = acClBar(); };
-  $app.querySelectorAll('[data-clt]').forEach(inp => inp.oninput = () => { a.items[+inp.dataset.clt].take = inp.value; upd(); });
-  $app.querySelectorAll('[data-cla]').forEach(b => b.onclick = () => { const x = a.items[+b.dataset.cla]; x.take = String(acClLeft(x)); render(); });
-  document.getElementById('clStart').oninput = e => { a.start = e.target.value; upd(); };
-  document.getElementById('clPrint').onclick = printAcCtLabels;
-  const dn = document.getElementById('clDone'); if (dn) dn.onclick = acClMarkDone;
-  document.getElementById('clBack').onclick = goBack;
-}
-async function printAcCtLabels() {
-  const a = state.acCl, start = Math.floor(Number(a.start) || 1);
-  if (start < 1 || start > ACB_PER) return alert(t('acbNeedStart'));
-  const use = a.items.filter(x => acClTake(x) > 0);
-  if (!use.length) return alert(t('acClNone'));
-  const labels = [];
-  use.forEach(x => acClLabels(x).slice(x.printed, x.printed + acClTake(x)).forEach(n => labels.push({ b: x, n: n })));
-  // 印刷したあとに「印刷できたので印刷済みにする」を押してもらう（印刷し直すときは、押さずにもう一度印刷する）
-  a.pending = { n: labels.length, items: use.map(x => ({ maker: x.maker, conn: x.conn, w: x.w, count: acClTake(x) })) };
-  render();
-  acPrintLabels(labels, start);
-}
-async function acClMarkDone() {
-  const a = state.acCl, p = a && a.pending;
-  if (!p) return;
-  if (!confirm(t('acClDoneAsk', { n: p.n }))) return;
-  try {
-    await call('kAcLabelLog', [state.deviceId, p.items], 'saving');
-    toast(t('acClLogged', { n: p.n }));
-    openAcCtLabels();
-  } catch (e) { alert(t('errSave') + '\n' + (e.message || e)); }
-}
+   // その種類のシール（1枚ずつの個数）
 
 // ===============================================================
 // 🏷 シールの印刷待ち（満杯の箱のシールだけ。24枚たまったら、古いものから順に24枚ずつ印刷する）
@@ -4140,79 +3469,10 @@ async function serialAdd(v, fromCam) {
 }
 // ---- シリアルのバーコードを読むカメラ ----
 let srStream = null, srTimer = null, srZx = null;
-function loadZxing() {
-  if (window.ZXing) return Promise.resolve();
-  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js'; s.onload = res; s.onerror = () => rej(new Error('ZXing')); document.head.appendChild(s); });
-}
-async function openSerialCam() {
-  state.screen = 'serialCam'; render();
-  const v = document.getElementById('srVideo');
-  try {
-    srStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
-    v.srcObject = srStream; await v.play();
-  } catch (e) { alert(t('srCamErr') + '\n' + (e.message || e)); return closeSerialCam(); }
-  let detect = null;
-  if ('BarcodeDetector' in window) {
-    try {
-      const fm = await window.BarcodeDetector.getSupportedFormats();
-      const want = ['code_128', 'code_39', 'code_93', 'codabar', 'ean_13', 'ean_8', 'upc_a', 'itf', 'data_matrix', 'qr_code'].filter(f => fm.includes(f));
-      const bd = new window.BarcodeDetector({ formats: want });
-      detect = async () => { const r = await bd.detect(v); return r.map(x => x.rawValue); };
-    } catch (e) { detect = null; }
-  }
-  if (!detect) {
-    try {
-      await loadZxing();
-      srZx = new ZXing.MultiFormatReader();
-      const hints = new Map();
-      hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [ZXing.BarcodeFormat.CODE_128, ZXing.BarcodeFormat.CODE_39, ZXing.BarcodeFormat.CODE_93, ZXing.BarcodeFormat.ITF, ZXing.BarcodeFormat.EAN_13, ZXing.BarcodeFormat.DATA_MATRIX, ZXing.BarcodeFormat.QR_CODE]);
-      hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
-      srZx.setHints(hints);
-      const cv = document.createElement('canvas');
-      detect = async () => {
-        cv.width = v.videoWidth; cv.height = v.videoHeight;
-        if (!cv.width) return [];
-        cv.getContext('2d').drawImage(v, 0, 0);
-        try {
-          const src = new ZXing.HTMLCanvasElementLuminanceSource(cv), bmp = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(src));
-          return [srZx.decode(bmp).getText()];
-        } catch (e) { return []; }
-      };
-    } catch (e) { alert(t('srNoReader')); return closeSerialCam(); }
-  }
-  let busy = false, lastV = '', lastT = 0;
-  srTimer = setInterval(async () => {
-    if (busy || state.screen !== 'serialCam') return;
-    busy = true;
-    try {
-      const vals = (await detect()).map(x => String(x || '').trim()).filter(x => x.length >= 4 && !/^https?:/i.test(x));
-      const val = vals[0];
-      if (val && !(val === lastV && Date.now() - lastT < 4000)) {   // 同じバーコードを続けて何度も読まないように
-        lastV = val; lastT = Date.now();
-        const sn = val.normalize('NFKC').replace(/\s+/g, '').toUpperCase();
-        const el = document.getElementById('srLast'); if (el) el.textContent = sn;
-        await serialAdd(sn, true);
-        const c = document.getElementById('srCnt'); if (c) c.textContent = t('srCount', { n: state.sr.info.serials.length, q: state.sr.info.board.qty });
-      }
-    } catch (e) {}
-    busy = false;
-  }, 350);
-}
 function closeSerialCam() {
   if (srTimer) { clearInterval(srTimer); srTimer = null; }
   if (srStream) { srStream.getTracks().forEach(tr => tr.stop()); srStream = null; }
   state.screen = 'serial'; render(); window.scrollTo(0, 0);
-}
-function renderSerialCam() {
-  const r = state.sr.info;
-  $app.innerHTML = `<div class="card"><p class="big" style="margin:0">${esc(r.board.name || '')}</p>
-      <p style="font-size:20px;font-weight:700;margin:4px 0" id="srCnt">${esc(t('srCount', { n: r.serials.length, q: r.board.qty }))}</p>
-      <p class="note">${esc(t('srCamNote'))}</p></div>
-    <div style="position:relative;background:#000;border-radius:12px;overflow:hidden"><video id="srVideo" playsinline muted style="width:100%;display:block"></video>
-      <div style="position:absolute;left:8%;right:8%;top:40%;height:20%;border:3px solid #f3b33d;border-radius:8px;pointer-events:none"></div></div>
-    <p class="note">${esc(t('srLastL'))}<b id="srLast" style="font-size:18px">${esc(state.sr.last || '-')}</b></p>
-    <div class="actions"><button class="primary" id="srCamEnd" type="button">${esc(t('srCamEnd'))}</button></div>`;
-  document.getElementById('srCamEnd').onclick = closeSerialCam;
 }
 
 // ===============================================================
@@ -4456,16 +3716,6 @@ function renderMark() {
   document.getElementById('useBtn').onclick = useMarkedPhoto;
 }
 
-function renderGrade() {
-  $app.innerHTML = `<button class="back" id="backBtn" type="button">${esc(t('back'))}</button>
-    <div class="card"><p class="big">${esc(t('gradeTitle'))}</p>
-    <div class="grades">${['A', 'B', 'C', 'NG'].map(g => `<button class="secondary${state.grade === g ? ' cur' : ''}" type="button" data-g="${g}">${g}</button>`).join('')}</div>
-    <div class="actions"><button class="primary" id="saveBtn" type="button">${esc(t('gradeSave'))}</button></div></div>
-    <h2>${esc(t('selTitle'))}</h2>${symListHtml(state.unit.current.map(c => Object.assign({}, c)), 'view')}`;
-  document.getElementById('backBtn').onclick = () => { state.screen = 'unit'; render(); };
-  $app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { state.grade = b.dataset.g; render(); });
-  document.getElementById('saveBtn').onclick = saveGrade;
-}
 
 function renderRepair() {
   const list = state.unit.current.map(c => Object.assign({}, c));
