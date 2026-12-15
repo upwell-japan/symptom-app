@@ -433,6 +433,10 @@ const T = {
   acBoards:  { ja: '看板 {n}件', en: '{n} boards', id: '{n} papan' },
   acNotYet:  { ja: '未入力', en: 'Not entered', id: 'Belum diinput' },
   acDoneBy:  { ja: '入力済み {n}個', en: 'Entered {n}', id: 'Sudah diinput {n}' },
+  acDoneNone:{ ja: 'ACの入荷なし（{w} {t}）', en: 'No AC arrived ({w} {t})', id: 'Tidak ada AC masuk ({w} {t})' },
+  acNoneBtn: { ja: 'ACは入荷していない', en: 'No AC arrived', id: 'Tidak ada AC masuk' },
+  acNoneAsk: { ja: 'このロットは、ACが1つも入荷していないとして保存します（すべての数を0にします）。よろしいですか？', en: 'Save this lot as having no AC (all counts set to 0)?', id: 'Simpan lot ini tanpa AC (semua jumlah jadi 0)?' },
+  acNoneNoType:{ ja: 'このロットには、数を入れるACの種類がありません。先に「AC口型・Wを入れる」で機種のACを決めてください。', en: 'This lot has no AC types to enter. Set the AC type of the models first.', id: 'Lot ini tidak punya jenis AC. Tentukan jenis AC model dulu.' },
   acOlder:   { ja: '古いロットも見る（{n}件）', en: 'Show older lots ({n})', id: 'Tampilkan lot lama ({n})' },
   acTitle:   { ja: 'このロットに届いたACの数', en: 'Number of ACs that arrived in this lot', id: 'Jumlah AC yang datang di lot ini' },
   acLotInfo: { ja: '入荷日 {d}　仕入先 {s}　看板 {n}件', en: 'Arrival {d}  Supplier {s}  {n} boards', id: 'Tiba {d}  Pemasok {s}  {n} papan' },
@@ -2349,7 +2353,7 @@ function renderAcLots() {
   $app.innerHTML = `<h2>${esc(t('acLotsT'))}</h2>
     ${L.list.length ? `<div class="units">${L.list.map((x, i) => `<button class="secondary wide" type="button" data-lot="${i}" style="text-align:left;height:auto;padding:10px 14px;margin-bottom:8px">
         <b style="font-size:18px">${esc(x.lot)}</b><br>
-        <small class="${x.entered ? '' : 'warn'}">${esc(x.entered ? t('acDoneBy', { n: x.entered.total, w: x.entered.by, t: x.entered.at }) : t('acNotYet'))}</small></button>`).join('')}</div>`
+        <small class="${x.entered ? '' : 'warn'}">${esc(x.entered ? (x.entered.total ? t('acDoneBy', { n: x.entered.total, w: x.entered.by, t: x.entered.at }) : t('acDoneNone', { w: x.entered.by, t: x.entered.at })) : t('acNotYet'))}</small></button>`).join('')}</div>`
       : `<p class="note">${esc(t('acLotsNone'))}</p>`}
     ${L.older ? `<button class="link" id="acOlder" type="button">${esc(t('acOlder', { n: L.older }))}</button>` : ''}
     <button class="link" id="acLotsHome" type="button">${esc(t('back'))}</button>`;
@@ -2477,6 +2481,7 @@ function renderAc() {
     ${a.adding ? acAddFormHtml(a) : `<button class="link" id="acAddBtn" type="button">${esc(t('acAdd'))}</button>`}
     <p class="note">${esc(t('acAfter'))}</p>
     <div class="actions"><button class="primary" id="acSave" type="button">${esc(t('acSave'))}</button></div>
+    <div class="actions"><button class="secondary" id="acNone" type="button">${esc(t('acNoneBtn'))}</button></div>
     <button class="link" id="acBack" type="button">${esc(t('back') || '‹')}</button>`;
   $app.querySelectorAll('[data-ac]').forEach(inp => inp.oninput = () => { a.types[+inp.dataset.ac].v = inp.value; a.dirty = true; });
   const ts = document.getElementById('acToSpec');
@@ -2496,6 +2501,15 @@ function renderAc() {
     });
   };
   document.getElementById('acSave').onclick = saveAc;
+  // ACが1つも入荷していないロット：すべての数を0にして保存する（一覧で「ACの入荷なし」になる）
+  document.getElementById('acNone').onclick = () => {
+    if (!a.types.length) return alert(t('acNoneNoType'));
+    if (!confirm(t('acNoneAsk'))) return;
+    a.types = a.types.filter(x => !(x.extra && x.n == null));   // 足したけれど、まだ保存していない種類は外す
+    a.types.forEach(x => { x.v = '0'; });
+    if (!a.types.length) return alert(t('acNoneNoType'));
+    saveAc();
+  };
   document.getElementById('acBack').onclick = goBack;
 }
 // ロットの見せ方：261030SBF → 【261030】SBF（ロットファイルの名前と同じ形）
