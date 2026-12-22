@@ -453,7 +453,8 @@ const T = {
   acUnit:    { ja: '個', en: 'pcs', id: 'buah' },
   acSave:    { ja: '保存する', en: 'Save', id: 'Simpan' },
   acSaved:   { ja: 'ロット {l} のACの数を保存しました', en: 'Saved the AC count for lot {l}', id: 'Jumlah AC lot {l} tersimpan' },
-  acNeedNum: { ja: 'すべてのACの数を入力してください（無ければ 0）', en: 'Enter every AC count (0 if none)', id: 'Masukkan semua jumlah AC (0 jika tidak ada)' },
+  acNeedNum: { ja: 'ACの数は、半角の数字で入力してください（入れていない欄は0になります）', en: 'Enter AC counts as numbers (blank fields count as 0)', id: 'Masukkan jumlah AC dengan angka (kolom kosong dihitung 0)' },
+  acAllZero: { ja: 'ACの数がすべて0です。このロットは「AC未入荷」として保存します。よろしいですか？', en: 'All AC counts are 0. Save this lot as "No AC arrived"?', id: 'Semua jumlah AC 0. Simpan lot ini sebagai "AC tidak masuk"?' },
   acAfter:   { ja: '保存した数は、案件管理のロットファイルで Ctrl+Shift+N か Ctrl+Shift+A を実行すると、「AC」シートに出ます。', en: 'Saved counts appear on the AC sheet when Ctrl+Shift+N or Ctrl+Shift+A is run in the lot file.', id: 'Jumlah tersimpan muncul di sheet AC saat Ctrl+Shift+N atau Ctrl+Shift+A dijalankan di file lot.' },
   acTotal:   { ja: '入力済み：合計 {n}個（{w}　{t}）', en: 'Entered: {n} in total ({w} {t})', id: 'Sudah diinput: total {n} ({w} {t})' },
   acNone:    { ja: 'このロットのACの数は、まだ入力されていません', en: 'The AC count for this lot has not been entered yet', id: 'Jumlah AC lot ini belum diinput' },
@@ -2544,7 +2545,7 @@ function renderAc() {
       a.adding = false; a.dirty = true; a.pick = null;
     });
   };
-  document.getElementById('acSave').onclick = saveAc;
+  document.getElementById('acSave').onclick = () => saveAc(false);
   // ACが1つも入荷していないロット：すべての数を0にして保存する（一覧で「ACの入荷なし」になる）
   document.getElementById('acNone').onclick = () => {
     if (!a.types.length) return alert(t('acNoneNoType'));
@@ -2552,16 +2553,22 @@ function renderAc() {
     a.types = a.types.filter(x => !(x.extra && x.n == null));   // 足したけれど、まだ保存していない種類は外す
     a.types.forEach(x => { x.v = '0'; });
     if (!a.types.length) return alert(t('acNoneNoType'));
-    saveAc();
+    saveAc(true);   // 「AC未入荷」の確認はもう出したので、すべて0の確認は出さない
   };
   document.getElementById('acBack').onclick = goBack;
 }
 // ロットの見せ方：261030SBF → 【261030】SBF（ロットファイルの名前と同じ形）
 function acLotName(lot) { const m = String(lot || '').match(/^(\d{6})(.*)$/); return m ? '【' + m[1] + '】' + m[2] : String(lot || ''); }
-async function saveAc() {
+async function saveAc(noZeroAsk) {
   const a = state.ac;
-  if (a.types.some(x => !/^\d+$/.test(String(x.v).trim()))) return alert(t('acNeedNum'));
-  const items = a.types.map(x => ({ maker: x.maker, conn: x.conn, w: x.w, n: Number(String(x.v).trim()) }));
+  // 入れていない欄は0にする（入荷していないACを全部0と入れる手間をなくす）。足したけれど空のままの種類は保存しない
+  const val = x => String(x.v == null ? '' : x.v).trim();
+  if (a.types.some(x => val(x) !== '' && !/^\d+$/.test(val(x)))) return alert(t('acNeedNum'));
+  const rows = a.types.filter(x => !(x.extra && x.n == null && val(x) === ''));
+  if (!noZeroAsk && (!rows.length || rows.every(x => val(x) === '' || Number(val(x)) === 0))) {
+    if (!confirm(t('acAllZero'))) return;
+  }
+  const items = rows.map(x => ({ maker: x.maker, conn: x.conn, w: x.w, n: val(x) === '' ? 0 : Number(val(x)) }));
   try {
     const r = await call('kAcSave', [state.deviceId, a.info.lot, items], 'saving');
     toast(t('acSaved', { l: a.info.lot }));
