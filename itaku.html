@@ -1988,9 +1988,9 @@ function renderSlipList() {
       <label class="note" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="slipAll" ${sl.all ? 'checked' : ''} style="width:22px;height:22px"> ${esc(t('slipAll'))}</label>
       <div class="actions"><button class="secondary" id="slipLoad" type="button">${esc(t('slipLoad'))}</button></div></div>
     ${list.length ? `<ul class="spec">${list.map((b, i) => `<li><div class="sh" style="cursor:default"><span class="sl">${esc(b.name || b.id)}<br><span class="note" style="font-weight:400">${esc(b.id)}</span></span></div>
-      <div class="sb">${b.grades.map(g => `<label class="secondary" style="display:flex;align-items:center;gap:8px;border:1px solid var(--ink);border-radius:10px;padding:8px 12px;min-height:48px">
+      <div class="sb">${b.grades.map(g => `<label class="secondary" style="display:flex;align-items:center;gap:8px;border:1px solid var(--ink);border-radius:10px;padding:8px 12px;min-height:48px;width:max-content;max-width:100%;flex-wrap:wrap">
         <input type="checkbox" data-sk="${esc(slipKey(b.id, g.grade))}" ${sl.sel[slipKey(b.id, g.grade)] ? 'checked' : ''} style="width:22px;height:22px">
-        <b>${esc(g.grade)}</b> ${esc(t('slipN', { n: g.count }))}${g.issued ? `<span class="note">（${esc(t('slipIssued', { n: g.issuedCount, t: g.issuedAt }))}）</span>` : ''}</label>`).join('')}</div></li>`).join('')}</ul>`
+        <b style="white-space:nowrap">${esc(g.grade)}</b><span style="white-space:nowrap">${esc(t('slipN', { n: g.count }))}</span>${g.issued ? `<span class="note">（${esc(t('slipIssued', { n: g.issuedCount, t: g.issuedAt }))}）</span>` : ''}</label>`).join('')}</div></li>`).join('')}</ul>`
       : `<p class="note">${esc(t('slipNone'))}</p>`}
     <div class="actions"><button class="primary" id="slipPrint" type="button" ${nSel ? '' : 'disabled'}>${esc(t('slipPrint', { n: nSel }))}</button></div>`;
   document.getElementById('slipLoad').onclick = () => { sl.q = document.getElementById('slipQ').value.trim(); sl.all = document.getElementById('slipAll').checked; openSlipList(); };
