@@ -408,7 +408,7 @@ const I18N = {
     npDate: '入荷日（今日の日付ではなく、荷物が入荷した日）', npTapSource: '仕入先をタップ', npOther: '上記以外の仕入先', add: '追加',
     backToWork: '‹ 作業内容に戻る', timeTitle: '開始・終了時刻', start: '開始時刻', end: '終了時刻', hoursUnit: '時間',
     hoursAuto: '作業時間合計（自動計算）', hoursHint: '開始・終了時刻を入力すると自動計算されます',
-    timeRange: '9:00〜18:00の時刻を入れてください。午前（AM）・午後（PM）が合っているか確かめてください', next: '次へ',
+    timeRange: '9:00〜19:00の時刻を入れてください。午前（AM）・午後（PM）が合っているか確かめてください', next: '次へ',
     backToTime: '‹ 時刻に戻る',
     sumYHours: '昨日までの累計作業時間', sumYCount: '昨日までの累計作業数', sumUph: 'UPH（作業数/時間）',
     boxTitle: 'ダンボールのサイズと箱数（必須）', boxSize: 'ダンボールのサイズ',
@@ -455,7 +455,7 @@ const I18N = {
     npDate: 'Arrival date (the day the goods arrived, not today)', npTapSource: 'Tap the supplier', npOther: 'Other supplier', add: 'Add',
     backToWork: '‹ Back to tasks', timeTitle: 'Start and end time', start: 'Start', end: 'End', hoursUnit: 'hours',
     hoursAuto: 'Total work time (calculated automatically)', hoursHint: 'Enter the start and end time to calculate',
-    timeRange: 'Enter a time between 9:00 AM and 6:00 PM. Check that AM and PM are correct.', next: 'Next',
+    timeRange: 'Enter a time between 9:00 AM and 7:00 PM. Check that AM and PM are correct.', next: 'Next',
     backToTime: '‹ Back to time',
     sumYHours: 'Total hours until yesterday', sumYCount: 'Total quantity until yesterday', sumUph: 'UPH (quantity / hour)',
     boxTitle: 'Box size and number of boxes (required)', boxSize: 'Box size',
@@ -502,7 +502,7 @@ const I18N = {
     npDate: 'Tanggal masuk barang (bukan hari ini)', npTapSource: 'Ketuk pemasok', npOther: 'Pemasok lainnya', add: 'Tambah',
     backToWork: '‹ Kembali ke pekerjaan', timeTitle: 'Waktu mulai dan selesai', start: 'Mulai', end: 'Selesai', hoursUnit: 'jam',
     hoursAuto: 'Total waktu kerja (dihitung otomatis)', hoursHint: 'Isi waktu mulai dan selesai untuk menghitung',
-    timeRange: 'Isi waktu antara 9:00 pagi (AM) dan 6:00 sore (PM). Periksa apakah AM dan PM sudah benar.', next: 'Lanjut',
+    timeRange: 'Isi waktu antara 9:00 pagi (AM) dan 7:00 malam (PM). Periksa apakah AM dan PM sudah benar.', next: 'Lanjut',
     backToTime: '‹ Kembali ke waktu',
     sumYHours: 'Total jam sampai kemarin', sumYCount: 'Total jumlah sampai kemarin', sumUph: 'UPH (jumlah / jam)',
     boxTitle: 'Ukuran dan jumlah kardus (wajib)', boxSize: 'Ukuran kardus',
@@ -783,9 +783,9 @@ function chooseWork(worktype){
   render();
 }
 // 時刻の画面の「戻る」で戻る先
-// 入力できる時刻の範囲（9:00〜18:00）。午前・午後の入れ間違い（例：午後3時のつもりで AM 3:00）を防ぐ
+// 入力できる時刻の範囲（9:00〜19:00）。午前・午後の入れ間違い（例：午後3時のつもりで AM 3:00）を防ぐ
 // ※<input type="time"> の値は、画面がAM/PM表示でも必ず24時間の「HH:MM」になる（AM 3:00 → "03:00"、PM 10:00 → "22:00"）
-const TIME_MIN = '09:00', TIME_MAX = '18:00';
+const TIME_MIN = '09:00', TIME_MAX = '19:00';   // 2026/12/22 に終わりを18:00→19:00にした
 function timeInRange(v){ return !v || (v >= TIME_MIN && v <= TIME_MAX); }
 function timesOk(){ return !!state.start && !!state.end && timeInRange(state.start) && timeInRange(state.end); }
 function screenBeforeTime(){
@@ -1697,7 +1697,7 @@ function showEditEntryModal(en){
                  start: $('edStart').value, end: $('edEnd').value, memo: $('edMemo').value };
     let err = '';
     if(!ch.date) err = '日付を入れてください';
-    else if(!ch.start || !ch.end || !timeInRange(ch.start) || !timeInRange(ch.end)) err = '9:00〜18:00の時刻を入れてください（午前・午後を確かめてください）';
+    else if(!ch.start || !ch.end || !timeInRange(ch.start) || !timeInRange(ch.end)) err = '9:00〜19:00の時刻を入れてください（午前・午後を確かめてください）';
     else if(ch.end <= ch.start) err = '終了の時刻は、開始の時刻より後にしてください';
     else if(!ch.project) err = 'ロットを選んでください';
     if(err){ $('edErr').textContent = err; return; }
