@@ -233,7 +233,6 @@ const T = {
   aNoSeal:   { ja: 'A品の範囲の症状なので、シールなしのA品として記録しました。シールは貼らないでください。{s} は次の商品に使います。', en: 'Within grade A, so recorded as grade A without a sticker. Do not attach a sticker. {s} will be used for the next unit.', id: 'Masih grade A, dicatat sebagai grade A tanpa stiker. Jangan tempel stiker. {s} dipakai untuk unit berikutnya.' },
   aPeel:     { ja: 'A品の範囲の症状なので、シールなしのA品として記録しました。シール {s} は貼らずに、ほかの商品に使ってください（もう貼っていたら、はがしてください）。', en: 'Within grade A, so recorded as grade A without a sticker. Do not attach sticker {s}; use it for another unit (remove it if already attached).', id: 'Masih grade A, dicatat sebagai grade A tanpa stiker. Jangan tempel stiker {s}; pakai untuk unit lain (lepas jika sudah ditempel).' },
   batchA:    { ja: 'A品の範囲の症状なので、{n}台ともシールなしのA品として記録しました。貼ったシール（{s}…）ははがして、「手元のシールを読み取って登録する」で次の商品に使ってください。', en: 'Within grade A, so the {n} units were recorded as grade A without stickers. Remove the stickers ({s}…) and use them for other units.', id: 'Masih grade A, {n} unit dicatat sebagai grade A tanpa stiker. Lepas stiker ({s}…) dan pakai untuk unit lain.' },
-  aNoSealN:  { ja: 'シールなしのA品（症状あり）：{n}台', en: 'Grade A without sticker (with defects): {n}', id: 'Grade A tanpa stiker (ada cacat): {n}' },
   stuck:     { ja: '貼った → 症状を選ぶ', en: 'Attached → choose defects', id: 'Sudah ditempel → pilih cacat' },
   skipSeal:  { ja: 'このシールは使えない（次の番号へ）', en: 'This sticker cannot be used (next number)', id: 'Stiker ini tidak bisa dipakai (nomor berikutnya)' },
   skipAsk:   { ja: '{s} を使わずに、次の番号にしますか？（{s} のシールは捨ててください）', en: 'Skip {s} and use the next number? (Throw away sticker {s})', id: 'Lewati {s} dan pakai nomor berikutnya? (Buang stiker {s})' },
@@ -306,6 +305,15 @@ const T = {
   next:      { ja: '次のQRを読み取る', en: 'Scan the next QR', id: 'Pindai QR berikutnya' },
   toBoard:   { ja: 'この商品の看板を開く', en: 'Open this board', id: 'Buka papan ini' },
   modeSym:   { ja: '🔍 症状を入力する', en: '🔍 Enter defects', id: '🔍 Input cacat' },
+  modeFix:   { ja: '✏️ 症状を直す', en: '✏️ Fix defects', id: '✏️ Perbaiki cacat' },
+  fixScan:   { ja: '直したい商品の看板のQRを読んでください', en: 'Scan the board QR of the units to fix', id: 'Pindai QR papan unit yang akan diperbaiki' },
+  fixFilter: { ja: '症状で絞り込む', en: 'Filter by defect', id: 'Saring menurut cacat' },
+  fixAll:    { ja: 'すべて表示（{n}台）', en: 'Show all ({n})', id: 'Tampilkan semua ({n})' },
+  fixNoSym:  { ja: '症状なし', en: 'No defects', id: 'Tanpa cacat' },
+  fixNone:   { ja: 'この症状の商品はありません。', en: 'No units with this defect.', id: 'Tidak ada unit dengan cacat ini.' },
+  fixHint:   { ja: '直したい商品を押すと、症状を消したり足したりできます。', en: 'Tap a unit to remove or add defects.', id: 'Ketuk unit untuk menghapus atau menambah cacat.' },
+  noSealTag: { ja: 'シールなし', en: 'No sticker', id: 'Tanpa stiker' },
+  noSealNotA:{ ja: 'シールを貼っていないA品なので、B・C・NGになる症状は足せません。この商品をB・C・NGにするときは、シールを貼って「🔍 症状を入力する」から登録し直してください。', en: 'This grade A unit has no sticker, so defects that make it B, C or NG cannot be added. Attach a sticker and register it again from "Enter defects".', id: 'Unit grade A ini tanpa stiker, jadi cacat yang membuatnya B, C atau NG tidak bisa ditambah. Tempel stiker dan daftarkan ulang dari "Input cacat".' },
   modeSpec:  { ja: '📝 スペックを入力する', en: '📝 Enter specs', id: '📝 Input spesifikasi' },
   modeAc:    { ja: '🔌 AC管理', en: '🔌 AC management', id: '🔌 Manajemen AC' },
   boardRetired:{ ja: '看板 {id} は使われていない看板です（案件管理で消されました）。正しい看板のQRを読み取ってください。', en: 'Board {id} is no longer used (removed in the case file). Scan the correct board.', id: 'Papan {id} tidak dipakai lagi (dihapus). Pindai papan yang benar.' },
@@ -1014,12 +1022,18 @@ function handleCode(code) {
     if (code.type !== 'board') { alert(t('qrWrong')); return backAfterScan(); }
     return repairWithDonor(state.donorSeal, code.id);
   }
+  if (scanPurpose === 'fixBoard') {   // ✏️ 症状を直す：看板を読んだら、症状つきの商品の一覧へ
+    if (code.type !== 'board') { alert(t('qrWrong')); return openScanner(t('fixScan')); }
+    state.fixMode = true; state.boardSym = '';
+    return openBoard(code.id, false);
+  }
   if (scanPurpose === 'repair') {   // 修理：台のシールを読んだら、そのまま修理の画面へ
     if (code.type !== 'seal') { alert(t('qrWrong')); return openScanner(t('repScan')); }
     return openSeal(code.id, '', true);
   }
   if (code.type === 'board') {
     const switching = scanPurpose === 'sealForBoard';
+    state.fixMode = false;
     // 看板を読んだら、そのまま症状を選ぶ画面へ（シールは、保存してB・C・NGのときだけ読む）
     return openBoard(code.id, false).then(ok => {
       if (!ok) return;
@@ -1089,7 +1103,7 @@ async function openBoard(id, scanNext) {
     checkSealEpoch(r.sealEpoch);
     // まだ送信待ちの台も、一覧に出す
     getOutbox().forEach(j => {
-      if (j.boardId === state.board.id && !state.boardUnits.some(u => u.seal === j.seal)) state.boardUnits.push({ seal: j.seal, grade: j.grade || 'NG', recheck: false });
+      if (j.boardId === state.board.id && !state.boardUnits.some(u => u.seal === j.seal)) state.boardUnits.push({ seal: j.seal, grade: j.grade || 'NG', recheck: false, sym: symText(j.adds) });
     });
     state.screen = 'board'; render(); window.scrollTo(0, 0);
     if (scanNext) scanSealForBoard();
@@ -1107,7 +1121,7 @@ async function openSeal(seal, boardId, toRepair) {
     if (u.registered) {
       if (boardId && u.board && u.board.id !== boardId) { alert(t('otherBoard', { s: seal, b: u.board.id })); state.screen = 'board'; return render(); }
       state.unit = u; state.board = u.board.missing ? state.board : u.board;
-      state.screen = toRepair ? 'repair' : 'unit'; render(); window.scrollTo(0, 0); return;
+      state.screen = toRepair ? 'repair' : (state.fixMode ? 'cat' : 'unit'); render(); window.scrollTo(0, 0); return;
     }
     if (!boardId) { alert(t('notReg')); state.screen = state.board ? 'board' : 'home'; return render(); }
     if (u.notPrinted) { alert(t('sealNotPrinted', { s: seal })); state.screen = 'board'; return render(); }
@@ -1145,6 +1159,12 @@ function removeSymptom(h) { if (state.adds.has(h)) state.adds.delete(h); else st
 
 // シールを貼らないA品（症状があってもA品の範囲の商品）の記録用の番号。例：A-261216-K3F9
 //   商品には何も貼らない。症状と台数を残すためだけの番号（案件管理の内訳では、シール番号を空欄にする）
+// 症状の一覧を、内訳と同じ書き方（表示名を「、」でつなぐ）にする
+function symText(list) {
+  const hy = [];
+  (list || []).forEach(e => { const h = (state.masterMap[e.symptom] || {}).hy || e.symptom; if (h && hy.indexOf(h) < 0) hy.push(h); });
+  return hy.join('、');
+}
 function isNoSealId(s) { return /^A-/.test(String(s || '')); }
 function newNoSealId() {
   const d = new Date(), p = n => String(n).padStart(2, '0');
@@ -1158,7 +1178,7 @@ function pushNoSeal(boardId, adds, n) {
     const id = newNoSealId();
     ids.push(id);
     box.push({ id: Date.now() + '_' + Math.random().toString(36).slice(2, 7), boardId, seal: id, adds: adds.map(a => Object.assign({}, a)), removes: [], grade: 'A', newOnly: false, noSeal: true });
-    if (state.board && state.board.id === boardId && !state.boardUnits.some(x => x.seal === id)) state.boardUnits.push({ seal: id, grade: 'A', recheck: false });
+    if (state.board && state.board.id === boardId && !state.boardUnits.some(x => x.seal === id)) state.boardUnits.push({ seal: id, grade: 'A', recheck: false, sym: symText(adds) });
   }
   setOutbox(box);
   flushOutbox();
@@ -1193,6 +1213,7 @@ function saveSymptoms() {
     state.screen = state.board ? 'board' : 'home'; render(); window.scrollTo(0, 0);
     return;
   }
+  if (isNoSealId(state.unit.seal) && auto !== 'A') return alert(t('noSealNotA'));
   const box = getOutbox();
   box.push({ id: Date.now() + '_' + Math.random().toString(36).slice(2, 7), boardId, seal: state.unit.seal, adds, removes, grade: auto, newOnly: fromNext || !!state.unit.newOnly });
   setOutbox(box);
@@ -1212,6 +1233,14 @@ function saveSymptoms() {
     state.screen = 'board'; render(); window.scrollTo(0, 0);
     toast(t('savedOne', { s: u.seal }));   // 次の番号は指示しない（シールは毎回読み取ってから貼る）
     return;
+  }
+  // ✏️ 症状を直す から開いた商品なら、看板の一覧に戻る（一覧の症状と分類も書き換える）
+  if (state.fixMode && state.board && u.board && u.board.id === state.board.id) {
+    const bu = state.boardUnits.find(x => x.seal === u.seal);
+    if (bu) { bu.sym = symText(list); bu.grade = changed ? auto : (u.sales || auto); bu.recheck = false; }
+    state.unit = null;
+    toast(t('saved'));
+    state.screen = 'board'; render(); return;
   }
   toast(t('saved'));
   state.screen = 'unit'; render(); window.scrollTo(0, 0);
@@ -1535,7 +1564,7 @@ function goBack() {
   if (S === 'board') { state.screen = 'home'; }
   else if (S === 'unit') { state.screen = (state.board && state.unit && state.unit.board && state.unit.board.id === state.board.id) ? 'board' : 'home'; }
   else if (S === 'cat' && state.unit && state.unit.batch) { resetEdit(); state.unit = null; state.screen = 'batch'; }
-  else if (S === 'cat') { resetEdit(); if (state.unit && state.unit.registered) state.screen = 'unit'; else { state.unit = null; toBoardOrHome(); } }
+  else if (S === 'cat') { resetEdit(); if (state.unit && state.unit.registered && !(state.fixMode && state.board)) state.screen = 'unit'; else { state.unit = null; toBoardOrHome(); } }
   else if (S === 'sym' || S === 'photo') { state.screen = 'cat'; }
   else if (S === 'mark') { state.screen = 'sym'; }
   else if (S === 'grade' || S === 'repair') { resetEdit(); state.screen = 'unit'; }
@@ -1628,9 +1657,11 @@ function renderPending() {
 }
 
 function renderHome() {
+  state.fixMode = false;   // ✏️ 症状を直す の続きは、ホームに戻ったら終わり
   $app.innerHTML = `<div class="card"><p class="big">${esc(t('modeTitle'))}</p>
     <div class="modes">
       <button class="primary" id="scanBtn" type="button">${esc(t('modeSym'))}</button>
+      <button class="primary" id="fixBtn" type="button">${esc(t('modeFix'))}</button>
       <button class="primary" id="repHomeBtn" type="button">${esc(t('modeRepair'))}</button>
       <button class="primary" id="gradeBtn" type="button">${esc(t('modeGrade'))}</button>
       <button class="primary" id="specBtn" type="button">${esc(t('modeSpec'))}</button>
@@ -1643,7 +1674,8 @@ function renderHome() {
       <button class="primary" id="pickBtn" type="button">${esc(t('modePick'))}</button>
       <button class="primary" id="shipBtn" type="button">${esc(t('modeShip'))}</button>
     </div></div>`;
-  document.getElementById('scanBtn').onclick = () => { scanPurpose = 'any'; scanBack = 'home'; openScanner(); };
+  document.getElementById('scanBtn').onclick = () => { state.fixMode = false; scanPurpose = 'any'; scanBack = 'home'; openScanner(); };
+  document.getElementById('fixBtn').onclick = () => { scanPurpose = 'fixBoard'; scanBack = 'home'; openScanner(t('fixScan')); };
   document.getElementById('repHomeBtn').onclick = () => { scanPurpose = 'repair'; scanBack = 'home'; openScanner(t('repScan')); };   // 修理：台のシールだけを読む（看板は読まない）
   document.getElementById('specBtn').onclick = () => { scanPurpose = 'spec'; scanBack = 'home'; openScanner(t('specScan')); };
   document.getElementById('acBtn').onclick = acMenu;
@@ -3576,26 +3608,38 @@ function saveStock() {
 
 function renderBoard() {
   const b = state.board;
-  const units = state.boardUnits.filter(u => !isNoSealId(u.seal));   // シールなしのA品は、台数だけ出す
-  const nNoSeal = state.boardUnits.length - units.length;
+  const units = state.boardUnits;   // シールなしのA品（A-…）も出す
+  // 症状で絞り込む（内訳と同じ書き方の症状名。多い順）
+  const symsOf = u => String(u.sym || '').split('、').filter(Boolean);
+  const cnt = {};
+  let noSym = 0;
+  units.forEach(u => { const ss = symsOf(u); if (!ss.length) noSym++; ss.forEach(x => { cnt[x] = (cnt[x] || 0) + 1; }); });
+  const opts = Object.keys(cnt).sort((x, y) => cnt[y] - cnt[x] || x.localeCompare(y));
+  const f = state.boardSym || '';
+  const shown = units.map((u, i) => ({ u, i })).filter(({ u }) => !f || (f === '__none__' ? !symsOf(u).length : symsOf(u).indexOf(f) >= 0));
   $app.innerHTML = `<div class="card"><p class="big">${esc(b.name || b.id)}</p>
     ${b.missing ? `<p class="warn">${esc(t('boardMissing'))}</p>` : `<p class="note">${esc(b.supplier || '')}　${esc(t('boardInfo', { d: b.date || '', q: b.qty || 0 }))}</p>`}
     </div>
-    <div class="card stick">
+    ${state.fixMode ? '' : `<div class="card stick">
       <p class="big">${esc(t('laterTitle'))}</p><p class="note">${esc(t('laterDesc'))}</p>
       <div class="actions"><button class="primary" id="laterBtn" type="button">${esc(t('laterBtn'))}</button></div>
-    </div>
+    </div>`}
     <h2>${esc(t('regUnits', { n: units.length }))}</h2>
-    ${nNoSeal ? `<p class="note">${esc(t('aNoSealN', { n: nNoSeal }))}</p>` : ''}
-    ${units.length ? `<div class="units">${units.map((u, i) => `<button class="btn" type="button" data-i="${i}">${esc(u.seal)}<small><span class="grade ${esc(u.grade)}" style="font-size:14px;padding:2px 8px">${esc(u.grade)}</span></small></button>`).join('')}</div>`
+    ${units.length ? `${state.fixMode ? `<p class="note">${esc(t('fixHint'))}</p>` : ''}
+      <label class="note" for="symFilter">${esc(t('fixFilter'))}</label>
+      <select id="symFilter" style="width:100%;font:inherit;font-size:16px;padding:10px;margin:4px 0 10px;border-radius:10px">
+        <option value="">${esc(t('fixAll', { n: units.length }))}</option>
+        ${opts.map(x => `<option value="${esc(x)}" ${f === x ? 'selected' : ''}>${esc(x)}（${cnt[x]}）</option>`).join('')}
+        ${noSym ? `<option value="__none__" ${f === '__none__' ? 'selected' : ''}>${esc(t('fixNoSym'))}（${noSym}）</option>` : ''}
+      </select>
+      ${shown.length ? `<div style="display:flex;flex-direction:column;gap:8px">${shown.map(({ u, i }) => `<button class="btn" type="button" data-i="${i}" style="display:block;width:100%;text-align:left;padding:10px 12px">
+          <span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>${esc(u.seal)}</b>${isNoSealId(u.seal) ? `<span class="tag">${esc(t('noSealTag'))}</span>` : ''}<span class="grade ${esc(u.grade)}" style="font-size:14px;padding:2px 8px">${esc(u.grade)}</span></span>
+          <small style="display:block;margin-top:4px;white-space:normal">${esc(u.sym || t('fixNoSym'))}</small></button>`).join('')}</div>`
+        : `<div class="empty">${esc(t('fixNone'))}</div>`}`
       : `<div class="empty">${esc(t('noUnits'))}</div>`}`;
 
-  document.getElementById('laterBtn').onclick = startLater;
-  const sk = document.getElementById('skipSeal'); if (sk) sk.onclick = () => {
-    if (!confirm(t('skipAsk', { s: state.nextSeal }))) return;
-    dropNextSeal(state.nextSeal); render(); ensureNextSeal();
-  };
-  const rn = document.getElementById('retryNo'); if (rn) rn.onclick = () => { state.nextErr = ''; render(); ensureNextSeal(); };
+  const lb = document.getElementById('laterBtn'); if (lb) lb.onclick = startLater;
+  const sf = document.getElementById('symFilter'); if (sf) sf.onchange = () => { state.boardSym = sf.value; render(); };
   $app.querySelectorAll('[data-i]').forEach(btn => btn.onclick = () => openSeal(units[Number(btn.dataset.i)].seal));
 }
 
@@ -3652,7 +3696,7 @@ function renderCat() {
   document.getElementById('doneBtn').onclick = saveSymptoms;
   document.getElementById('cancelBtn').onclick = () => {
     resetEdit();
-    if (state.unit.registered) { state.screen = 'unit'; } else { state.unit = null; state.screen = state.board ? 'board' : 'home'; }
+    if (state.unit.registered && !(state.fixMode && state.board)) { state.screen = 'unit'; } else { state.unit = null; state.screen = state.board ? 'board' : 'home'; }
     render();
   };
 }
