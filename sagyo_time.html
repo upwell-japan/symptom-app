@@ -229,6 +229,13 @@
   .modal-btn.cancel{background:var(--surface);color:var(--ink);}
   .modal-btn.danger{background:var(--danger);color:#fff;}
   .modal-btn.ok{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+  /* 入力データの修正 */
+  .edit-btn{padding:8px 12px;border:1px solid #000000;border-radius:8px;background:var(--surface);font-size:14px;font-weight:700;cursor:pointer;}
+  .edit-form label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px;}
+  .edit-form input,.edit-form select{width:100%;box-sizing:border-box;padding:10px;font-size:16px;border:1px solid #000000;border-radius:8px;background:#fff;color:var(--ink);}
+  .edit-form .two{display:flex;gap:10px;}
+  .edit-form .two > div{flex:1;}
+  .edit-err{color:var(--danger);font-size:14px;margin-top:10px;min-height:1em;}
 </style>
 </head>
 <body>
@@ -1588,10 +1595,11 @@ function renderAdmin(app){
     </div>
     <div class="card tablewrap">
       <table class="data">
-        <thead><tr><th>日付</th><th>名前</th><th>作業内容</th><th>案件名</th><th>開始</th><th>終了</th><th>時間</th><th>数</th><th>累計</th><th>箱サイズ</th><th>備考</th></tr></thead>
+        <thead><tr><th></th><th>日付</th><th>名前</th><th>作業内容</th><th>案件名</th><th>開始</th><th>終了</th><th>時間</th><th>数</th><th>累計</th><th>箱サイズ</th><th>備考</th></tr></thead>
         <tbody>
           ${entries.slice().reverse().map(en=>`
             <tr>
+              <td><button class="edit-btn" data-edit="${esc(en.id)}">直す</button></td>
               <td>${esc(en.date)}</td><td>${esc(en.name)}</td><td>${esc(wtName(en.worktype))}</td><td>${esc(en.project)}</td>
               <td>${esc(en.start)}</td><td>${esc(en.end)}</td><td>${esc(en.hours)}</td><td>${esc(blankIfEmpty(en.count))}</td><td>${esc(blankIfEmpty(en.cumulativeCount))}</td><td>${esc(en.boxSize)}</td><td>${esc(en.memo)}</td>
             </tr>
@@ -1600,6 +1608,9 @@ function renderAdmin(app){
       </table>
     </div>
   `;
+  body.querySelectorAll('[data-edit]').forEach(b => {
+    b.onclick = ()=>{ const en = entries.find(x => String(x.id) === b.dataset.edit); if(en) showEditEntryModal(en); };
+  });
   document.getElementById('copyCsvBtn').onclick = async ()=>{
     try{
       await navigator.clipboard.writeText(csv);
@@ -1625,6 +1636,90 @@ function renderAdmin(app){
         showToast(`${count}件を削除しました`);
       }catch(e){
         showToast('削除に失敗しました。もう一度お試しください', 'error');
+      }
+      render();
+    });
+  };
+}
+
+// 入力データの1件を直す・消す画面（2026/12/22）
+//   直せるのは 日付・名前・作業内容・ロット・開始・終了・備考。作業時間はスプレッドシートの式で計算し直す
+//   集計のタブには、次の「全部再集計」（毎日17時ごろ・毎晩3時にも自動）で反映される
+function projectOptionsFor(worktype, current){
+  const w = workOf(worktype);
+  let list = [];
+  if(w && w.lot) list = lotsForWork(worktype);
+  else if(w) list = w.cats.map(c => FIXED_PROJECTS[c]).filter(Boolean);
+  if(current && list.indexOf(current) === -1) list.unshift(current);
+  return list;
+}
+function showEditEntryModal(en){
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  const wt = wtName(en.worktype);
+  const names = NAMES.indexOf(en.name) === -1 ? [en.name].concat(NAMES) : NAMES;
+  const works = WORKS.map(w => w.wt);
+  if(works.indexOf(wt) === -1) works.unshift(wt);
+  const opt = (list, cur) => list.map(v => `<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(v)}</option>`).join('');
+  overlay.innerHTML = `
+    <div class="modal-box edit-form" style="max-width:420px;max-height:90vh;overflow:auto;">
+      <div class="modal-msg" style="margin-bottom:4px;"><b>記録を直す</b></div>
+      <label>日付</label><input type="date" id="edDate" value="${esc(en.date)}">
+      <label>名前</label><select id="edName">${opt(names, en.name)}</select>
+      <label>作業内容</label><select id="edWork">${opt(works, wt)}</select>
+      <label>ロット</label><select id="edProject">${opt(projectOptionsFor(wt, en.project), en.project)}</select>
+      <div class="two">
+        <div><label>開始</label><input type="time" id="edStart" min="${TIME_MIN}" max="${TIME_MAX}" value="${esc(en.start)}"></div>
+        <div><label>終了</label><input type="time" id="edEnd" min="${TIME_MIN}" max="${TIME_MAX}" value="${esc(en.end)}"></div>
+      </div>
+      <label>備考</label><input type="text" id="edMemo" value="${esc(en.memo)}">
+      <div class="edit-err" id="edErr"></div>
+      <div class="modal-actions" style="margin-top:12px;">
+        <button class="modal-btn cancel" id="edCancel">${t('cancel')}</button>
+        <button class="modal-btn ok" id="edSave">保存する</button>
+      </div>
+      <div style="margin-top:14px;text-align:center;">
+        <button class="modal-btn danger" id="edDelete" style="flex:none;width:100%;">この記録を消す</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  const $ = id => overlay.querySelector('#' + id);
+  const close = ()=>{ if(overlay.parentNode) document.body.removeChild(overlay); };
+  $('edWork').onchange = ()=>{
+    const cur = $('edProject').value;
+    const list = projectOptionsFor($('edWork').value, null);
+    $('edProject').innerHTML = opt(list, list.indexOf(cur) !== -1 ? cur : list[0]);
+  };
+  $('edCancel').onclick = close;
+  $('edSave').onclick = async ()=>{
+    const ch = { date: $('edDate').value, name: $('edName').value, worktype: $('edWork').value, project: $('edProject').value,
+                 start: $('edStart').value, end: $('edEnd').value, memo: $('edMemo').value };
+    let err = '';
+    if(!ch.date) err = '日付を入れてください';
+    else if(!ch.start || !ch.end || !timeInRange(ch.start) || !timeInRange(ch.end)) err = '9:00〜18:00の時刻を入れてください（午前・午後を確かめてください）';
+    else if(ch.end <= ch.start) err = '終了の時刻は、開始の時刻より後にしてください';
+    else if(!ch.project) err = 'ロットを選んでください';
+    if(err){ $('edErr').textContent = err; return; }
+    $('edSave').disabled = true; $('edSave').textContent = '保存中…';
+    try{
+      state.adminEntries = await gsRun('apiUpdateEntry', en.id, ch);
+      close();
+      showToast('記録を直しました');
+      render();
+    }catch(e){
+      $('edSave').disabled = false; $('edSave').textContent = '保存する';
+      if(!(e instanceof DeviceError)) $('edErr').textContent = '保存できませんでした：' + String((e && e.message) || e);
+    }
+  };
+  $('edDelete').onclick = ()=>{
+    close();
+    showConfirmModal(`この記録を消しますか？\n${en.date} ${en.name}\n${wt}（${en.project}）${en.start}〜${en.end}\nこの操作は元に戻せません。`, '消す', async ()=>{
+      try{
+        state.adminEntries = await gsRun('apiDeleteEntry', en.id);
+        showToast('記録を消しました');
+      }catch(e){
+        if(!(e instanceof DeviceError)) showAlertModal('消せませんでした。\n' + String((e && e.message) || e));
       }
       render();
     });
