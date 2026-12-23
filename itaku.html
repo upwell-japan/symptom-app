@@ -183,7 +183,6 @@ const T = {
   title:     { ja: '業務委託 検査', en: 'Contract inspection', id: 'Inspeksi kontrak' },
   loading:   { ja: '読み込み中…', en: 'Loading…', id: 'Memuat…' },
   saving:    { ja: '保存しています…', en: 'Saving…', id: 'Menyimpan…' },
-  uploading: { ja: '写真を保存しています…', en: 'Saving the photo…', id: 'Menyimpan foto…' },
   saved:     { ja: '保存しました', en: 'Saved', id: 'Tersimpan' },
   errLoad:   { ja: '読み込めませんでした。通信を確認して、もう一度開いてください。', en: 'Could not load. Check the connection and try again.', id: 'Gagal memuat. Periksa koneksi lalu coba lagi.' },
   errSave:   { ja: '保存できませんでした。通信を確認して、もう一度押してください。', en: 'Could not save. Check the connection and tap again.', id: 'Gagal menyimpan. Periksa koneksi lalu tekan lagi.' },
@@ -196,13 +195,9 @@ const T = {
   pendTitle: { ja: '許可を待っています', en: 'Waiting for approval', id: 'Menunggu persetujuan' },
   pendDesc:  { ja: '管理者が許可すると使えます。許可されたら「確認する」を押してください。', en: 'Tap “Check again” after the manager approves this device.', id: 'Tekan “Periksa lagi” setelah manajer menyetujui perangkat ini.' },
   check:     { ja: '確認する', en: 'Check again', id: 'Periksa lagi' },
-  homeTitle: { ja: 'QRを読み取る', en: 'Scan a QR', id: 'Pindai QR' },
-  homeDesc:  { ja: '瑕疵を登録するときは「看板」のQRを、登録済みの商品を見るときは「シール」のQRを読み取ってください。', en: 'To register a defect, scan the QR on the board. To see a registered unit, scan the QR on its sticker.', id: 'Untuk mendaftarkan cacat, pindai QR di papan. Untuk melihat unit terdaftar, pindai QR di stikernya.' },
   scan:      { ja: 'QRを読み取る', en: 'Scan QR', id: 'Pindai QR' },
   scanDesc:  { ja: 'QRを枠の中に入れてください。', en: 'Put the QR inside the frame.', id: 'Masukkan QR ke dalam bingkai.' },
-  typeLabel: { ja: 'シール番号または看板IDを入力（例：D00012、261027SS-03）', en: 'Or type a sticker number or board ID (e.g. D00012, 261027SS-03)', id: 'Atau ketik nomor stiker atau ID papan (contoh: D00012, 261027SS-03)' },
   open:      { ja: '開く', en: 'Open', id: 'Buka' },
-  typeBad:   { ja: '番号の形が正しくありません', en: 'The number format is not correct', id: 'Format nomor tidak benar' },
   qrFail:    { ja: 'QRを読み取れませんでした。QRを大きく写して、もう一度撮影してください。', en: 'The QR could not be read. Take the photo again with the QR larger.', id: 'QR tidak terbaca. Foto lagi dengan QR lebih besar.' },
   qrWrong:   { ja: 'このQRは使えません。', en: 'This QR cannot be used here.', id: 'QR ini tidak bisa dipakai di sini.' },
   cancel:    { ja: 'やめる', en: 'Cancel', id: 'Batal' },
@@ -215,9 +210,6 @@ const T = {
   grpDone:   { ja: '{n}台の分類を「{g}」に変えました', en: 'Changed {n} units to "{g}"', id: '{n} unit diubah menjadi "{g}"' },
   regUnits:  { ja: 'この看板で登録した商品（{n}台）', en: 'Units registered on this board ({n})', id: 'Unit terdaftar di papan ini ({n})' },
   noUnits:   { ja: 'まだ登録した商品はありません。', en: 'No units registered yet.', id: 'Belum ada unit terdaftar.' },
-  sealType:  { ja: 'QRが読めないときは、シール番号を入力（例：D00012）', en: 'If the QR cannot be read, type the sticker number (e.g. D00012)', id: 'Jika QR tidak terbaca, ketik nomor stiker (contoh: D00012)' },
-  stickTitle:{ ja: 'このシールを貼ってください', en: 'Attach this sticker', id: 'Tempel stiker ini' },
-  stickDesc: { ja: 'シートの中から、この番号のシールを探して、瑕疵がある商品に貼ってください。シートの次の1枚ではなく、必ずこの番号を使ってください。', en: 'Find the sticker with this number on the sheet and attach it to the defective unit. Always use this number, not just the next sticker.', id: 'Cari stiker dengan nomor ini di lembar, lalu tempel pada unit cacat. Selalu pakai nomor ini, bukan stiker berikutnya.' },
   laterTitle:{ ja: 'この看板の商品の症状を入力する', en: 'Enter defects for a unit on this board', id: 'Input cacat unit di papan ini' },
   laterDesc: { ja: '先に症状を選んで保存します。B・C・NGになったときだけ、シールを読む画面が出ます。A品の範囲なら、シールは貼りません。', en: 'Choose the defects and save first. Only if the unit is B, C or NG, the sticker scan opens. If it is A, no sticker.', id: 'Pilih cacat dan simpan dulu. Hanya jika unit B, C atau NG, layar pindai stiker muncul. Jika A, tidak perlu stiker.' },
   laterBtn:  { ja: '🔍 症状を入力する', en: '🔍 Enter defects', id: '🔍 Input cacat' },
@@ -226,39 +218,15 @@ const T = {
   sealUsed:  { ja: 'シール {s} は、すでに別の商品に使われています。別のシールを貼って、読み取ってください。', en: 'Sticker {s} is already used on another unit. Attach another sticker and scan it.', id: 'Stiker {s} sudah dipakai unit lain. Tempel stiker lain lalu pindai.' },
   aSkip:     { ja: 'A品として記録しました（シールは貼りません）', en: 'Recorded as grade A (no sticker)', id: 'Dicatat sebagai grade A (tanpa stiker)' },
   savedOne:  { ja: '{s} を登録しました。読み取ったシールを商品に貼ってください', en: '{s} registered. Attach the scanned sticker to the unit', id: '{s} terdaftar. Tempel stiker yang dipindai pada unit' },
-  stickTitle2:{ ja: '次に使うシールの番号', en: 'Next sticker number', id: 'Nomor stiker berikutnya' },
-  stickDesc2:{ ja: '先に症状を選んで保存してください。B・C・NGになったときだけ、この番号のシールを商品に貼ります。A品になったときは貼りません（番号はそのまま次の商品に使います）。シートの次の1枚ではなく、必ずこの番号を使ってください。', en: 'Choose the defects and save first. Attach this sticker only if the unit becomes B, C or NG. If it is A, do not attach it (the number is used for the next unit). Always use this number, not just the next sticker.', id: 'Pilih cacat dan simpan dulu. Tempel stiker nomor ini hanya jika unit menjadi B, C atau NG. Jika A, jangan ditempel (nomornya dipakai untuk unit berikutnya). Selalu pakai nomor ini, bukan stiker berikutnya.' },
-  stuck2:    { ja: '症状を選ぶ', en: 'Choose defects', id: 'Pilih cacat' },
-  stickNow:  { ja: 'B・C・NGの商品です。この商品に、シール {s} を貼ってください。', en: 'This unit is B/C/NG. Attach sticker {s} to it.', id: 'Unit ini B/C/NG. Tempel stiker {s} pada unit ini.' },
   aNoSeal:   { ja: 'A品の範囲の症状なので、シールなしのA品として記録しました。シールは貼らないでください。{s} は次の商品に使います。', en: 'Within grade A, so recorded as grade A without a sticker. Do not attach a sticker. {s} will be used for the next unit.', id: 'Masih grade A, dicatat sebagai grade A tanpa stiker. Jangan tempel stiker. {s} dipakai untuk unit berikutnya.' },
   aPeel:     { ja: 'A品の範囲の症状なので、シールなしのA品として記録しました。シール {s} は貼らずに、ほかの商品に使ってください（もう貼っていたら、はがしてください）。', en: 'Within grade A, so recorded as grade A without a sticker. Do not attach sticker {s}; use it for another unit (remove it if already attached).', id: 'Masih grade A, dicatat sebagai grade A tanpa stiker. Jangan tempel stiker {s}; pakai untuk unit lain (lepas jika sudah ditempel).' },
-  batchA:    { ja: 'A品の範囲の症状なので、{n}台ともシールなしのA品として記録しました。貼ったシール（{s}…）ははがして、「手元のシールを読み取って登録する」で次の商品に使ってください。', en: 'Within grade A, so the {n} units were recorded as grade A without stickers. Remove the stickers ({s}…) and use them for other units.', id: 'Masih grade A, {n} unit dicatat sebagai grade A tanpa stiker. Lepas stiker ({s}…) dan pakai untuk unit lain.' },
-  stuck:     { ja: '貼った → 症状を選ぶ', en: 'Attached → choose defects', id: 'Sudah ditempel → pilih cacat' },
-  skipSeal:  { ja: 'このシールは使えない（次の番号へ）', en: 'This sticker cannot be used (next number)', id: 'Stiker ini tidak bisa dipakai (nomor berikutnya)' },
-  skipAsk:   { ja: '{s} を使わずに、次の番号にしますか？（{s} のシールは捨ててください）', en: 'Skip {s} and use the next number? (Throw away sticker {s})', id: 'Lewati {s} dan pakai nomor berikutnya? (Buang stiker {s})' },
-  getting:   { ja: '番号を受け取っています…', en: 'Getting a number…', id: 'Mengambil nomor…' },
-  getFail:   { ja: '番号を受け取れませんでした：{m}', en: 'Could not get a number: {m}', id: 'Gagal mengambil nomor: {m}' },
   sealUsing: { ja: '使っているシール', en: 'Sticker in use', id: 'Stiker yang dipakai' },
-  sealUsingN:{ ja: '使っているシール（{n}台）', en: 'Stickers in use ({n})', id: 'Stiker yang dipakai ({n})' },
-  scanOwn:   { ja: '📷 手元のシールを読み取って登録する', en: '📷 Scan a sticker you have and register', id: '📷 Pindai stiker yang ada dan daftarkan' },
-  batchBtn:  { ja: '🗂 同じ症状の商品をまとめて登録', en: '🗂 Register several units with the same defects', id: '🗂 Daftarkan beberapa unit dengan cacat sama' },
-  batchCount:{ ja: '台数', en: 'Number of units', id: 'Jumlah unit' },
-  batchStick:{ ja: 'このシールを貼ってください（{n}枚）', en: 'Attach these stickers ({n})', id: 'Tempel stiker ini ({n})' },
-  batchStuck:{ ja: '貼った → 症状を選ぶ（{n}台）', en: 'Attached → choose defects ({n})', id: 'Sudah ditempel → pilih cacat ({n})' },
-  batchLeftover:{ ja: '途中でやめた場合、使わなかったシールは「手元のシールを読み取って登録する」で使えます。', en: 'If you stop, unused stickers can be used with "Scan a sticker you have".', id: 'Jika berhenti, stiker yang tersisa bisa dipakai lewat "Pindai stiker yang ada".' },
   batchNow:  { ja: '{n}台をまとめて登録しています（{s}…）。写真が必要な症状は選べません。', en: 'Registering {n} units together ({s}…). Defects that need a photo cannot be chosen.', id: 'Mendaftarkan {n} unit sekaligus ({s}…). Cacat yang perlu foto tidak bisa dipilih.' },
   batchNoPhoto:{ ja: '写真が必要な症状は、まとめて登録できません。1台ずつ登録してください。', en: 'Defects that need a photo cannot be registered together. Register one by one.', id: 'Cacat yang perlu foto tidak bisa didaftarkan bersama. Daftarkan satu per satu.' },
-  batchSaved:{ ja: '{n}台を登録しました', en: 'Registered {n} units', id: '{n} unit terdaftar' },
-  sealOther: { ja: 'シール {s} は、ほかの人の画面に「このシールを貼ってください」と出ている番号です。別のシールを使ってください。', en: 'Sticker {s} is shown on someone else\'s screen to attach. Use another sticker.', id: 'Stiker {s} sedang ditampilkan di layar orang lain. Pakai stiker lain.' },
   sealNotPrinted:{ ja: 'シール {s} は、まだ印刷していない番号です。', en: 'Sticker {s} has not been printed yet.', id: 'Stiker {s} belum dicetak.' },
-  verify:    { ja: '貼ったシールを読み取って登録する（番号が違うとき）', en: 'Scan the attached sticker instead (if the number is different)', id: 'Pindai stiker yang ditempel (jika nomornya berbeda)' },
-  savedNext: { ja: '{s} を保存しました。次は {n} を貼ってください', en: '{s} saved. Next: attach {n}', id: '{s} tersimpan. Berikutnya: tempel {n}' },
   usedErr:   { ja: 'シール {s} は、すでに別の商品に使われていたため保存できませんでした。この商品のシールをはがして、もう一度登録してください。', en: 'Sticker {s} was already used on another unit, so it was not saved. Remove the sticker from this unit and register it again.', id: 'Stiker {s} sudah dipakai di unit lain, jadi tidak tersimpan. Lepas stiker dari unit ini lalu daftarkan lagi.' },
   nextSeal:  { ja: '【{b}】シールを1枚とって、QRを読み取ってください（読み取ったシールを商品に貼ります）。違う看板の商品に移るときは、その看板のQRを読み取ります。', en: '[{b}] Take a sticker and scan its QR (then attach it to the unit). To move to another board, scan that board QR.', id: '[{b}] Ambil stiker dan pindai QR-nya (lalu tempel pada unit). Untuk pindah papan, pindai QR papan itu.' },
   boardSwitched: { ja: '看板を切り替えました：{b}', en: 'Switched board: {b}', id: 'Papan diganti: {b}' },
-  savedSeal: { ja: '{s} を保存しました。次のシールを読み取ってください', en: '{s} saved. Scan the next sticker', id: '{s} tersimpan. Pindai stiker berikutnya' },
-  scanSeal:  { ja: 'シールのQRを読んで、商品に貼る', en: 'Scan a sticker, then attach it', id: 'Pindai stiker lalu tempel' },
-  sealDesc:  { ja: '新しいシールを1枚とって、QRを読み取ってください。読み取ったシールを、瑕疵がある商品に貼ります。', en: 'Take a new sticker and scan its QR. Then attach that sticker to the defective unit.', id: 'Ambil satu stiker baru dan pindai QR-nya. Lalu tempel stiker itu pada unit cacat.' },
   otherBoard:{ ja: 'このシール（{s}）は、別の看板（{b}）の商品に貼られています。', en: 'This sticker ({s}) belongs to another board ({b}).', id: 'Stiker ini ({s}) milik papan lain ({b}).' },
   newUnit:   { ja: '新しい商品です。症状を選んでください。', en: 'New unit. Choose the defects.', id: 'Unit baru. Pilih cacatnya.' },
   notReg:    { ja: 'このシールはまだ登録されていません。看板のQRを読み取ってから、シールを読み取ってください。', en: 'This sticker is not registered yet. Scan the board QR first, then the sticker.', id: 'Stiker ini belum terdaftar. Pindai QR papan dulu, lalu stiker.' },
@@ -271,7 +239,6 @@ const T = {
   done:      { ja: '完了', en: 'Done', id: 'Selesai' },
   needSym:   { ja: '症状を1つ以上選んでください', en: 'Choose at least one defect', id: 'Pilih minimal satu cacat' },
   backCat:   { ja: '‹ カテゴリに戻る', en: '‹ Back to categories', id: '‹ Kembali ke kategori' },
-  photoSkipped:{ ja: '「{s}」は写真が{n}枚そろっているので、撮影を省きました。撮りたいときは、下の一覧の「📷 撮る」を押してください。', en: '“{s}” already has {n} photos, so no photo was taken. To take one anyway, tap “📷 Take” in the list below.', id: '“{s}” sudah punya {n} foto, jadi tidak difoto. Jika ingin memotret, ketuk “📷 Foto” di daftar bawah.' },
   photoOpt:  { ja: '📷 撮る', en: '📷 Take', id: '📷 Foto' },
   pendingN:  { ja: '送信待ち {n}', en: 'Sending {n}', id: 'Mengirim {n}' },
   sendFail:  { ja: 'まだ保存できていない記録があります。通信が戻ると自動で送ります。', en: 'Some records are not saved yet. They will be sent when the connection is back.', id: 'Ada data yang belum tersimpan. Akan dikirim saat koneksi kembali.' },
@@ -279,8 +246,6 @@ const T = {
   photoFail: { ja: '写真を送れなかったため、写真なしで記録しました（{s}）。', en: 'The photo could not be sent, so it was recorded without a photo ({s}).', id: 'Foto gagal dikirim, jadi dicatat tanpa foto ({s}).' },
   syncing:   { ja: '送信待ちの記録を送っています…', en: 'Sending pending records…', id: 'Mengirim data tertunda…' },
   photoOpt:  { ja: 'この品名で、この症状の写真がすでに{n}枚あるので、撮影は任意です。', en: 'This model already has {n} photos of this defect, so a photo is optional.', id: 'Model ini sudah punya {n} foto cacat ini, jadi foto tidak wajib.' },
-  skip:      { ja: '撮影しないで進む', en: 'Continue without photo', id: 'Lanjut tanpa foto' },
-  photoReq:  { ja: 'この症状は写真が必要です。撮影したあと、瑕疵の場所をタップして〇を付けてください。', en: 'This defect needs a photo. After taking it, tap the defect to circle it.', id: 'Cacat ini perlu foto. Setelah memotret, ketuk lokasi cacat untuk melingkarinya.' },
   shoot:     { ja: 'カメラで撮影', en: 'Open camera', id: 'Buka kamera' },
   pick:      { ja: '写真を選ぶ（撮影済みの写真）', en: 'Choose a photo', id: 'Pilih foto' },
   markTitle: { ja: '瑕疵の場所をタップ', en: 'Tap the defect', id: 'Ketuk lokasi cacat' },
@@ -289,16 +254,13 @@ const T = {
   usePhoto:  { ja: 'この写真で決める', en: 'Use this photo', id: 'Pakai foto ini' },
   retake:    { ja: '撮り直す', en: 'Retake', id: 'Foto ulang' },
   needMark:  { ja: '瑕疵の場所をタップして、〇を付けてください', en: 'Tap the defect to add a circle', id: 'Ketuk lokasi cacat untuk menambah lingkaran' },
-  camNg:     { ja: 'カメラを使えません。ブラウザの設定で、このページのカメラを「許可」にしてください。', en: 'The camera is not available. Allow camera access in the browser settings.', id: 'Kamera tidak tersedia. Izinkan kamera di pengaturan browser.' },
   gradeNow:  { ja: '分類', en: 'Grade', id: 'Grade' },
   gradeAuto: { ja: '自動', en: 'auto', id: 'otomatis' },
   gradeSales:{ ja: '営業', en: 'sales', id: 'sales' },
-  recheck:   { ja: '再確認（修理などで症状が変わりました）', en: 'Recheck (defects changed)', id: 'Periksa ulang (cacat berubah)' },
   repairedT: { ja: '修理済みの症状', en: 'Repaired defects', id: 'Cacat yang sudah diperbaiki' },
   fromUnit:  { ja: '部品：{s} から', en: 'part from {s}', id: 'komponen dari {s}' },
   newPart:   { ja: '新しい部品', en: 'new part', id: 'komponen baru' },
   editSym:   { ja: '症状を追加・直す', en: 'Add / edit defects', id: 'Tambah / ubah cacat' },
-  setGrade:  { ja: '分類を決める（営業）', en: 'Set grade (sales)', id: 'Tentukan grade (sales)' },
   repair:    { ja: '修理', en: 'Repair', id: 'Perbaikan' },
   modeRepair:{ ja: '🔧 修理', en: '🔧 Repair', id: '🔧 Perbaikan' },
   repScan:   { ja: '修理した商品のシールのQRを読み取ってください', en: 'Scan the sticker of the repaired unit', id: 'Pindai stiker unit yang diperbaiki' },
@@ -391,42 +353,11 @@ const T = {
   sdUpdated: { ja: '更新 {t}', en: 'updated {t}', id: 'diperbarui {t}' },
   sdNone:    { ja: '処理済みのファイルがありません。', en: 'No processed files.', id: 'Tidak ada file.' },
   sdDest:    { ja: '出荷先：{d}', en: 'Destination: {d}', id: 'Tujuan: {d}' },
-  sdMissing: { ja: '出荷予定がない', en: 'No plan', id: 'Tidak ada rencana' },
-  sdMissingNote:{ ja: '{n}行は、出荷予定・荷造済の行が見つかりません（出荷済み、または取り消された可能性があります）。この行の出荷日は変わりません。', en: '{n} rows have no planned shipment and will not change.', id: '{n} baris tidak punya rencana kirim dan tidak berubah.' },
   sdDate:    { ja: '出荷日', en: 'Ship date', id: 'Tanggal kirim' },
   sdSet:     { ja: 'この出荷日を入れる（{n}行）', en: 'Set this date ({n} rows)', id: 'Isi tanggal ini ({n} baris)' },
-  sdNote:    { ja: '在庫リストの出荷内訳の「出荷日」だけを書き換えます。出荷予定・荷造済・出荷済の状態は変わりません（今までどおりSlackで変えてください）。', en: 'Only the ship date in the stock list changes; status does not.', id: 'Hanya tanggal kirim yang berubah; status tidak.' },
   sdNeedDate:{ ja: '出荷日を選んでください', en: 'Choose the ship date', id: 'Pilih tanggal kirim' },
-  sdAsk:     { ja: '{n}行の出荷日を {d} にします。よろしいですか？', en: 'Set the ship date of {n} rows to {d}?', id: 'Ubah tanggal kirim {n} baris menjadi {d}?' },
-  sdDone:    { ja: '{n}行の出荷日を {d} にしました', en: 'Set {n} rows to {d}', id: '{n} baris diubah ke {d}' },
-  shipPick:  { ja: '確認する出荷を選んでください', en: 'Choose the shipment to check', id: 'Pilih pengiriman yang dicek' },
-  shipPickNote:{ ja: '在庫リストの出荷予定・荷造済の行を、出荷日と出荷先ごとにまとめています。', en: 'Planned and packed shipments in the stock list, grouped by date and destination.', id: 'Rencana kirim di daftar stok, dikelompokkan per tanggal dan tujuan.' },
-  shipRows:  { ja: '{r}行・{n}台', en: '{r} rows / {n} units', id: '{r} baris / {n} unit' },
-  shipOpen:  { ja: '確認する', en: 'Check', id: 'Cek' },
-  shipNone:  { ja: '出荷予定がありません。', en: 'No planned shipments.', id: 'Tidak ada rencana kirim.' },
-  shipProgress:{ ja: '確認済み {d}／{n}行', en: 'Checked {d} / {n} rows', id: 'Sudah dicek {d} / {n} baris' },
-  shipNg:    { ja: '要確認 {n}件', en: '{n} to review', id: '{n} perlu dicek' },
-  shipScanBtn:{ ja: '看板のQRを読む', en: 'Scan board QR', id: 'Pindai QR papan' },
-  shipScanDesc:{ ja: '【{d} {s}】積む商品の看板（A看板・B・C・NG看板）のQRを読み取ってください', en: '[{d} {s}] Scan the QR on the board of the items to load', id: '[{d} {s}] Pindai QR papan barang yang akan dimuat' },
-  shipPlanN: { ja: '予定 {n}台', en: 'Plan {n}', id: 'Rencana {n}' },
-  shipNotYet:{ ja: 'まだ', en: 'Not yet', id: 'Belum' },
-  shipExtraTitle:{ ja: '予定にない商品（読んだもの）', en: 'Scanned items not in the plan', id: 'Barang di luar rencana (dipindai)' },
-  shipAfter: { ja: '在庫リストの状態（荷造済・出荷済）は変わりません。今までどおりSlackで変えてください。結果は業務委託_検査記録の「出荷確認」シートに残ります。', en: 'The stock list status does not change; use Slack as before. Results are kept in the 出荷確認 sheet.', id: 'Status daftar stok tidak berubah; pakai Slack seperti biasa. Hasil disimpan di sheet 出荷確認.' },
-  shipPlanned:{ ja: 'この出荷の予定', en: 'Planned for this shipment', id: 'Rencana pengiriman ini' },
-  shipNotInPlan:{ ja: 'この出荷の予定にない商品です。積まないでください。', en: 'This item is not in this shipment. Do not load it.', id: 'Barang ini tidak ada di pengiriman ini. Jangan dimuat.' },
-  shipOtherPlan:{ ja: '別の出荷の予定', en: 'Planned in another shipment', id: 'Rencana di pengiriman lain' },
-  shipOtherLine:{ ja: '{d} {s} {n}台', en: '{d} {s} {n}', id: '{d} {s} {n}' },
-  shipPrev:  { ja: '確認済み：{n}台（{b}）{w} {t}　保存すると上書きします', en: 'Already checked: {n} ({b}) {w} {t}. Saving overwrites.', id: 'Sudah dicek: {n} ({b}) {w} {t}. Menyimpan akan menimpa.' },
-  shipMatch: { ja: '予定どおりです', en: 'Matches the plan', id: 'Sesuai rencana' },
-  shipDiff:  { ja: '予定と {d}台 違います', en: 'Differs from plan by {d}', id: 'Selisih {d} dari rencana' },
-  shipSave:  { ja: '確認して次の看板へ', en: 'Confirm and next board', id: 'Konfirmasi dan papan berikutnya' },
-  shipZero:  { ja: '0台で記録しますか？（この商品が見つからないとき）', en: 'Record as 0 units?', id: 'Catat sebagai 0 unit?' },
-  shipSavedOk:{ ja: '✅ 予定どおり（{n}台）。次の看板を読み取ってください', en: '✅ Matches ({n}). Scan the next board', id: '✅ Sesuai ({n}). Pindai papan berikutnya' },
-  shipSavedDiff:{ ja: '⚠️ 予定と台数が違います（確認 {n}台／予定 {p}台）。記録しました。数え直すか、担当者に報告してください。', en: '⚠️ Count differs (checked {n} / plan {p}). Recorded. Recount or report.', id: '⚠️ Jumlah beda (cek {n} / rencana {p}). Tercatat. Hitung ulang atau laporkan.' },
-  shipSavedExtra:{ ja: '❌ 予定にない商品として記録しました。積まないでください。', en: '❌ Recorded as not in plan. Do not load it.', id: '❌ Tercatat di luar rencana. Jangan dimuat.' },
   modeStock: { ja: '📦 棚卸しをする', en: '📦 Stocktake', id: '📦 Stok opname' },
   modeTitle: { ja: '何をしますか？', en: 'What will you do?', id: 'Apa yang akan dilakukan?' },
-  typeOpen:  { ja: '看板ID・シール番号を打って開く（症状の入力）', en: 'Type a board ID or sticker number (defects)', id: 'Ketik ID papan atau nomor stiker (cacat)' },
   specScan:  { ja: 'スペックを入力する看板のQRを読み取ってください', en: 'Scan the QR on the board to enter specs', id: 'Pindai QR papan untuk input spesifikasi' },
   acLotsT:   { ja: 'ACの数を入力するロットを選んでください', en: 'Choose the lot to enter the AC count', id: 'Pilih lot untuk input jumlah AC' },
   acLotsNone:{ ja: 'ロットがありません（看板を作成すると出ます）', en: 'No lots yet (they appear after boards are created)', id: 'Belum ada lot (muncul setelah papan dibuat)' },
@@ -442,7 +373,6 @@ const T = {
   acLotInfo: { ja: '入荷日 {d}　仕入先 {s}　看板 {n}件', en: 'Arrival {d}  Supplier {s}  {n} boards', id: 'Tiba {d}  Pemasok {s}  {n} papan' },
   acUnitsOf: { ja: '本体 {n}台：{m}', en: '{n} units: {m}', id: '{n} unit: {m}' },
   acExtra:   { ja: '一覧に無かったAC', en: 'AC not in the list', id: 'AC di luar daftar' },
-  acUnknown: { ja: 'AC口型・Wが決まっていない機種（届いたACは「ACの種類を足す」で入力してください）', en: 'Models without AC connector/W (enter their ACs with "Add AC type")', id: 'Model tanpa konektor/W AC (input AC-nya dengan "Tambah jenis AC")' },
   acAdd:     { ja: '＋ ACの種類を足す', en: '+ Add AC type', id: '+ Tambah jenis AC' },
   acMaker:   { ja: 'メーカー名', en: 'Maker', id: 'Merek' },
   acConnL:   { ja: 'AC口型', en: 'AC connector', id: 'Konektor AC' },
@@ -458,13 +388,8 @@ const T = {
   acAfter:   { ja: '保存した数は、案件管理のロットファイルで Ctrl+Shift+N か Ctrl+Shift+A を実行すると、「AC」シートに出ます。', en: 'Saved counts appear on the AC sheet when Ctrl+Shift+N or Ctrl+Shift+A is run in the lot file.', id: 'Jumlah tersimpan muncul di sheet AC saat Ctrl+Shift+N atau Ctrl+Shift+A dijalankan di file lot.' },
   acTotal:   { ja: '入力済み：合計 {n}個（{w}　{t}）', en: 'Entered: {n} in total ({w} {t})', id: 'Sudah diinput: total {n} ({w} {t})' },
   acNone:    { ja: 'このロットのACの数は、まだ入力されていません', en: 'The AC count for this lot has not been entered yet', id: 'Jumlah AC lot ini belum diinput' },
-  acPrintBtn:{ ja: '🖨 このロットのACの看板を印刷する', en: '🖨 Print the AC board for this lot', id: '🖨 Cetak papan AC untuk lot ini' },
   acMenuT:   { ja: 'ACの作業を選んでください', en: 'Choose an AC task', id: 'Pilih pekerjaan AC' },
   acmIn:     { ja: '📥 入荷数を入力する', en: '📥 Enter arrival count', id: '📥 Input jumlah masuk' },
-  acmCount:  { ja: '🔢 棚卸しをする', en: '🔢 Count stock', id: '🔢 Stok opname' },
-  acmView:   { ja: '🔍 ロットの在庫を見る（看板を読む）', en: '🔍 Lot stock (scan a board)', id: '🔍 Stok lot (pindai papan)' },
-  acmBox:    { ja: '🏷 ACの箱のシールを発行する', en: '🏷 Print AC box labels', id: '🏷 Cetak label kotak AC' },
-  acbOther:  { ja: 'ほかのメーカー', en: 'Other maker', id: 'Merek lain' },
   acbPerBox: { ja: '1箱の個数', en: 'Number per box', id: 'Jumlah per kotak' },
   acbSheets: { ja: '枚', en: 'labels', id: 'label' },
   acbPrint:  { ja: '🖨 シールを印刷する', en: '🖨 Print labels', id: '🖨 Cetak label' },
@@ -477,12 +402,10 @@ const T = {
   acbShapeSet:{ ja: '口型を {c} にしました（Wは {w}W のまま）', en: 'Connector set to {c} (W stays {w}W)', id: 'Konektor diubah ke {c} (W tetap {w}W)' },
   acbNoneSame:{ ja: 'どれとも違う（新しい種類として写真を撮る）', en: 'None of these (take a photo as a new type)', id: 'Tidak ada yang sama (foto sebagai jenis baru)' },
   acbNoneAsk:{ ja: '上のどのACとも違う、新しい種類（{t}）として登録します。よろしいですか？', en: 'Register as a new type ({t}), different from all above?', id: 'Daftarkan sebagai jenis baru ({t}), berbeda dari semua di atas?' },
-  acbSwitched:{ ja: '{t} に切り替えました', en: 'Switched to {t}', id: 'Beralih ke {t}' },
   acPickPh:  { ja: '選んでください', en: 'Choose', id: 'Pilih' },
   acPickAddMk:{ ja: '＋ ほかのメーカーを足す', en: '+ Add another maker', id: '+ Tambah merek lain' },
   acPickAddConn:{ ja: '＋ ほかの口型を足す', en: '+ Add another connector', id: '+ Tambah konektor lain' },
   acPickAddW:{ ja: '＋ ほかのWを足す', en: '+ Add another W', id: '+ Tambah W lain' },
-  acmClLabels:{ ja: '🏷 棚卸ししたACのシールを発行する', en: '🏷 Labels for counted ACs', id: '🏷 Label untuk AC yang dihitung' },
   acClStart: { ja: '開始位置（1〜12。左上が1、右へ2、次の段が3…）', en: 'Start position (1–12)', id: 'Posisi mulai (1–12)' },
   acClStock: { ja: '在庫 {n}個（{p}）', en: 'Stock {n} ({p})', id: 'Stok {n} ({p})' },
   acClNone:  { ja: '今回印刷する枚数を入れてください', en: 'Enter the number of labels to print', id: 'Isi jumlah label yang dicetak' },
@@ -501,7 +424,6 @@ const T = {
   acRiOk:    { ja: '決める', en: 'Set', id: 'Pakai' },
   acRiAdded: { ja: '発行し直すシールを {n}枚 足しました', en: 'Added {n} labels to reissue', id: '{n} label ditambahkan untuk cetak ulang' },
   acRiNoPhoto:{ ja: '{t} は写真がまだ無いので、足せませんでした（先に写真を撮ってください）', en: '{t} has no photo yet, so it was not added', id: '{t} belum punya foto, jadi tidak ditambahkan' },
-  acQTotal2: { ja: '印刷待ち {n}枚', en: '{n} waiting', id: '{n} menunggu' },
   acQRoom:   { ja: 'このシートの残り：{r}枚（開始位置から最後まで）', en: 'Left on this sheet: {r}', id: 'Sisa di lembar ini: {r}' },
   acQCount:  { ja: '印刷する枚数', en: 'Labels to print', id: 'Jumlah label' },
   acQFill:   { ja: 'シートの残りに合わせる', en: 'Fit to sheet', id: 'Sesuaikan lembar' },
@@ -509,18 +431,12 @@ const T = {
   acQNote2:  { ja: '満杯の箱にも端数の箱にもシールを貼ります。箱の中の数が変わったら、シールの下のマスに新しい数を書いてください（前の数には線を引く）。開始位置は、前に使ったシールの続きが最初から入っています。', en: 'Label both full and partial boxes. When a box count changes, write the new number in the boxes at the bottom of the label. The start position continues from the last print.', id: 'Beri label kotak penuh dan sisa. Jika jumlah berubah, tulis angka baru di kotak bawah label. Posisi mulai melanjutkan cetakan terakhir.' },
   acQState2: { ja: '1箱 {p}個：満杯 {f}箱 ＋ 端数 {r}個（シール済み {l}箱／全部で {b}箱）', en: '{p} per box: {f} full + {r} partial (labeled {l} of {b})', id: '{p} per kotak: {f} penuh + {r} sisa (berlabel {l} dari {b})' },
   acQLabels: { ja: '印刷するシール：{l}', en: 'Labels: {l}', id: 'Label: {l}' },
-  acQTotal:  { ja: '印刷待ち {n}枚（{s}枚で1シート）', en: '{n} waiting ({s} per sheet)', id: '{n} menunggu ({s} per lembar)' },
-  acQSheets: { ja: 'シート（最大 {m}シート）', en: 'sheets (max {m})', id: 'lembar (maks {m})' },
-  acQPrint:  { ja: '🖨 古いものから {n}枚 を印刷する', en: '🖨 Print the oldest {n}', id: '🖨 Cetak {n} terlama' },
-  acQWait:   { ja: 'あと {r}枚 たまると、1シート分を印刷できます（24枚未満では印刷しません）', en: '{r} more needed for one sheet (no printing under 24)', id: 'Perlu {r} lagi untuk satu lembar (tidak dicetak di bawah 24)' },
-  acQNote:   { ja: '満杯の箱にも端数の箱にもシールを貼ります。', en: 'Label both full and partial boxes.', id: 'Beri label kotak penuh dan sisa.' },
   acQList:   { ja: 'シールが必要な箱（古い順）', en: 'Boxes needing labels (oldest first)', id: 'Kotak yang perlu label (terlama dulu)' },
   acQBoxes:  { ja: '{n}箱', en: '{n} boxes', id: '{n} kotak' },
   acQSince:  { ja: '（{d} から）', en: '(since {d})', id: '(sejak {d})' },
   acQNone:   { ja: 'シールが必要な箱はありません', en: 'No boxes need labels', id: 'Tidak ada kotak yang perlu label' },
   acQOneBox: { ja: '1つの箱に {n}個（1箱の個数はまだ決まっていません）', en: 'One box of {n} (number per box not set yet)', id: 'Satu kotak isi {n} (jumlah per kotak belum diatur)' },
   acQNoPer:  { ja: '1箱の個数が決まっていない種類（1つの箱に入りきらなくなったら、ここで決めてください）', en: 'Types without a number per box (set it to add full boxes)', id: 'Jenis tanpa jumlah per kotak (isi agar kotak penuh masuk antrean)' },
-  acPlaceNoPer:{ ja: '1箱の個数が決まっていません', en: 'Number per box not set', id: 'Jumlah per kotak belum diatur' },
   modeParts: { ja: '🧩 パーツ管理', en: '🧩 Parts management', id: '🧩 Manajemen part' },
   ptMenuT:   { ja: 'パーツの作業を選んでください', en: 'Choose a parts task', id: 'Pilih pekerjaan part' },
   ptTake:    { ja: '🔧 パーツ抜き（入庫）', en: '🔧 Remove parts (in)', id: '🔧 Ambil part (masuk)' },
@@ -565,7 +481,6 @@ const T = {
   ptStockNote:{ ja: 'パーツ記録表（Googleスプレッドシート）の今の在庫です（{d} 時点）。アプリで記録すると、パーツ記録表にもすぐに入ります。', en: 'Current stock in the parts sheet (as of {d}). App records go into the parts sheet right away.', id: 'Stok saat ini di lembar part (per {d}). Catatan aplikasi langsung masuk ke lembar part.' },
   ptAppPend: { ja: 'まだ反映していないアプリの記録：{n}', en: 'App records not yet reflected: {n}', id: 'Catatan aplikasi belum direfleksikan: {n}' },
   ptStockNone:{ ja: 'パーツの在庫はまだありません', en: 'No parts stock yet', id: 'Belum ada stok part' },
-  acUnknown2:{ ja: 'AC口型・Wが決まっていない機種です。「口型・Wを入れる」で入れると、ACの種類の一覧に入ります（その看板のスペックにも記録されます）', en: 'Models without AC connector/W. Set them with “Set connector/W” to add them to the AC list (also saved to the board specs)', id: 'Model tanpa konektor/W AC. Atur dengan “Atur konektor/W” agar masuk daftar AC (juga disimpan ke spesifikasi papan)' },
   acConnNone:{ ja: '-（ACなし・コードのみ。デスクトップなど）', en: '- (no AC, cord only; desktops etc.)', id: '- (tanpa AC, kabel saja; desktop dll.)' },
   acConnNoneNote:{ ja: 'Wも「-」になります。この機種は、ACの数には入りません。', en: 'W becomes “-” too. This model is not counted for ACs.', id: 'W juga menjadi “-”. Model ini tidak dihitung untuk AC.' },
   acUnkSet:  { ja: '口型・Wを入れる', en: 'Set connector/W', id: 'Atur konektor/W' },
@@ -618,18 +533,12 @@ const T = {
   srManual2: { ja: 'シリアルを入力して「足す」を押してください', en: 'Type the serial and tap “Add”', id: 'Ketik nomor seri lalu ketuk “Tambah”' },
   srToManual:{ ja: '⌨ バーコードが読めないときは、手で入力する', en: '⌨ Type it if the barcode cannot be read', id: '⌨ Ketik jika barcode tidak terbaca' },
   srToReader:{ ja: 'バーコードリーダーで読む画面に戻る', en: 'Back to barcode reader', id: 'Kembali ke pembaca barcode' },
-  srReaderBtn:{ ja: '⌨ バーコードリーダーで読む', en: '⌨ Use a barcode reader', id: '⌨ Pakai pembaca barcode' },
-  srReaderOn:{ ja: '⌨ バーコードリーダーで読んでいます（押すと終わる）', en: '⌨ Reading with a barcode reader (tap to stop)', id: '⌨ Membaca dengan pembaca barcode (ketuk untuk berhenti)' },
   srReaderNote:{ ja: 'バーコードリーダーで、PCのシリアルのバーコードを続けて読んでください（読むたびに1台記録されます）', en: 'Scan the serial barcodes one after another (each scan records one unit)', id: 'Pindai barcode nomor seri berturut-turut (tiap pindai mencatat satu unit)' },
-  srCam:     { ja: '📷 シリアルのバーコードを読む', en: '📷 Scan serial barcodes', id: '📷 Pindai barcode nomor seri' },
-  srManual:  { ja: 'バーコードが読めないときは、シリアルを入力', en: 'Type the serial if the barcode cannot be read', id: 'Ketik nomor seri jika barcode tidak terbaca' },
   srList:    { ja: 'この看板で記録したシリアル（新しい順）', en: 'Serials on this board (newest first)', id: 'Nomor seri di papan ini (terbaru dulu)' },
   srDelAsk:  { ja: 'シリアル {s} の記録を消します。よろしいですか？', en: 'Delete serial {s}?', id: 'Hapus nomor seri {s}?' },
   srShort:   { ja: 'シリアルが短すぎます', en: 'The serial is too short', id: 'Nomor seri terlalu pendek' },
   srAdded:   { ja: '{s} を記録しました（{n}台／{q}台）', en: 'Recorded {s} ({n}/{q})', id: '{s} tercatat ({n}/{q})' },
   acBoardGone:{ ja: 'ロットのACの看板は、使わなくなりました。ACは入荷数を保存したときにパレットへ移しています', en: 'Lot AC boards are no longer used. ACs move to pallets when the arrival count is saved', id: 'Papan AC lot tidak dipakai lagi. AC pindah ke palet saat jumlah masuk disimpan' },
-  acCtLabelAsk:{ ja: '続けて、数えたACの箱のシールをまとめて発行しますか？', en: 'Print box labels for the counted ACs now?', id: 'Cetak label kotak untuk AC yang dihitung sekarang?' },
-  acCtLabelT:{ ja: '棚卸しで数えたAC', en: 'Counted ACs', id: 'AC yang dihitung' },
   acbPickPhoto:{ ja: '🖼 撮った写真から選ぶ', en: '🖼 Choose a photo you took', id: '🖼 Pilih foto yang sudah diambil' },
   acbPickNote:{ ja: 'カメラが開かない・メモリ不足と出るときは、スマホのカメラで先に撮ってから「撮った写真から選ぶ」を使ってください', en: 'If the camera fails or memory runs out, take the photo with the phone camera first, then use “Choose a photo you took”', id: 'Jika kamera gagal/memori kurang, foto dulu dengan kamera ponsel lalu pakai “Pilih foto yang sudah diambil”' },
   acPhotoMem:{ ja: '写真を読み込めませんでした（スマホのメモリが足りない可能性があります）。ほかのアプリやブラウザのタブを閉じてから、もう一度撮ってください', en: 'Could not read the photo (the phone may be low on memory). Close other apps or tabs and try again', id: 'Foto tidak bisa dibaca (memori ponsel mungkin kurang). Tutup aplikasi/tab lain lalu coba lagi' },
@@ -637,31 +546,22 @@ const T = {
   acTcSame:  { ja: '✅ 写真と同じAC（足す）', en: '✅ Same as the photo (add)', id: '✅ Sama dengan foto (tambah)' },
   acTcNoSwitch:{ ja: '同じメーカーで、写真のあるACです。この中に同じACがあれば、在庫の種類の書き方が違っています（棚卸しで正しい種類に直してください）。どれとも違うときだけ、写真を撮ってください', en: 'These have photos. If one is the same, the stock type name is wrong (fix it in a count). Take a photo only if none is the same', id: 'Ini sudah punya foto. Jika ada yang sama, nama jenis stok salah (perbaiki saat opname). Foto hanya jika tidak ada yang sama' },
   acBulkNoPhoto:{ ja: 'このACの写真がまだありません。写真を撮ってください', en: 'No photo for this AC yet. Take a photo', id: 'Belum ada foto AC ini. Ambil foto' },
-  acBulkBtn: { ja: '🏷 この場所の箱のシールをまとめて発行', en: '🏷 Box labels for this place', id: '🏷 Label kotak untuk tempat ini' },
-  acBulkAfter:{ ja: '続けて、この場所の箱のシールをまとめて発行しますか？', en: 'Print box labels for this place now?', id: 'Cetak label kotak untuk tempat ini sekarang?' },
   acbPhotoT: { ja: '手元のACと、写真を見比べてください', en: 'Compare the AC in your hand with the photo', id: 'Bandingkan AC di tangan dengan foto' },
   acbPhotoBy:{ ja: '写真：{w}　{t}', en: 'Photo: {w} {t}', id: 'Foto: {w} {t}' },
   acbDiff:   { ja: '違うAC（口型・Wを選び直す）', en: 'Different AC (choose again)', id: 'AC berbeda (pilih ulang)' },
   acbNoPhoto:{ ja: 'このACの写真がまだありません。シールを作る前に、ACのプラグ（差し込む先）とラベル（W）が写るように写真を撮ってください', en: 'No photo for this AC yet. Before making labels, take a photo showing the plug and the label (W)', id: 'Belum ada foto AC ini. Sebelum membuat label, foto colokan dan label (W)' },
   acbShoot:  { ja: '📷 写真を撮る', en: '📷 Take a photo', id: '📷 Ambil foto' },
   acbPhotoSaved:{ ja: '写真を保存しました', en: 'Photo saved', id: 'Foto tersimpan' },
-  acbHasPhoto:{ ja: '📷', en: '📷', id: '📷' },
-  acCountShort:{ ja: '棚卸し', en: 'Count', id: 'Opname' },
   acTakeHere:{ ja: '{p} から出す', en: 'Take from {p}', id: 'Ambil dari {p}' },
-  acTakeScanLot:{ ja: 'このロットのACの看板を読み取って出してください', en: 'Scan this lot\'s AC board to take them', id: 'Pindai papan AC lot ini untuk mengambil' },
   acAllOld:  { ja: '古いロットにもACが残っています（今回は使いません）。パレットに移してください', en: 'Older lots still have ACs (not used now). Move them to pallets', id: 'Lot lama masih punya AC (tidak dipakai). Pindahkan ke palet' },
-  acViewScan:{ ja: 'ロットのACの看板を読み取ってください（パレットは「パレットの在庫を見る」から選べます）', en: 'Scan a lot AC board (pallets: use “Pallet stock”)', id: 'Pindai papan AC lot (palet: pakai “Stok palet”)' },
   acStockNone:{ ja: 'ACはありません', en: 'No ACs', id: 'Tidak ada AC' },
-  acPrintShort:{ ja: '印刷', en: 'Print', id: 'Cetak' },
   pickAcQty: { ja: 'この商品の出荷：{q}台（ACを出した数：{d}個）', en: 'Units picked: {q} (ACs so far: {d})', id: 'Unit diambil: {q} (AC sejauh ini: {d})' },
   pickAcNeed:{ ja: 'ACを {n}個 一緒に出してください（{t}）', en: 'Add {n} ACs ({t})', id: 'Sertakan {n} AC ({t})' },
   pickAcStep:{ ja: '{l} の看板から {n}個', en: '{n} from {l}', id: '{n} dari {l}' },
   pickAcStepP:{ ja: '{l} から {n}個', en: '{n} from {l}', id: '{n} dari {l}' },
   pickAcFromP:{ ja: '{p} から出す', en: 'Take from {p}', id: 'Ambil dari {p}' },
-  pickAcScanLot:{ ja: '📷 ロットのACの看板を読み取る', en: '📷 Scan the lot AC board', id: '📷 Pindai papan AC lot' },
   pickAcShort:{ ja: 'ACの在庫が {n}個 足りません（パレット {p} にもありません）', en: '{n} ACs short (none on pallet {p})', id: 'AC kurang {n} (tidak ada di palet {p})' },
   pickAcUnknown:{ ja: 'この機種のACの種類（口型・W）が決まっていません。下のパレットのボタンから、出すACのパレットを選んで、種類を選んでください（{n}個）', en: 'AC type of this model is unknown. Scan the AC board and choose the type ({n})', id: 'Jenis AC model ini belum ditentukan. Pindai papan AC dan pilih jenisnya ({n})' },
-  pickAcScanBtn:{ ja: '📷 ACの看板を読み取る', en: '📷 Scan the AC board', id: '📷 Pindai papan AC' },
   pickAcScanDesc:{ ja: '{l} のACの看板を読み取ってください', en: 'Scan the AC board of {l}', id: 'Pindai papan AC {l}' },
   pickAcScanAny:{ ja: '出すACのロットの看板を読み取ってください（パレットから出すときは、前の画面でパレットを押してください）', en: 'Scan the lot AC board (for pallets, tap the pallet on the previous screen)', id: 'Pindai papan AC lot (untuk palet, ketuk palet di layar sebelumnya)' },
   pickAcWrong:{ ja: '違う看板です。{l} の看板を読み取ってください', en: 'Wrong board. Scan the board of {l}', id: 'Papan salah. Pindai papan {l}' },
@@ -677,13 +577,10 @@ const T = {
   pickAcList:{ ja: '一緒に出すAC', en: 'ACs to ship', id: 'AC yang dikirim' },
   pickAcMade:{ ja: '（AC {n}個は、ファイルの「AC」シートに書きました）', en: '(ACs: {n}, on the “AC” sheet)', id: '(AC: {n}, di sheet “AC”)' },
   pickAcAllBtn:{ ja: '🔌 一緒に出すACをまとめて出す', en: '🔌 Add ACs for the whole list', id: '🔌 Tambah AC untuk seluruh daftar' },
-  acAllLeft: { ja: 'あと {n}個 のACを出します', en: '{n} ACs still to add', id: 'Masih {n} AC yang harus ditambah' },
   acAllDone: { ja: 'ACは全部出してあります', en: 'All ACs have been added', id: 'Semua AC sudah ditambahkan' },
-  acAllTaken:{ ja: '（出した数：{n}個）', en: '(added: {n})', id: '(sudah: {n})' },
   acAllPlan: { ja: '出荷予定：', en: 'Planned:', id: 'Rencana:' },
   acAllNoPlan:{ ja: 'この出荷で出すACはありません', en: 'No ACs in this shipment', id: 'Tidak ada AC di pengiriman ini' },
   acAllLack: { ja: '不足数', en: 'Shortfall', id: 'Kekurangan' },
-  acAllTypes:{ ja: '必要なAC（種類ごと）', en: 'ACs needed (by type)', id: 'AC yang dibutuhkan (per jenis)' },
   acAllWhere:{ ja: '出す場所（この看板から出してください）', en: 'Where to take them (from these boards)', id: 'Ambil dari (papan berikut)' },
   acAllShort:{ ja: 'ACの在庫が足りません', en: 'Not enough AC stock', id: 'Stok AC tidak cukup' },
   acAllUnknown:{ ja: 'ACの種類（口型・W）が決まっていない商品です。「選ぶ」で、出すACの看板を読んで種類を選んでください（選んだ種類は、その看板のスペックに記録されます）', en: 'AC type unknown for these. Tap “Choose”, scan the AC board and pick the type (saved to the board\'s specs)', id: 'Jenis AC belum ditentukan. Ketuk “Pilih”, pindai papan AC lalu pilih jenisnya (disimpan ke spesifikasi papan)' },
@@ -733,7 +630,6 @@ const T = {
   stockSaved:{ ja: '保存しました：{n}台（差 {d}）。次の看板を読み取ってください', en: 'Saved: {n} units (difference {d}). Scan the next board', id: 'Tersimpan: {n} unit (selisih {d}). Pindai papan berikutnya' },
   stockErr:  { ja: '棚卸しの記録（{b}・{g}）を保存できませんでした：{m}', en: 'Could not save the stocktake record ({b}, {g}): {m}', id: 'Gagal menyimpan stok opname ({b}, {g}): {m}' },
   stockBack: { ja: 'ホームに戻る', en: 'Back to home', id: 'Kembali ke beranda' },
-  slipBtn:   { ja: 'B・C・NG看板を印刷', en: 'Print B / C / NG board', id: 'Cetak papan B / C / NG' },
   repTitle:  { ja: '直した症状を選ぶ', en: 'Choose the repaired defects', id: 'Pilih cacat yang diperbaiki' },
   repNone:   { ja: '直せる症状がありません。', en: 'There are no defects to repair.', id: 'Tidak ada cacat untuk diperbaiki.' },
   repSrc:    { ja: '部品はどこから？', en: 'Where did the part come from?', id: 'Komponen dari mana?' },
@@ -767,41 +663,9 @@ const state = {
   adds: new Map(), removes: new Set(), cat: '', photoFor: '',
   repairSel: new Set(), donorSeal: '', repairMsg: '',
   grade: '',
-  lastSaved: { seal: '', t: 0 },  // 保存したばかりのシールを読み直さないため
-  sealQueue: loadSealQueue(), nextSeal: '', nextErr: ''   // この端末が貼るシール（今の番号＋控えの番号）
+  lastSaved: { seal: '', t: 0 }   // 保存したばかりのシールを読み直さないため
 };
-state.sealQueue = []; state.nextSeal = '';   // 次の番号の控えは使わない（シールは毎回読み取ってから貼る）
-const SEAL_KEEP = 2;   // 「今の番号」と「控えの番号」の2つを持っておく
-function loadSealQueue() {
-  try {
-    const q = JSON.parse(localStorage.getItem('itaku_seal_queue') || 'null');
-    if (Array.isArray(q)) return q;
-    const old = localStorage.getItem('itaku_next_seal');   // 前の版で受け取っていた番号
-    return old ? [old] : [];
-  } catch (e) { return []; }
-}
-// サーバーでシールの番号が初期化されていたら（初期化した回数が変わっていたら）、控えの番号を捨てる
-function checkSealEpoch(ep) {
-  if (ep === undefined || ep === null) return false;
-  ep = String(ep);
-  let cur = null;
-  try { cur = localStorage.getItem('itaku_seal_epoch'); } catch (e) {}
-  if (cur === ep) return false;
-  try { localStorage.setItem('itaku_seal_epoch', ep); } catch (e) {}
-  if (!state.sealQueue.length) return false;
-  state.sealQueue = []; saveSealQueue();
-  return true;
-}
-function saveSealQueue() {
-  state.nextSeal = state.sealQueue[0] || '';
-  try { localStorage.setItem('itaku_seal_queue', JSON.stringify(state.sealQueue)); localStorage.removeItem('itaku_next_seal'); } catch (e) {}
-}
-// 今の番号を使い終えた（または使わない）ので、控えの番号を今の番号にする
-function dropNextSeal(seal) {
-  if (state.sealQueue[0] === seal) state.sealQueue.shift();
-  else state.sealQueue = state.sealQueue.filter(x => x !== seal);
-  saveSealQueue();
-}
+try { ['itaku_seal_queue', 'itaku_next_seal', 'itaku_seal_epoch'].forEach(k => localStorage.removeItem(k)); } catch (e) {}   // 前の版の「次のシール番号」の控えを消す
 function loadLang() {
   try { const v = localStorage.getItem(LS_LANG); if (LANGS.includes(v)) return v; } catch (e) {}
   const nav = (navigator.language || 'ja').slice(0, 2);
@@ -929,7 +793,6 @@ function start() {
   call('kInit', [state.deviceId]).then(r => {
     if (r.status === 'new' || r.status === 'pending') { state.screen = r.status === 'new' ? 'request' : 'pending'; return render(); }
     state.owner = r.owner; setMaster(r.master);
-    checkSealEpoch(r.sealEpoch);
     try { localStorage.setItem(LS_KMASTER, JSON.stringify(r.master)); } catch (e) {}
     if (INIT.s) return openSeal(INIT.s);
     if (INIT.k) return openBoard(INIT.k);
@@ -999,10 +862,6 @@ function handleCode(code) {
     if (code.type !== 'board') { alert(t('qrWrong')); return gradeScan(); }
     return openGradeBoard(code.id);
   }
-  if (scanPurpose === 'ship') {
-    if (code.type !== 'board') { alert(t('qrWrong')); return shipScan(); }
-    return openShipItem(code.id, code.g || 'A');
-  }
   if (scanPurpose === 'spec') {
     if (code.type !== 'board') { alert(t('qrWrong')); return openScanner(t('specScan')); }
     return openSpec(code.id);
@@ -1051,26 +910,6 @@ function backAfterScan() { state.screen = scanBack; render(); }
 // 看板・台を開く
 // ===============================================================
 // 次に貼るシールの番号を、裏で受け取っておく（すでに持っていれば何もしない）
-let gettingSeal = null;
-function ensureNextSeal() {
-  if (gettingSeal) return gettingSeal;
-  const need = SEAL_KEEP - state.sealQueue.length;
-  if (need <= 0) return Promise.resolve();
-  const wasEmpty = !state.nextSeal;
-  state.nextErr = '';
-  let reset = false;
-  gettingSeal = call('kNextSeal', [state.deviceId, need]).then(r => {
-    reset = checkSealEpoch(r.sealEpoch);   // 初期化されていたら、古い控えを捨ててから、新しい番号を入れる
-    (r.seals || [r.seal]).forEach(x => { if (x && !state.sealQueue.includes(x)) state.sealQueue.push(x); });
-    saveSealQueue();
-  }).catch(e => { if (!state.nextSeal) state.nextErr = String(e.message || e); })   // 控えが受け取れないだけなら、知らせない
-    .then(() => {
-      gettingSeal = null;
-      if (state.screen === 'board' && (wasEmpty || reset || state.nextErr)) render();
-      // 次の番号の控えは、もう受け取らない（シールは毎回読み取ってから貼る）
-    });
-  return gettingSeal;
-}
 // 看板 → 症状 → （B・C・NGのときだけ）シールを読む。シールはまだ決めない
 function startLater() {
   resetEdit();
@@ -1101,7 +940,6 @@ async function openBoard(id, scanNext) {
     const r = await call('kLoadBoard', [state.deviceId, normId(id)], 'loading');
     if (r.board && r.board.retired) { alert(t('boardRetired', { id: r.board.id })); state.screen = 'home'; render(); return; }
     state.board = r.board; state.boardUnits = r.units || [];
-    checkSealEpoch(r.sealEpoch);
     // まだ送信待ちの台も、一覧に出す
     getOutbox().forEach(j => {
       if (j.boardId === state.board.id && !state.boardUnits.some(u => u.seal === j.seal)) state.boardUnits.push({ seal: j.seal, grade: j.grade || 'NG', recheck: false, sym: symText(j.adds) });
@@ -1187,7 +1025,6 @@ function pushNoSeal(boardId, adds, n) {
 }
 
 function saveSymptoms() {
-  if (state.unit && state.unit.batch) return saveBatch();
   const list = effective();
   if (!list.length && !state.unit.registered) return alert(t('needSym'));
   const boardId = (state.unit.board && state.unit.board.id) || (state.board && state.board.id) || '';
@@ -1230,7 +1067,6 @@ function saveSymptoms() {
     // 新しく登録した台なら、看板の画面に戻って次の番号を指示する
     state.lastSaved = { seal: u.seal, t: Date.now() };
     if (!state.boardUnits.some(x => x.seal === u.seal)) state.boardUnits.push({ seal: u.seal, grade: auto, recheck: false });
-    if (state.sealQueue.includes(u.seal)) dropNextSeal(u.seal);
     state.screen = 'board'; render(); window.scrollTo(0, 0);
     toast(t('savedOne', { s: u.seal }));   // 次の番号は指示しない（シールは毎回読み取ってから貼る）
     return;
@@ -1486,8 +1322,6 @@ function renderHeader() {
     left = `<span class="pill id">${esc(state.pick.sel.date)}</span><span class="pill name">${esc(state.pick.sel.dest)}</span>`;
   } else if (state.board && S === 'gradeBoard') {
     left = `<span class="pill id">${esc(state.board.id)}</span><span class="pill name">${esc(state.board.name || '')}</span>`;
-  } else if (state.ship && state.ship.sel && (S === 'ship' || S === 'shipItem')) {
-    left = `<span class="pill id">${esc(state.ship.sel.date)}</span><span class="pill name">${esc(state.ship.sel.dest)}</span>`;
   } else if (state.spec && S === 'spec') {
     left = `<span class="pill id">${esc(state.spec.board.id)}</span><span class="pill name">${esc(state.spec.board.name || '')}</span>`;
   } else if (state.stock && S === 'stock') {
@@ -1526,11 +1360,9 @@ function render() {
   if (S === 'camera' || S === 'scan') return;
   const R = { loading: renderLoading, error: renderError, request: renderRequest, pending: renderPending, home: renderHome,
               board: renderBoard, unit: renderUnit, cat: renderCat, sym: renderSym, mark: renderMark,
-              repair: renderRepair, photo: renderSym, stock: renderStock, spec: renderSpec, acLots: renderAcLots, ac: renderAc, 
+              repair: renderRepair, stock: renderStock, spec: renderSpec, acLots: renderAcLots, ac: renderAc, 
               acMenu: renderAcMenu, 
               acQueue: renderAcQueue, acInDone: renderAcInDone, acReissue: renderAcReissue, ptMenu: renderPtMenu, merge: renderMerge, serial: renderSerial, ptEdit: renderPtEdit, ptStock: renderPtStock, ptLots: renderPtLots, acTc: renderAcTc, pickAc: renderPickAc, pickAcQty: renderPickAcQty, pickAcAll: renderPickAcAll, pickAcTake: renderPickAcTake,
-              shipList: renderShipList, ship: renderShip, shipItem: renderShipItem,
-              batch: renderBatch,
               gradeBoard: renderGradeBoard, slipList: renderSlipList, slipPrint: renderSlipPrint,
               pickLists: renderPickLists, pick: renderPick, pickItem: renderPickItem,
               shipFiles: renderShipFiles, shipFile: renderShipFile };
@@ -1542,19 +1374,15 @@ function render() {
 // どの画面でも「‹ 戻る」と「⌂ ホーム」を押せるようにする（誤操作したときに戻れるように）
 // ===============================================================
 // 入力の途中の画面（戻ると、保存していない入力が消える画面）
-const NAV_EDITING = ['cat', 'sym', 'photo', 'mark', 'grade', 'repair', 'spec', 'ac', 'acCount', 'acCountType', 'ptEdit', 'stock', 'shipItem', 'batch'];
+const NAV_EDITING = ['cat', 'sym', 'mark', 'repair', 'spec', 'ac', 'ptEdit', 'stock'];
 function hasUnsaved() {
   const S = state.screen;
   if (S === 'spec') return !!(state.spec && Object.keys(state.spec.edits).length);
   if (S === 'ac') return !!(state.ac && state.ac.dirty);
-  if (S === 'acCount') return !!(state.acCount && state.acCount.dirty);
   if (S === 'ptEdit') return !!(state.pt && state.pt.ed && state.pt.ed.items.length);
-  if (S === 'acCountType') return !!(state.acCt && state.acCt.dirty && state.acCt.items.length);
   if (S === 'stock') return !!(state.stock && (state.stock.photo || state.stock.boxes.some(x => x.per || x.n)));
-  if (['cat', 'sym', 'photo', 'mark'].includes(S)) return state.adds.size > 0 || state.removes.size > 0;
+  if (['cat', 'sym', 'mark'].includes(S)) return state.adds.size > 0 || state.removes.size > 0;
   if (S === 'repair') return state.repairSel.size > 0;
-  if (S === 'batch' || (['cat', 'sym'].includes(S) && state.unit && state.unit.batch)) return true;
-  if (S === 'shipItem') return !!(state.ship && state.ship.item && state.ship.item.boxes.some(x => x.per || x.n));
   return false;
 }
 // 画面ごとの「戻る」先
@@ -1564,11 +1392,10 @@ function goBack() {
   const toBoardOrHome = () => { state.screen = state.board ? 'board' : 'home'; };
   if (S === 'board') { state.screen = 'home'; }
   else if (S === 'unit') { state.screen = (state.board && state.unit && state.unit.board && state.unit.board.id === state.board.id) ? 'board' : 'home'; }
-  else if (S === 'cat' && state.unit && state.unit.batch) { resetEdit(); state.unit = null; state.screen = 'batch'; }
   else if (S === 'cat') { resetEdit(); if (state.unit && state.unit.registered && !(state.fixMode && state.board)) state.screen = 'unit'; else { state.unit = null; toBoardOrHome(); } }
-  else if (S === 'sym' || S === 'photo') { state.screen = 'cat'; }
+  else if (S === 'sym') { state.screen = 'cat'; }
   else if (S === 'mark') { state.screen = 'sym'; }
-  else if (S === 'grade' || S === 'repair') { resetEdit(); state.screen = 'unit'; }
+  else if (S === 'repair') { resetEdit(); state.screen = 'unit'; }
   else if (S === 'gradeBoard') { state.screen = 'home'; }
   else if (S === 'shipFiles') { state.sd = null; state.screen = 'home'; }
   else if (S === 'shipFile') { state.screen = 'shipFiles'; }
@@ -1580,36 +1407,25 @@ function goBack() {
   else if (S === 'spec') { state.spec = null; state.screen = 'home'; }
   else if (S === 'acLots') { state.acLots = null; state.screen = 'acMenu'; }
   else if (S === 'acMenu') { state.screen = 'home'; }
-  else if (S === 'acBox') { state.screen = 'acMenu'; }
-  else if (S === 'acCountType') { state.acCt = null; state.screen = 'acMenu'; }
-  else if (S === 'acCtLabels') { state.acCl = null; state.screen = 'acMenu'; }
   else if (S === 'acQueue') { state.acQ = null; state.screen = 'acMenu'; }
   else if (S === 'acInDone') { state.acIn = null; openAcLots(false); return; }
   else if (S === 'acReissue') { state.screen = 'acQueue'; }
   else if (S === 'ptMenu') { state.screen = 'home'; }
   else if (S === 'merge') { state.merge = null; state.screen = 'home'; }
   else if (S === 'serial') { state.sr = null; state.screen = 'home'; }
-  else if (S === 'serialCam') { closeSerialCam(); return; }
   else if (S === 'ptLots') { state.screen = 'ptMenu'; }
   else if (S === 'ptEdit' || S === 'ptStock') {
     const ed = state.pt && state.pt.ed, fromLots = S === 'ptEdit' && ed && ed.mode === 'take' && ed.unit && !ed.unit.seal && state.pt.lots;   // ロットから選んだときは、ロットの一覧へ戻る
     if (state.pt) state.pt.ed = null; state.screen = fromLots ? 'ptLots' : 'ptMenu';
   }
   else if (S === 'acTc') { const tc = state.acTc; state.acTc = null; state.screen = tc ? tc.back : 'acMenu'; }
-  else if (S === 'acBulk') { state.acBulk = null; state.screen = 'acMenu'; }
-  else if (S === 'acPlace' || S === 'acMove' || S === 'acCount' || S === 'acPallets') { state.acPlace = null; state.acMove = null; state.acCount = null; state.screen = 'acMenu'; }
   else if (S === 'pickAc') { state.pick.ac = null; if (state.pick.acFrom === 'all') { openPickAcAll(); return; } openPick(state.pick.sel.dest, state.pick.sel.date); return; }
   else if (S === 'pickAcAll') { state.pick.acAll = null; state.pick.acFrom = null; openPick(state.pick.sel.dest, state.pick.sel.date); return; }
   else if (S === 'pickAcTake') { state.pick.acTake = null; state.screen = 'pickAcAll'; }
   else if (S === 'pickAcQty') { state.screen = 'pickAc'; }
   else if (S === 'ac' && state.ac && state.ac.view !== 'choose' && (state.ac.info.unknown || []).length) { state.ac.view = 'choose'; state.ac.specFor = null; }
   else if (S === 'ac') { state.ac = null; openAcLots(false); return; }
-  else if (S === 'acPrint') { state.screen = (state.acPrint && state.acPrint.back) || 'acMenu'; }
   else if (S === 'stock') { state.stock = null; state.screen = 'home'; }
-  else if (S === 'batchCount' || S === 'batch') { state.batch = null; state.screen = 'board'; }
-  else if (S === 'shipList') { state.ship = null; state.screen = 'home'; }
-  else if (S === 'ship') { state.screen = 'shipList'; openShipList(); return; }
-  else if (S === 'shipItem') { state.ship.item = null; state.screen = 'ship'; }
   else { state.screen = 'home'; }
   render(); window.scrollTo(0, 0);
 }
@@ -1618,19 +1434,18 @@ function goHome() {
   if (NAV_EDITING.includes(S) && hasUnsaved() && !confirm(t('leaveAsk'))) return;
   stopCamera();
   resetEdit();
-  state.spec = null; state.ac = null; state.acLots = null; state.acPlace = null; state.acMove = null; state.acCount = null; state.acPallets = null; state.acPrint = null; state.acTc = null; state.acBulk = null; state.acBox = null; state.acCt = null; state.acCl = null; state.acQ = null; state.sr = null;
-  if (srTimer) { clearInterval(srTimer); srTimer = null; } if (srStream) { srStream.getTracks().forEach(tr => tr.stop()); srStream = null; } state.stock = null; state.ship = null; state.batch = null; state.slip = null; state.pick = null; state.sd = null;
+  state.spec = null; state.ac = null; state.acLots = null; state.acTc = null; state.acQ = null; state.sr = null;
+  state.stock = null; state.slip = null; state.pick = null; state.sd = null;
   scanPurpose = 'any'; scanBack = 'home';
   state.screen = 'home';
   render(); window.scrollTo(0, 0);
 }
 // 症状を入力する画面では、使っているシールの番号を大きく出す（何の番号で登録しているか分かるように）
-const SEAL_BAR_SCREENS = ['unit', 'cat', 'sym', 'mark', 'camera', 'grade', 'repair'];
+const SEAL_BAR_SCREENS = ['unit', 'cat', 'sym', 'mark', 'camera', 'repair'];
 function sealBarHtml(S) {
   if (!state.unit || !SEAL_BAR_SCREENS.includes(S)) return '';
-  const b = state.unit.batch;
-  if (b && b.length > 1) return `<div class="sealbar"><div class="lb">${esc(t('sealUsingN', { n: b.length }))}</div><div class="no many">${b.map(esc).join('　')}</div></div>`;
   if (state.unit.later) return `<div class="sealbar"><div class="lb">${esc(t('sealLater'))}</div></div>`;
+  if (isNoSealId(state.unit.seal)) return `<div class="sealbar"><div class="lb">${esc(t('noSealTag'))}</div><div class="no">${esc(state.unit.seal)}</div></div>`;
   return `<div class="sealbar"><div class="lb">${esc(t('sealUsing'))}</div><div class="no">${esc(state.unit.seal)}</div></div>`;
 }
 
@@ -1706,7 +1521,6 @@ async function openGradeBoard(id) {
   try {
     const r = await call('kLoadBoard', [state.deviceId, normId(id)], 'loading');
     state.board = r.board; state.boardUnits = r.units || [];
-    checkSealEpoch(r.sealEpoch);
     state.screen = 'gradeBoard'; render(); window.scrollTo(0, 0);
   } catch (e) { alert(t('errLoad') + '\n' + (e.message || e)); gradeScan(); }
 }
@@ -2055,155 +1869,7 @@ function renderSlipPrint() {
   };
 }
 
-function renderBatch() {
-  const b = state.batch;
-  $app.innerHTML = `<div class="card stick"><p class="big">${esc(t('batchStick', { n: b.seals.length }))}</p>
-      <p class="sealno" style="font-size:${b.seals.length > 6 ? 26 : 36}px;line-height:1.5">${b.seals.map(esc).join('　')}</p>
-      <p class="note">${esc(t('stickDesc'))}</p>
-      <div class="actions"><button class="primary" id="batchStuck" type="button">${esc(t('batchStuck', { n: b.seals.length }))}</button></div></div>
-    <p class="note">${esc(t('batchLeftover'))}</p>`;
-  document.getElementById('batchStuck').onclick = () => {
-    resetEdit();
-    state.unit = { seal: b.seals[0], registered: false, current: [], repaired: [], board: state.board, batch: b.seals.slice() };
-    state.screen = 'cat'; render(); window.scrollTo(0, 0);
-  };
-}
-function saveBatch() {
-  const u = state.unit, list = effective();
-  if (!list.length) return alert(t('needSym'));
-  const boardId = (u.board && u.board.id) || (state.board && state.board.id) || '';
-  const adds = [...state.adds].map(([symptom, photo]) => ({ symptom, photo: '' }));
-  const auto = list.every(e => state.masterMap[e.symptom] && state.masterMap[e.symptom].aOk) ? 'A' : 'NG';
-  if (auto === 'A') {   // A品の範囲なら、読んだシールでは登録しない（シールははがして、ほかの台に使う）。症状と台数は、シールなしで残す
-    if (boardId) pushNoSeal(boardId, adds, u.batch.length);
-    alert(t('batchA', { n: u.batch.length, s: u.batch[0] }));
-    resetEdit(); state.unit = null; state.batch = null;
-    state.screen = 'board'; render(); window.scrollTo(0, 0);
-    return;
-  }
-  const box = getOutbox();
-  u.batch.forEach(seal => {
-    box.push({ id: Date.now() + '_' + Math.random().toString(36).slice(2, 7), boardId, seal: seal, adds: adds, removes: [], grade: auto, newOnly: true });
-    if (!state.boardUnits.some(x => x.seal === seal)) state.boardUnits.push({ seal: seal, grade: auto, recheck: false });
-  });
-  setOutbox(box);
-  const n = u.batch.length;
-  state.lastSaved = { seal: u.batch[n - 1], t: Date.now() };
-  resetEdit(); state.unit = null; state.batch = null;
-  flushOutbox();
-  state.screen = 'board'; render(); window.scrollTo(0, 0);
-  toast(t('batchSaved', { n: n }));
-}
 
-// ===============================================================
-// 出荷の確認：出荷（出荷日＋出荷先）を選ぶ → 看板のQRを読む → 箱ごとの台数 → 予定と照らし合わせる
-//   在庫リストの出荷内訳は読むだけ（荷造済・出荷済への変更は、今までどおりSlackで行う）
-// ===============================================================
-async function openShipList() {
-  try {
-    const list = await call('kShipList', [state.deviceId], 'loading');
-    state.ship = { list: list, sel: null, plan: null, item: null };
-    state.screen = 'shipList'; render(); window.scrollTo(0, 0);
-  } catch (e) { alert(t('errLoad') + '\n' + (e.message || e)); state.screen = 'home'; render(); }
-}
-function renderShipList() {
-  const list = state.ship.list || [];
-  $app.innerHTML = `<div class="card"><p class="big">${esc(t('shipPick'))}</p><p class="note">${esc(t('shipPickNote'))}</p></div>
-    ${list.length ? `<ul class="grp">${list.map((x, i) => `<li><span class="gs"><b>${esc(x.date)}</b>　${esc(x.dest)}</span>
-      <span class="gn">${esc(t('shipRows', { r: x.rows, n: x.qty }))}</span>
-      <button class="secondary" type="button" data-sh="${i}">${esc(t('shipOpen'))}</button></li>`).join('')}</ul>`
-      : `<p class="warn">${esc(t('shipNone'))}</p>`}`;
-  $app.querySelectorAll('[data-sh]').forEach(b => b.onclick = () => { const x = list[Number(b.dataset.sh)]; openShip(x.date, x.dest); });
-}
-async function openShip(date, dest) {
-  try {
-    const r = await call('kShipLoad', [state.deviceId, date, dest], 'loading');
-    state.ship.sel = { date: date, dest: dest };
-    state.ship.plan = r;
-    state.screen = 'ship'; render(); window.scrollTo(0, 0);
-  } catch (e) { alert(t('errLoad') + '\n' + (e.message || e)); }
-}
-function shipMark(l) {
-  if (l.checked === null || l.checked === undefined) return `<span class="sv need">${esc(t('shipNotYet'))}</span>`;
-  if (l.result === '一致') return `<span class="sv new">✅ ${esc(l.checked)}</span>`;
-  return `<span class="sv need" style="border-color:var(--danger)">⚠️ ${esc(l.checked)}</span>`;
-}
-function renderShip() {
-  const p = state.ship.plan, sel = state.ship.sel;
-  const done = p.lines.filter(l => l.checked !== null && l.checked !== undefined).length;
-  const ng = p.lines.filter(l => l.result && l.result !== '一致').length + p.extra.length;
-  $app.innerHTML = `<div class="card"><p class="big">${esc(sel.date)}　${esc(sel.dest)}</p>
-      <p class="note">${esc(t('shipProgress', { d: done, n: p.lines.length }))}${ng ? '　<b style="color:var(--danger)">' + esc(t('shipNg', { n: ng })) + '</b>' : ''}</p></div>
-    <div class="actions"><button class="primary" id="shipScan" type="button">${esc(t('shipScanBtn'))}</button></div>
-    <ul class="spec">${p.lines.map(l => `<li><div class="sh"><span class="sl">${esc(l.name)}　<span class="grade ${esc(l.grade)}" style="font-size:14px;padding:2px 8px">${esc(l.grade)}</span></span>
-      <span class="gn">${esc(t('shipPlanN', { n: l.qty }))}</span>${shipMark(l)}</div>
-      ${l.checked !== null && l.checked !== undefined ? `<div class="by">${esc(l.by)} ${esc(l.at)}</div>` : ''}</li>`).join('')}</ul>
-    ${p.extra.length ? `<h2>${esc(t('shipExtraTitle'))}</h2><ul class="spec">${p.extra.map(x => `<li><div class="sh"><span class="sl">${esc(x.name)}　${esc(x.grade)}</span>
-      <span class="sv need" style="border-color:var(--danger)">❌ ${esc(x.count)}</span></div><div class="by">${esc(x.id)}　${esc(x.by)} ${esc(x.at)}</div></li>`).join('')}</ul>` : ''}
-    <p class="note">${esc(t('shipAfter'))}</p>`;
-  document.getElementById('shipScan').onclick = shipScan;
-}
-function shipScan() {
-  scanPurpose = 'ship'; scanBack = 'ship';
-  openScanner(t('shipScanDesc', { d: state.ship.sel.date, s: state.ship.sel.dest }));
-}
-async function openShipItem(boardId, grade) {
-  const sel = state.ship.sel;
-  try {
-    const r = await call('kShipLookup', [state.deviceId, sel.date, sel.dest, boardId, grade], 'loading');
-    state.ship.item = { info: r, boxes: [{ per: '', n: '' }] };
-    state.screen = 'shipItem'; render(); window.scrollTo(0, 0);
-  } catch (e) { alert(t('errLoad') + '\n' + (e.message || e)); shipScan(); }
-}
-function shipBoxes() {
-  return state.ship.item.boxes.map(x => ({ per: Math.floor(Number(x.per) || 0), n: Math.floor(Number(x.n) || 0) })).filter(x => x.per > 0 && x.n > 0);
-}
-function renderShipItem() {
-  const it = state.ship.item, r = it.info;
-  const total = shipBoxes().reduce((s, x) => s + x.per * x.n, 0);
-  const otherTxt = r.other.map(o => t('shipOtherLine', { d: o.date, s: o.dest, n: o.qty })).join(' / ');
-  $app.innerHTML = `<div class="card"><p class="big">${esc(r.board.name || r.board.id)}　<span class="grade ${esc(r.grade)}">${esc(r.grade)}</span></p>
-      <p class="note">${esc(r.board.id)}</p>
-      ${r.inPlan ? `<p class="note">${esc(t('shipPlanned'))}：<b style="font-size:24px">${esc(r.plan)}</b>台</p>`
-                 : `<p class="warn">❌ ${esc(t('shipNotInPlan'))}${otherTxt ? '<br>' + esc(t('shipOtherPlan')) + '：' + esc(otherTxt) : ''}</p>`}
-      ${r.prev ? `<p class="warn">${esc(t('shipPrev', { n: r.prev.count, b: r.prev.boxes || '-', w: r.prev.by, t: r.prev.at }))}</p>` : ''}
-    </div>
-    <div class="card"><p class="big">${esc(t('boxTitle'))}</p>
-      ${it.boxes.map((x, i) => `<div class="boxrow">
-        <input type="number" inputmode="numeric" min="0" data-i="${i}" data-f="per" value="${esc(x.per)}" placeholder="10"><span>${esc(t('boxPer'))}</span>
-        <input type="number" inputmode="numeric" min="0" data-i="${i}" data-f="n" value="${esc(x.n)}" placeholder="1"><span>${esc(t('boxN'))}</span>
-        ${it.boxes.length > 1 ? `<button class="secondary" type="button" data-del="${i}">${esc(t('boxDel'))}</button>` : ''}</div>`).join('')}
-      <button class="link" id="boxAdd" type="button">${esc(t('boxAdd'))}</button>
-      <p class="note">${esc(t('boxTotal'))}</p><p class="stocktotal" id="shipTotal">${total}</p>
-      ${r.inPlan ? `<p class="note" id="shipJudge"></p>` : ''}
-    </div>
-    <div class="actions"><button class="primary" id="shipSave" type="button">${esc(t('shipSave'))}</button></div>`;
-  const upd = () => {
-    const tt = shipBoxes().reduce((s, x) => s + x.per * x.n, 0);
-    document.getElementById('shipTotal').textContent = tt;
-    const j = document.getElementById('shipJudge');
-    if (j) { const d = tt - r.plan; j.innerHTML = tt === 0 ? '' : (d === 0 ? '✅ ' + esc(t('shipMatch')) : '<b style="color:var(--danger)">⚠️ ' + esc(t('shipDiff', { d: (d > 0 ? '+' : '') + d })) + '</b>'); }
-  };
-  $app.querySelectorAll('.boxrow input').forEach(inp => inp.oninput = () => { it.boxes[+inp.dataset.i][inp.dataset.f] = inp.value; upd(); });
-  $app.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { it.boxes.splice(+b.dataset.del, 1); render(); });
-  document.getElementById('boxAdd').onclick = () => { it.boxes.push({ per: '', n: '' }); render(); };
-  document.getElementById('shipSave').onclick = saveShipItem;
-  upd();
-}
-async function saveShipItem() {
-  const it = state.ship.item, r = it.info, sel = state.ship.sel;
-  const boxes = shipBoxes(), total = boxes.reduce((s, x) => s + x.per * x.n, 0);
-  if (total === 0 && !confirm(t('shipZero'))) return;
-  try {
-    const res = await call('kShipCheck', [state.deviceId, sel.date, sel.dest, r.board.id, r.grade, boxes], 'saving');
-    const msg = res.result === '一致' ? t('shipSavedOk', { n: res.total }) : res.result === '台数違い' ? t('shipSavedDiff', { n: res.total, p: res.plan }) : t('shipSavedExtra');
-    if (res.result === '一致') toast(msg); else alert(msg);
-    state.ship.item = null;
-    const p = await call('kShipLoad', [state.deviceId, sel.date, sel.dest]);   // チェック表を新しくする
-    state.ship.plan = p;
-    shipScan();   // そのまま次の看板を読む
-  } catch (e) { alert(t('errSave') + '\n' + (e.message || e)); }
-}
 
 // ===============================================================
 // スペックの入力：看板のQR → 要確認の項目をボタンで選ぶ → 保存 → 次の看板
@@ -2860,23 +2526,7 @@ async function acPhotoChosen(ev) {
   const file = ev.target.files && ev.target.files[0];
   ev.target.value = '';
   if (!file) return;
-  if (state.screen === 'acTc' && state.acTc) return acTcPhoto(file);
-  const b = state.acBox;
-  if (!b || !(b.maker && b.conn && b.w)) return;
-  try {
-    showBusy(t('saving'));
-    let ph;
-    try { ph = await acMakePhotos(file); }
-    catch (e2) { hideBusy(); return alert(t('acPhotoMem')); }
-    const full = ph.full, thumb = ph.thumb;
-    hideBusy();
-    const r = await call('kAcPhotoSave', [state.deviceId, b.maker, b.conn, b.w, thumb, full], 'saving');
-    b.photo = r.photo; b.ok = true;
-    const k = acKey(b.maker, b.conn, b.w);
-    if (!(b.photos || []).includes(k)) (b.photos = b.photos || []).push(k);
-    toast(t('acbPhotoSaved'));
-    render();
-  } catch (e) { hideBusy(); alert(t('errSave') + '\n' + (e.message || e)); }
+  if (state.screen === 'acTc' && state.acTc) return acTcPhoto(file);   // ACの写真は、種類の確認の画面でだけ撮る
 }
 // 種類の確認の画面で撮った写真を保存して、確認を終える
 async function acTcPhoto(file) {
@@ -3532,12 +3182,6 @@ async function serialAdd(v, fromCam) {
   } catch (e) { alert(t('errSave') + '\n' + (e.message || e)); return false; }
 }
 // ---- シリアルのバーコードを読むカメラ ----
-let srStream = null, srTimer = null, srZx = null;
-function closeSerialCam() {
-  if (srTimer) { clearInterval(srTimer); srTimer = null; }
-  if (srStream) { srStream.getTracks().forEach(tr => tr.stop()); srStream = null; }
-  state.screen = 'serial'; render(); window.scrollTo(0, 0);
-}
 
 // ===============================================================
 // 棚卸し：看板のQR → 箱ごとの台数 → 端数の箱の写真 → 保存（裏で送る）→ 次の看板
