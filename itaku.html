@@ -269,6 +269,13 @@ const T = {
   modeSym:   { ja: '🔍 症状を入力する', en: '🔍 Enter defects', id: '🔍 Input cacat' },
   modeFix:   { ja: '✏️ 症状を直す', en: '✏️ Fix defects', id: '✏️ Perbaiki cacat' },
   fixScan:   { ja: '直したい商品の看板のQRを読んでください', en: 'Scan the board QR of the units to fix', id: 'Pindai QR papan unit yang akan diperbaiki' },
+  cntTitle:  { ja: 'A品の症状の台数（数だけ入れる）', en: 'Grade A defects (count only)', id: 'Cacat grade A (jumlah saja)' },
+  cntDesc:   { ja: 'この症状だけの商品は、1台ずつ入力しなくて大丈夫です。看板ごとの台数を入れて保存してください。あとから何度でも直せます。', en: 'Units with only this defect need not be entered one by one. Enter the count for this board and save. You can change it any time.', id: 'Unit dengan cacat ini saja tidak perlu diinput satu per satu. Masukkan jumlah untuk papan ini lalu simpan. Bisa diubah kapan saja.' },
+  cntUnit:   { ja: '台', en: 'units', id: 'unit' },
+  cntSave:   { ja: '台数を保存する', en: 'Save counts', id: 'Simpan jumlah' },
+  cntSaved:  { ja: '台数を保存しました', en: 'Counts saved', id: 'Jumlah disimpan' },
+  cntWait:   { ja: '送信待ちの記録があります。送信が終わってから、もう一度保存してください。', en: 'Some records are still waiting to be sent. Save again after sending.', id: 'Masih ada data menunggu dikirim. Simpan lagi setelah terkirim.' },
+  cntNeedNum:{ ja: '台数は、半角の数字で入力してください', en: 'Enter counts as numbers', id: 'Masukkan jumlah dengan angka' },
   fixFilter: { ja: '症状で絞り込む', en: 'Filter by defect', id: 'Saring menurut cacat' },
   fixAll:    { ja: 'すべて表示（{n}台）', en: 'Show all ({n})', id: 'Tampilkan semua ({n})' },
   fixNoSym:  { ja: '症状なし', en: 'No defects', id: 'Tanpa cacat' },
@@ -998,6 +1005,39 @@ function removeSymptom(h) { if (state.adds.has(h)) state.adds.delete(h); else st
 
 // シールを貼らないA品（症状があってもA品の範囲の商品）の記録用の番号。例：A-261216-K3F9
 //   商品には何も貼らない。症状と台数を残すためだけの番号（案件管理の内訳では、シール番号を空欄にする）
+// 数だけ入れる症状（A品の範囲。看板ごとに台数だけ入れる）。サーバーの K_COUNT_SYMS と同じにする
+const COUNT_SYMS = ['内ゴム欠', 'ゴム足欠品'];
+// 看板の、その症状「だけ」のシールなしA品の台数
+function countSym(h) {
+  const hy = (state.masterMap[h] || {}).hy || h;
+  return state.boardUnits.filter(u => isNoSealId(u.seal) && String(u.sym || '') === hy).length;
+}
+function countSymsHtml() {
+  const list = COUNT_SYMS.filter(h => state.masterMap[h]);
+  if (!list.length || !state.board || state.board.missing) return '';
+  const nm = h => { const m = state.masterMap[h] || {}; return state.lang === 'ja' ? (m.hy || h) : (state.lang === 'en' ? (m.en || h) : (m.id || h)); };
+  return `<div class="card"><p class="big">${esc(t('cntTitle'))}</p><p class="note">${esc(t('cntDesc'))}</p>
+    ${list.map(h => `<div class="boxrow" style="margin-top:8px"><span style="flex:1;font-weight:700">${esc(nm(h))}</span>
+      <input type="number" inputmode="numeric" min="0" data-cnt="${esc(h)}" value="${countSym(h)}" style="width:96px"><span>${esc(t('cntUnit'))}</span></div>`).join('')}
+    <div class="actions"><button class="secondary" id="cntSave" type="button">${esc(t('cntSave'))}</button></div></div>`;
+}
+async function saveSymCounts() {
+  const b = state.board;
+  if (getOutbox().some(j => j.boardId === b.id)) { flushOutbox(); return alert(t('cntWait')); }
+  const todo = [];
+  for (const el of $app.querySelectorAll('[data-cnt]')) {
+    const v = String(el.value).trim();
+    if (!/^\d+$/.test(v)) return alert(t('cntNeedNum'));
+    if (Number(v) !== countSym(el.dataset.cnt)) todo.push([el.dataset.cnt, Number(v)]);
+  }
+  try {
+    for (const [h, n] of todo) await call('kSetSymCount', [state.deviceId, b.id, h, n], 'saving');
+    const r = await call('kLoadBoard', [state.deviceId, b.id], 'loading');
+    state.boardUnits = r.units || [];
+    toast(t('cntSaved'));
+    render();
+  } catch (e) { alert(t('errSave') + '\n' + (e.message || e)); }
+}
 // 症状の一覧を、内訳と同じ書き方（表示名を「、」でつなぐ）にする
 function symText(list) {
   const hy = [];
@@ -3268,7 +3308,9 @@ function saveStock() {
 
 function renderBoard() {
   const b = state.board;
-  const units = state.boardUnits;   // シールなしのA品（A-…）も出す
+  // シールなしのA品（A-…）も出す。ただし数だけ入れる症状（内ゴム欠・ゴム足欠品）だけの分は、上の台数の欄で直すので出さない
+  const cntHy = COUNT_SYMS.map(h => (state.masterMap[h] || {}).hy || h);
+  const units = state.boardUnits.filter(u => !(isNoSealId(u.seal) && cntHy.indexOf(String(u.sym || '')) >= 0));
   // 症状で絞り込む（内訳と同じ書き方の症状名。多い順）
   const symsOf = u => String(u.sym || '').split('、').filter(Boolean);
   const cnt = {};
@@ -3280,6 +3322,7 @@ function renderBoard() {
   $app.innerHTML = `<div class="card"><p class="big">${esc(b.name || b.id)}</p>
     ${b.missing ? `<p class="warn">${esc(t('boardMissing'))}</p>` : `<p class="note">${esc(b.supplier || '')}　${esc(t('boardInfo', { d: b.date || '', q: b.qty || 0 }))}</p>`}
     </div>
+    ${countSymsHtml()}
     ${state.fixMode ? '' : `<div class="card stick">
       <p class="big">${esc(t('laterTitle'))}</p><p class="note">${esc(t('laterDesc'))}</p>
       <div class="actions"><button class="primary" id="laterBtn" type="button">${esc(t('laterBtn'))}</button></div>
@@ -3299,6 +3342,7 @@ function renderBoard() {
       : `<div class="empty">${esc(t('noUnits'))}</div>`}`;
 
   const lb = document.getElementById('laterBtn'); if (lb) lb.onclick = startLater;
+  const cs = document.getElementById('cntSave'); if (cs) cs.onclick = saveSymCounts;
   const sf = document.getElementById('symFilter'); if (sf) sf.onchange = () => { state.boardSym = sf.value; render(); };
   $app.querySelectorAll('[data-i]').forEach(btn => btn.onclick = () => openSeal(units[Number(btn.dataset.i)].seal));
 }
