@@ -248,12 +248,12 @@ const T = {
   photoOpt:  { ja: 'この品名で、この症状の写真がすでに{n}枚あるので、撮影は任意です。', en: 'This model already has {n} photos of this defect, so a photo is optional.', id: 'Model ini sudah punya {n} foto cacat ini, jadi foto tidak wajib.' },
   shoot:     { ja: 'カメラで撮影', en: 'Open camera', id: 'Buka kamera' },
   pick:      { ja: '写真を選ぶ（撮影済みの写真）', en: 'Choose a photo', id: 'Pilih foto' },
-  markTitle: { ja: '瑕疵の場所をタップ', en: 'Tap the defect', id: 'Ketuk lokasi cacat' },
-  markDesc:  { ja: 'タップした場所に赤い〇が付きます。何か所でも付けられます。', en: 'A red circle appears where you tap. You can add several.', id: 'Lingkaran merah muncul di tempat yang diketuk. Bisa beberapa.' },
+  markTitle: { ja: '瑕疵の場所を囲む', en: 'Mark the defect', id: 'Tandai lokasi cacat' },
+  markDesc:  { ja: '瑕疵の角から反対の角まで指でなぞると、赤い四角で囲めます（タップだけなら〇）。何か所でも付けられます。', en: 'Drag from one corner of the defect to the opposite corner to draw a red box (a tap draws a circle). You can add several.', id: 'Geser dari satu sudut cacat ke sudut seberang untuk kotak merah (ketuk saja untuk lingkaran). Bisa beberapa.' },
   undo:      { ja: '1つ戻す', en: 'Undo', id: 'Urungkan' },
   usePhoto:  { ja: 'この写真で決める', en: 'Use this photo', id: 'Pakai foto ini' },
   retake:    { ja: '撮り直す', en: 'Retake', id: 'Foto ulang' },
-  needMark:  { ja: '瑕疵の場所をタップして、〇を付けてください', en: 'Tap the defect to add a circle', id: 'Ketuk lokasi cacat untuk menambah lingkaran' },
+  needMark:  { ja: '瑕疵の場所を指でなぞって、四角で囲んでください', en: 'Drag over the defect to draw a box', id: 'Geser di atas cacat untuk membuat kotak' },
   gradeNow:  { ja: '分類', en: 'Grade', id: 'Grade' },
   gradeAuto: { ja: '自動', en: 'auto', id: 'otomatis' },
   gradeSales:{ ja: '営業', en: 'sales', id: 'sales' },
@@ -1125,6 +1125,7 @@ function openMark(dataUrl) {
   img.onload = () => { markImg = img; marks = []; state.screen = 'mark'; render(); window.scrollTo(0, 0); };
   img.src = dataUrl;
 }
+let markDrag = null;   // なぞっている途中の四角
 function drawMarks(canvas, w, h) {
   const ctx = canvas.getContext('2d');
   canvas.width = w; canvas.height = h;
@@ -1132,7 +1133,15 @@ function drawMarks(canvas, w, h) {
   const r = Math.min(w, h) * 0.08;
   ctx.lineWidth = Math.max(3, Math.min(w, h) * 0.012);
   ctx.strokeStyle = '#ff1e1e';
-  marks.forEach(p => { ctx.beginPath(); ctx.arc(p.x * w, p.y * h, r, 0, Math.PI * 2); ctx.stroke(); });
+  // 印：指でなぞった四角（タップした所と離した所を対角線にする）。ほとんど動かさずにタップしただけなら、今までどおり〇
+  const one = p => {
+    ctx.beginPath();
+    if (p.w !== undefined) ctx.rect(p.x * w, p.y * h, p.w * w, p.h * h);
+    else ctx.arc(p.x * w, p.y * h, r, 0, Math.PI * 2);
+    ctx.stroke();
+  };
+  marks.forEach(one);
+  if (markDrag) one(markDrag);
 }
 function useMarkedPhoto() {
   if (!marks.length) return alert(t('needMark'));
@@ -1140,7 +1149,7 @@ function useMarkedPhoto() {
   drawMarks(c, markImg.naturalWidth, markImg.naturalHeight);
   const url = c.toDataURL('image/jpeg', PHOTO_QUALITY);
   c.width = c.height = 0;
-  markImg = null; marks = [];
+  markImg = null; marks = []; markDrag = null;
   const mark = uploadInBackground(state.unit.seal || ('看板' + ((state.unit.board && state.unit.board.id) || '')), state.photoFor, url);   // 写真は裏で送る。画面はすぐ戻る
   addSymptom(state.photoFor, mark);
   renderHeader();
@@ -3375,13 +3384,25 @@ function renderMark() {
     drawMarks(cv, Math.round(w), Math.round(w * markImg.naturalHeight / markImg.naturalWidth));
   };
   redraw();
-  cv.onclick = ev => {
+  // 指を置いた所から離した所までを対角線にして、四角を付ける（なぞっている間も四角を見せる）
+  cv.style.touchAction = 'none';   // なぞっている間に画面がスクロールしないように
+  const pos = ev => { const rect = cv.getBoundingClientRect(); return { x: Math.min(1, Math.max(0, (ev.clientX - rect.left) / rect.width)), y: Math.min(1, Math.max(0, (ev.clientY - rect.top) / rect.height)) }; };
+  let start = null;
+  const box = (a, b) => ({ x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(a.x - b.x), h: Math.abs(a.y - b.y) });
+  cv.onpointerdown = ev => { ev.preventDefault(); start = pos(ev); markDrag = null; try { cv.setPointerCapture(ev.pointerId); } catch (e) {} };
+  cv.onpointermove = ev => { if (!start) return; markDrag = box(start, pos(ev)); redraw(); };
+  const end = ev => {
+    if (!start) return;
+    const b = box(start, pos(ev));
     const rect = cv.getBoundingClientRect();
-    marks.push({ x: (ev.clientX - rect.left) / rect.width, y: (ev.clientY - rect.top) / rect.height });
-    redraw();
+    const tiny = b.w * rect.width < 12 && b.h * rect.height < 12;   // ほとんど動かしていない：タップ
+    marks.push(tiny ? { x: start.x, y: start.y } : b);
+    start = null; markDrag = null; redraw();
   };
+  cv.onpointerup = end;
+  cv.onpointercancel = () => { start = null; markDrag = null; redraw(); };
   document.getElementById('undoBtn').onclick = () => { marks.pop(); redraw(); };
-  document.getElementById('retakeBtn').onclick = () => { markImg = null; marks = []; openCamera(); };
+  document.getElementById('retakeBtn').onclick = () => { markImg = null; marks = []; markDrag = null; openCamera(); };
   document.getElementById('useBtn').onclick = useMarkedPhoto;
 }
 
