@@ -632,6 +632,9 @@ const T = {
   stockShoot:{ ja: '写真を撮る', en: 'Take photo', id: 'Ambil foto' },
   stockRetake:{ ja: '撮り直す', en: 'Retake', id: 'Ulangi foto' },
   stockSave: { ja: '保存して次の看板へ', en: 'Save and next board', id: 'Simpan dan papan berikutnya' },
+  stockPrevThis:{ ja: '↑ この棚卸しで前に数えた箱の内訳を入れてあります。変わっていなければ、そのまま保存してください。', en: '↑ The boxes counted earlier in this stocktake are filled in. If nothing changed, just save.', id: '↑ Isi kotak yang dihitung sebelumnya sudah terisi. Jika tidak berubah, langsung simpan.' },
+  stockPrevLast:{ ja: '↑ 前回の棚卸しの箱の内訳を入れてあります。変わっていなければ、そのまま保存してください。', en: '↑ The boxes from the last stocktake are filled in. If nothing changed, just save.', id: '↑ Isi kotak dari stok opname terakhir sudah terisi. Jika tidak berubah, langsung simpan.' },
+  stockPhotoSkip:{ ja: '箱の内訳が前回と同じなので、写真は撮らなくて大丈夫です（前回の写真を使います）。', en: 'Same boxes as last time, so no photo is needed (the last photo is used).', id: 'Kotak sama seperti sebelumnya, tidak perlu foto (foto sebelumnya dipakai).' },
   stockNeedPhoto:{ ja: '端数の箱の写真を撮ってください。', en: 'Please take a photo of the partial box.', id: 'Silakan foto kotak sisa.' },
   stockZero: { ja: '0台で保存しますか？（この看板の商品が見つからないとき）', en: 'Save as 0 units? (if the items cannot be found)', id: 'Simpan sebagai 0 unit? (jika barang tidak ditemukan)' },
   stockSaved:{ ja: '保存しました：{n}台（差 {d}）。次の看板を読み取ってください', en: 'Saved: {n} units (difference {d}). Scan the next board', id: 'Tersimpan: {n} unit (selisih {d}). Pindai papan berikutnya' },
@@ -745,7 +748,7 @@ function flushOutbox() {
       if (!job) break;
       if (job.type === 'stock') {   // 棚卸しの記録
         try {
-          await call('kSaveStock', [state.deviceId, job.boardId, job.grade, job.boxes, job.photo || '']);
+          await call('kSaveStock', [state.deviceId, job.boardId, job.grade, job.boxes, job.photo || '', job.prevPhoto || '']);
           setOutbox(getOutbox().filter(j => j.id !== job.id));
         } catch (e) {
           if (e.server) { setOutbox(getOutbox().filter(j => j.id !== job.id)); alert(t('stockErr', { b: job.boardId, g: job.grade, m: e.message || e })); continue; }
@@ -3238,10 +3241,23 @@ async function serialAdd(v, fromCam) {
 async function openStock(boardId, grade) {
   try {
     const r = await call('kLoadStock', [state.deviceId, boardId, grade], 'loading');
+    // 前回の結果（この棚卸しで数えてあればそれ、無ければひとつ前の棚卸し）の箱の内訳を、最初から欄に入れておく
+    const pv = r.prev && r.prev.boxes && r.prev.boxes.length ? r.prev : null;
     state.stock = { boardId: r.board.id, name: r.board.name, key: r.board.key, grade: r.grade, info: r,
-                    boxes: [{ per: '', n: '' }], photo: '' };
+                    boxes: pv ? pv.boxes.map(x => ({ per: String(x.per), n: String(x.n) })) : [{ per: '', n: '' }], photo: '',
+                    prev: pv ? { text: boxKey(pv.boxes), photo: pv.photo || '', from: pv.from } : null };
     state.screen = 'stock'; render(); window.scrollTo(0, 0);
   } catch (e) { alert(t('errLoad') + '\n' + (e.message || e)); openScanner(t('stockScan')); }
+}
+// 箱の内訳を比べるための文字（並びに関係なく同じなら同じ）
+function boxKey(list) {
+  return (list || []).map(x => ({ per: Math.floor(Number(x.per) || 0), n: Math.floor(Number(x.n) || 0) })).filter(x => x.per > 0 && x.n > 0)
+    .sort((a, b) => b.per - a.per || b.n - a.n).map(x => x.per + 'x' + x.n).join('+');
+}
+// 前回と同じ箱の内訳で、前回の写真があるか（それなら写真を撮らなくてよい）
+function stockSameAsPrev() {
+  const st = state.stock;
+  return !!(st && st.prev && st.prev.photo && boxKey(st.boxes) === st.prev.text);
 }
 function stockBoxes() {
   return state.stock.boxes.map(x => ({ per: Math.floor(Number(x.per) || 0), n: Math.floor(Number(x.n) || 0) })).filter(x => x.per > 0 && x.n > 0);
@@ -3265,7 +3281,9 @@ function renderStock() {
       <p class="note">${esc(t('boxTotal'))}</p><p class="stocktotal" id="stockTotal">${total}</p>
       <p class="note">${esc(t('boxDiff', { d: '' }))}<span id="stockDiff" class="diff ${d > 0 ? 'plus' : d < 0 ? 'minus' : ''}">${esc(ds)}</span></p>
     </div>
+    ${st.prev ? `<p class="note" id="stockPrevNote">${esc(t(st.prev.from === 'this' ? 'stockPrevThis' : 'stockPrevLast'))}</p>` : ''}
     <div class="card"><p class="big">${esc(t('stockPhotoT'))}</p><p class="note">${esc(t('stockPhotoD'))}</p>
+      <p class="note" id="stockPhotoSkip" style="${stockSameAsPrev() && !st.photo ? '' : 'display:none'}">${esc(t('stockPhotoSkip'))}</p>
       ${st.photo ? `<img class="stockthumb" src="${st.photo}" alt="">` : ''}
       <div class="actions"><button class="secondary" id="stockShoot" type="button">📷 ${esc(st.photo ? t('stockRetake') : t('stockShoot'))}</button></div>
     </div>
@@ -3276,6 +3294,7 @@ function renderStock() {
     document.getElementById('stockTotal').textContent = tt;
     const el = document.getElementById('stockDiff');
     el.textContent = (dd > 0 ? '+' : '') + dd; el.className = 'diff ' + (dd > 0 ? 'plus' : dd < 0 ? 'minus' : '');
+    const sk = document.getElementById('stockPhotoSkip'); if (sk) sk.style.display = stockSameAsPrev() && !st.photo ? '' : 'none';
   };
   $app.querySelectorAll('.boxrow input').forEach(inp => inp.oninput = () => { st.boxes[+inp.dataset.i][inp.dataset.f] = inp.value; upd(); });
   $app.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { st.boxes.splice(+b.dataset.del, 1); render(); });
@@ -3293,10 +3312,11 @@ document.getElementById('stockPhoto').addEventListener('change', async ev => {
 });
 function saveStock() {
   const st = state.stock, boxes = stockBoxes(), total = stockTotal();
-  if (total > 0 && !st.photo) return alert(t('stockNeedPhoto'));
+  const reuse = total > 0 && !st.photo && stockSameAsPrev();   // 前回と同じなら、前回の写真をそのまま使う
+  if (total > 0 && !st.photo && !reuse) return alert(t('stockNeedPhoto'));
   if (total === 0 && !confirm(t('stockZero'))) return;
   const box = getOutbox();
-  box.push({ id: Date.now() + '_' + Math.random().toString(36).slice(2, 7), type: 'stock', boardId: st.boardId, grade: st.grade, boxes: boxes, photo: total > 0 ? st.photo : '' });
+  box.push({ id: Date.now() + '_' + Math.random().toString(36).slice(2, 7), type: 'stock', boardId: st.boardId, grade: st.grade, boxes: boxes, photo: total > 0 ? st.photo : '', prevPhoto: reuse ? st.prev.photo : '' });
   setOutbox(box);
   flushOutbox();
   const d = total - (st.info.stock || 0);
